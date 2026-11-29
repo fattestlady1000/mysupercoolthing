@@ -455,7 +455,7 @@ function audioInit(){
   for(const k in SFX_FILES)fetch(SFX_FILES[k]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((res,rej)=>actx.decodeAudioData(b,res,rej))).then(buf=>{sfxBuf[k]=buf}).catch(()=>{});
 }
 // ---------- boss music: streamed <audio> routed through Web Audio for fades (iOS ignores element volume) ----------
-const MUS_FILES={boss:'boss.mp3',boss2:'boss2.mp3',legend:'legend.mp3',master:'master.mp3',gigas:'gigas.mp3',forest:'forest.mp3',town:'town.mp3',sea:'sea.mp3',glacier:'glacier.mp3',evolve:'evolve.mp3',mountain:'mountain.mp3',plant:'plant.mp3',jungle:'jungle.mp3'},MUS_GAIN={mountain:.62,jungle:.75,master:.6,gigas:.66},MUS_VOL=.45;let mus={},musCur=null,musVol=-1,musRate=1;
+const MUS_FILES={boss:'boss.mp3',boss2:'boss2.mp3',legend:'legend.mp3',master:'master.mp3',gigas:'gigas.mp3',forest:'forest.mp3',town:'town.mp3',sea:'sea.mp3',glacier:'glacier.mp3',evolve:'evolve.mp3',mountain:'mountain.mp3',plant:'plant.mp3',jungle:'jungle.mp3',extra1:'extra1.mp3',extra2:'extra2.mp3',extra3:'extra3.mp3'},MUS_GAIN={mountain:.62,jungle:.75,master:.6,gigas:.66,extra1:.8,extra2:.8,extra3:.8},MUS_VOL=.45;let mus={},musCur=null,musVol=-1,musRate=1;
 function musicInit(){
   for(const k in MUS_FILES){try{const a=new Audio(MUS_FILES[k]);a.loop=k!=='evolve';a.preload='auto';a.playsInline=true;a.preservesPitch=false;a.mozPreservesPitch=false;a.webkitPreservesPitch=false;
     const g=actx.createGain();g.gain.value=0;actx.createMediaElementSource(a).connect(g);g.connect(actx.destination);mus[k]={a,g};
@@ -463,7 +463,8 @@ function musicInit(){
     a.play().then(()=>{if(musCur!==k)a.pause()}).catch(()=>{})}catch(e){}}
 }
 // areas without their own music borrow a random stage track, kept for the whole visit
-const STAGE_MUS=['forest','town','sea','glacier','mountain','plant','jungle'];let runId=0;
+// areas without their own theme pick from these
+const STAGE_MUS=['extra1','extra2','extra3'],AREA_MUS=['forest','town','sea','glacier','mountain','plant','jungle',...STAGE_MUS];let runId=0;
 const visitKey=()=>runId+':'+(dir.loop*SLOTS.length+dir.slot);
 function areaTrack(){const key=dir.loop*SLOTS.length+dir.slot+':'+dir.biome;if(dir.mKey!==key){dir.mKey=key;const pool=STAGE_MUS.filter(k=>k!==musCur);dir.mTrack=pool[Math.floor(Math.random()*pool.length)]}return dir.mTrack}
 function musicTick(){
@@ -478,7 +479,7 @@ function musicTick(){
   if(want!==musCur){
     const old=musCur&&mus[musCur];if(old){old.g.gain.cancelScheduledValues(now);old.g.gain.setValueAtTime(old.g.gain.value,now);old.g.gain.linearRampToValueAtTime(0,now+1.2);const k0=musCur;setTimeout(()=>{if(musCur!==k0)old.a.pause()},1300)}
     musCur=want;const m=want&&mus[want];
-    if(m){try{const stage=STAGE_MUS.includes(want);if(!stage||m.visit!==visitKey())m.a.currentTime=0;if(stage)m.visit=visitKey();m.a.playbackRate=rate;musRate=rate}catch(e){}m.a.play().catch(()=>{});m.g.gain.cancelScheduledValues(now);m.g.gain.setValueAtTime(0,now);m.g.gain.linearRampToValueAtTime(vol,now+.6)}
+    if(m){try{const stage=AREA_MUS.includes(want);if(!stage||m.visit!==visitKey())m.a.currentTime=0;if(stage)m.visit=visitKey();m.a.playbackRate=rate;musRate=rate}catch(e){}m.a.play().catch(()=>{});m.g.gain.cancelScheduledValues(now);m.g.gain.setValueAtTime(0,now);m.g.gain.linearRampToValueAtTime(vol,now+.6)}
     musVol=vol;
   }else if(musCur&&vol!==musVol){const g=mus[musCur].g.gain;g.cancelScheduledValues(now);g.setTargetAtTime(vol,now,.08);musVol=vol}
 }
@@ -487,8 +488,9 @@ function sfx(k){
   if(!sfxOn||!actx||!sfxBuf[k]||frame-(sfxLast[k]??-99)<SFX_GAP[k])return;sfxLast[k]=frame;
   try{const s=actx.createBufferSource(),g=actx.createGain();s.buffer=sfxBuf[k];if(!SFX_FIX.has(k))s.playbackRate.value=.9+Math.random()*.2;g.gain.value=SFX_VOL[k]*vSfx;s.connect(g);g.connect(actx.destination);s.start()}catch(e){}
 }
-let endArm=0,vMus=SAVE.mvol??1,vSfx=SAVE.svol??1,sdrag=null;
-function setVol(k,v){v=Math.round(clamp(v,0,1)*20)/20;if(k==='m'){vMus=v;SAVE.mvol=v}else{if(v!==vSfx){vSfx=v;sfxLast.cursor=-99;sfx('cursor')}SAVE.svol=v}saveGame()}
+let endArm=0,vMus=SAVE.mvol??1,vSfx=SAVE.svol??1,vKs=SAVE.kspd??.5,sdrag=null;
+const kMul=()=>.5+vKs;// keyboard move speed: 0.5x to 1.5x
+function setVol(k,v){v=Math.round(clamp(v,0,1)*20)/20;if(k==='k'){vKs=v;SAVE.kspd=v;saveGame();return}if(k==='m'){vMus=v;SAVE.mvol=v}else{if(v!==vSfx){vSfx=v;sfxLast.cursor=-99;sfx('cursor')}SAVE.svol=v}saveGame()}
 function toggleSound(){sfxOn=!sfxOn;SAVE.sound=sfxOn?1:0;saveGame();audioInit()}
 // browsers only allow audio after a tap or key press
 for(const ev of['touchstart','pointerdown','keydown'])addEventListener(ev,audioInit,{passive:true});
@@ -528,8 +530,17 @@ function applyDrag(now){
 }
 const up=id=>{if(drag&&drag.id===id)drag=null;if(sdrag&&sdrag.id===id)sdrag=null};
 // pause-menu volume sliders
-const SLX0=()=>W/2-60,SLW=120,SLY=k=>H/2+(k==='m'?62:100);
-function sliderHit(p){for(const k of['m','s'])if(Math.abs(p.y-SLY(k))<14&&p.x>SLX0()-14&&p.x<SLX0()+SLW+14)return k;return null}
+const SLX0=()=>W/2-60,SLW=120,SLY=k=>H/2+(k==='m'?62:k==='s'?100:136),SLK=()=>coarse?['m','s']:['m','s','k'],ENDY=()=>H/2+(coarse?128:160);
+// keyboard controls card on the pause screen (PC only): beside the menu if there's room, otherwise above it
+const CTRL=[['Move','WASD / Arrows'],['Focus (slow)','Shift'],['Bomb','X / Space'],['Mega Evolve','C / M'],['Adrenaline','V'],['Pause','P / Esc'],['Mute','N']];
+function drawControls(){
+  const w=150,h=18+CTRL.length*15,side=W>=520,x=side?W/2-110-w:W/2-w/2,y=side?H/2-h/2+40:Math.max(ST+60,H/2-36-h);
+  if(!side&&y+h>H/2-28)return;
+  ctx.fillStyle='rgba(30,22,70,.85)';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#5a4ab0';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+  txt('Controls',x+w/2,y+11,6,'#ffd04a');
+  CTRL.forEach(([a,b],i)=>{const yy=y+26+i*15;txt(a,x+8,yy,5.5,'#cfc6ff','left');txt(b,x+w-8,yy,5.5,'#fff','right')});
+}
+function sliderHit(p){for(const k of SLK())if(Math.abs(p.y-SLY(k))<14&&p.x>SLX0()-14&&p.x<SLX0()+SLW+14)return k;return null}
 // touch: raw touch events fire immediately (no iOS pointer slop)
 const onBtn=e=>e.target.closest&&e.target.closest('button');
 document.addEventListener('touchstart',e=>{if(onBtn(e))return;for(const t of e.changedTouches)down('t'+t.identifier,t,e.target)},{passive:true});
@@ -658,7 +669,7 @@ function onTap(p){
     if(inR(q,16,300,140,46))pull(1);
     else if(inR(q,164,300,140,46))pull(10);
     else if(inR(q,100,362,120,38))state='select';
-  }else if(state==='play'&&paused){if(inR(p,W/2-55,H/2+128,110,26)){if(endArm>0)endRun();else endArm=150;return}if(!sliderHit(p)){paused=false;endArm=0}}
+  }else if(state==='play'&&paused){if(inR(p,W/2-55,ENDY(),110,26)){if(endArm>0)endRun();else endArm=150;return}if(!sliderHit(p)){paused=false;endArm=0}}
   else if(state==='over'&&overT>40){
     if(Math.abs(p.y-H*.62)<20)start(sel,lastSkip);
     else if(Math.abs(p.y-H*.72)<20)state='select';
@@ -2452,7 +2463,7 @@ function update(){
   if(!frozen)director();
   // player
   let dx=(keys.has('arrowright')||keys.has('d'))-(keys.has('arrowleft')||keys.has('a')),dy=(keys.has('arrowdown')||keys.has('s'))-(keys.has('arrowup')||keys.has('w'));
-  if(dx||dy){const l=Math.hypot(dx,dy),sp=P.s.speed*(isFocus()?.45/FOCUS_SLOW:1);P.x=clamp(P.x+dx/l*sp,8,W-8);P.y=clamp(P.y+dy/l*sp,ST+56,H-24)}
+  if(dx||dy){const l=Math.hypot(dx,dy),sp=P.s.speed*kMul()*(isFocus()?.45/FOCUS_SLOW:1);P.x=clamp(P.x+dx/l*sp,8,W-8);P.y=clamp(P.y+dy/l*sp,ST+56,H-24)}
   if(P.inv>0)P.inv--;
   if(P.shieldT>0&&--P.shieldT<=0)P.shield=0;
   if(U('regen')&&frame%(330-50*U('regen'))===0&&P.hp<maxHP()&&!P.dead)P.hp=Math.min(maxHP(),P.hp+Math.max(1,Math.round(maxHP()*.01)));
@@ -3119,7 +3130,7 @@ function draw(){
   else if(state==='debug')drawDebug();
   else if(state==='over')drawOver();
   else{drawPlay();if(state==='evolve')drawEvolve()}
-  if(paused&&state==='play'){ctx.fillStyle='rgba(8,6,24,.7)';ctx.fillRect(0,0,W,H);txt('Paused',W/2,H/2-10,16);txt('Tap or press P',W/2,H/2+16,7,'#cfc6ff');txt(Math.round(fps)+' fps',W/2,H/2+36,7,fps<50?'#ff8f8f':'#7bffb0');for(const[k,l,v]of[['m','Music',vMus],['s','Sound FX',vSfx]]){const y=SLY(k),x0=SLX0();txt(l,W/2,y-12,6,'#cfc6ff');ctx.fillStyle='#2a2156';ctx.fillRect(x0,y-3,SLW,6);ctx.fillStyle=k==='m'?'#c07bff':'#7bffb0';ctx.fillRect(x0,y-3,SLW*v,6);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x0+SLW*v,y,6,0,7);ctx.fill();txt(Math.round(v*100)+'%',x0+SLW+10,y,6,'#fff','left')}if(!sfxOn)txt('Muted (N)',W/2,SLY('s')+18,6,'#ff8f8f');if(endArm>0)endArm--;btn(W/2-55,H/2+128,110,26,endArm>0?'Tap to confirm':'End Run',endArm>0?'#e0574a':'#5a2a3a')}
+  if(paused&&state==='play'){ctx.fillStyle='rgba(8,6,24,.7)';ctx.fillRect(0,0,W,H);txt('Paused',W/2,H/2-10,16);txt(coarse?'Tap to resume':'Click or press P to resume',W/2,H/2+16,7,'#cfc6ff');txt(Math.round(fps)+' fps',W/2,H/2+36,7,fps<50?'#ff8f8f':'#7bffb0');for(const[k,l,v]of[['m','Music',vMus],['s','Sound FX',vSfx],['k','Move speed (keyboard)',vKs]]){if(k==='k'&&coarse)continue;const y=SLY(k),x0=SLX0();txt(l,W/2,y-12,6,'#cfc6ff');ctx.fillStyle='#2a2156';ctx.fillRect(x0,y-3,SLW,6);ctx.fillStyle=k==='m'?'#c07bff':k==='s'?'#7bffb0':'#ffd04a';ctx.fillRect(x0,y-3,SLW*v,6);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x0+SLW*v,y,6,0,7);ctx.fill();txt(k==='k'?(.5+v).toFixed(2).replace(/0$/,'')+'x':Math.round(v*100)+'%',x0+SLW+10,y,6,'#fff','left')}if(!coarse)drawControls();if(!sfxOn)txt('Muted (N)',W/2,SLY('s')+18,6,'#ff8f8f');if(endArm>0)endArm--;btn(W/2-55,ENDY(),110,26,endArm>0?'Tap to confirm':'End Run',endArm>0?'#e0574a':'#5a2a3a')}
 }
 // menu sounds come from watching state changes instead of every call site
 let mPrev=null;
