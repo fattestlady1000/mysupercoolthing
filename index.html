@@ -106,6 +106,7 @@ const STARTERS=[
  {key:'mudkip',names:['Mudkip','Marshtomp','Swampert'],ids:['0258','0259','0260'],type:'water',evo:[16,36],col:'#4aa8ff',speed:3.0,base:[50,70,100],def:[['water'],['water','ground'],['water','ground']],shot:'Water Gun',bombName:['Bubble Beam','Surf','Hydro Cannon'],blurb:'Focused, hard-hitting stream',style:'stream',rar:'starter'}
 ];
 const RAR={starter:{w:0,m:1,col:'#d4d4dc',label:'Starter',refund:0},common:{w:60,m:.92,col:'#b8c0d8',label:'Common',refund:20},rare:{w:28,m:1,col:'#5ab0ff',label:'Rare',refund:40},epic:{w:10,m:1.12,col:'#c07bff',label:'Epic',refund:90},legendary:{w:2,m:1.3,col:'#ffd04a',label:'Legendary',refund:250}};
+RAR.master={w:0,m:1.45,label:'Master',refund:0,get col(){return 'hsl('+((typeof frame!=='undefined'?frame:0)*3%360)+',90%,68%)'}};
 const G=(key,rar,names,ids,evo,base,def,type,style,col,bombName,blurb,o={})=>Object.assign({key,rar,names,ids,evo,base,def,type,style,col,bombName,blurb,speed:3},o);
 const GACHA=[
  G('pikachu','common',['Pikachu','Raichu'],['0025','0026'],[22],[35,60],[['electric'],['electric']],'electric','stream','#ffd43b',['Thunderbolt','Thunder'],'Fast sparking stream',{tier:[0,2],pow:[1,1.6]}),
@@ -214,6 +215,13 @@ const GACHA=[
  G('gallade','epic',['Gallade'],['0475'],[],[100],[['psychic','fighting']],'psychic','spread','#5ab08a',['Sacred Sword'],'Psychic blade slashes',{tier:[2],pow:[1.45],speed:3.2}),
  G('drilbur','common',['Drilbur','Excadrill'],['0529','0530'],[31],[55,95],[['ground'],['ground','steel']],'ground','stream','#8a7a70',['Mud-Slap','Drill Run'],'Spinning piercing drills',{tier:[0,2],pow:[1,1.55],speed:3}),
  G('diancie','legendary',['Diancie'],['0719'],[],[120],[['rock','fairy']],'rock','spread','#ff9ad0',['Diamond Storm'],'Glittering diamond storms',{tier:[2],pow:[1.6],speed:3.1}),
+ G('groudon','legendary',['Groudon'],['0383'],[],[130],[['ground']],'ground','spread','#e0603a',['Precipice Blades'],'Erupting earth blades',{tier:[2],pow:[1.6],speed:2.8}),
+ G('kyogre','legendary',['Kyogre'],['0382'],[],[130],[['water']],'water','stream','#3a7ae0',['Origin Pulse'],'Crashing tidal pulses',{tier:[2],pow:[1.6],speed:2.9}),
+ G('arceus','master',['Arceus'],['0493'],[],[130],[['normal']],'normal','spread','#f0e6b0',['Judgment'],'Judgment that cycles through every type',{tier:[2],pow:[1.75],speed:3.1}),
+ G('victini','master',['Victini'],['0494'],[],[110],[['psychic','fire']],'fire','spread','#ffa040',['V-create'],'Victory flames and lucky stars',{tier:[2],pow:[1.75],speed:3.7}),
+ G('eternatus','master',['Eternatus'],['0890'],[],[150],[['poison','dragon']],'dragon','stream','#e0407a',['Eternabeam'],'Dynamax Cannon beams',{tier:[2],pow:[1.75],speed:2.6}),
+ G('necrozma','legendary',['Necrozma'],['0800'],[],[125],[['psychic']],'psychic','stream','#f0d870',['Photon Geyser'],'Prism beams that split into light',{tier:[2],pow:[1.6],speed:2.9}),
+ G('kyurem','master',['Kyurem'],['0646'],[],[135],[['dragon','ice']],'ice','stream','#a8d8f0',['Glaciate'],'Freezing dragon shards',{tier:[2],pow:[1.75],speed:2.9}),
  G('lunala','legendary',['Lunala'],['0792'],[],[137],[['psychic', 'ghost']],'ghost','homing','#8a5ad8',['Moongeist Beam'],'Homing moon spirits',{tier:[2],pow:[1.6],speed:3.1}),
 ];
 const ROSTER=STARTERS.concat(GACHA);
@@ -225,6 +233,9 @@ const PB={tepig:['fan','pillar'],bulba:['homing','ring'],mudkip:['stream','wave'
  turtwig:['mortar','quake'],chimchar:['flurry','combo'],piplup:['drill','wall'],snivy:['vine','vortex'],oshawott:['boomer','shells'],froakie:['shuriken','decoy'],
  rattata:['hyperfang','superfang'],machop:['closecombat','dynamic'],furfrou:['bodyslam','cotton'],skarmory:['steelwing','steelstorm'],gastly:['hex','g_curse'],litwick:['soulfire','g_soul'],houndour:['fangs','g_howl'],zorua:['illusion','g_daze'],absol:['nightslash','g_disaster'],ralts:['dazzle','g_moon'],togepi:['lucky','g_metro'],snorunt:['icicle','g_blizzard'],spheal:['snowball','g_aurora'],nidoran:['toxic','g_sludge'],gible:['sandshark','g_sandstorm'],sandshrew:['spikeroll','g_dig'],scyther:['scissor','g_swords'],larvesta:['scales','g_sun'],starly:['gale','g_bravebird'],articuno:['frostwing','g_absolute'],zapdos:['thunderwing','g_zap'],moltres:['firewing','g_phoenix'],giratina:['distortion','g_rift'],darkrai:['nightmare','g_void'],chespin:['pins','g_spiky'],fennekin:['mystic','g_mystic'],rowlet:['arrows','g_shackle'],litten:['lariat','g_lariat'],popplio:['aria','g_aria'],grookey:['drum','g_drum'],scorbunny:['pyroball','g_pyro'],sobble:['snipe','g_snipe'],sprigatito:['flowertrick','g_trick'],fuecoco:['torchsong','g_torch'],quaxly:['aquastep','g_dance'],geodude:['rollout','g_explosion'],magnemite:['magnet','g_zapcannon'],mareep:['cottonbolt','g_charge'],shinx:['sparkfang','g_wildcharge'],aron:['headsmash','g_ironwall'],duskull:['shadowsneak','g_shadowhand'],beldum:['meteormash','g_meteorfists'],bagon:['dragonbreath','g_draco'],deino:['threeheads','g_darkpulse'],munchlax:['heavyslam','g_rest'],lapras:['tidebeam','g_tidal'],hooh:['sacredfire','g_sacred'],suicune:['aurorawater','g_purify'],latias:['mistball','g_mistball'],latios:['lusterpurge','g_luster'],dialga:['roaroftime','g_time'],palkia:['spacialrend','g_rend'],cubone:['bonemerang','g_bonerush'],horsea:['twister','g_vortex2'],heracross:['megahorn','g_closecombo'],mimikyu:['shadowclaw','g_disguise'],axew:['dualchop','g_outrage'],pawniard:['ironblades','g_kowtow'],rookidee:['bravewing','g_steelfeathers'],dreepy:['dragondarts','g_dartstorm'],fletchling:['flamecharge','g_flaredive'],pancham:['armthrust','g_hammer'],solgaleo:['sunsteel','g_sunstrike'],lunala:['moongeist','g_moongeist']};
 Object.assign(PB,{zubat:['crosswing','g_crosspoison'],swablu:['cottonsong','g_cotton'],sneasel:['iceclaw','g_iceshard'],sandile:['sandjaws','g_quake2'],tinkatink:['tinkhammer','g_gigaton'],frigibax:['glaive','g_glaive'],zeraora:['plasma','g_plasma'],jirachi:['wishstar','g_doom']});
+Object.assign(PB,{necrozma:['prismlaser','g_photon']});DIM['0800']=DIM['0800']||[72,96];
+Object.assign(PB,{kyurem:['glaciate','g_glaciate'],arceus:['judgment','g_judgment'],victini:['victorystar','g_vcreate'],eternatus:['dmaxcannon','g_eternabeam']});
+Object.assign(PB,{groudon:['precipice','g_precipice'],kyogre:['originpulse','g_originpulse']});
 Object.assign(PB,{hawlucha:['flyingpress','g_flyingpress'],mawile:['bigjaw','g_playrough'],buneary:['jumpkick','g_highjump'],aerodactyl:['ancient','g_skyattack'],carvanha:['jaws','g_aquajet'],gallade:['blades','g_sacredsword'],drilbur:['drill','g_drillrun'],diancie:['diamondstorm','g_diamondstorm']});
 ROSTER.forEach(e=>{const v=PB[e.key];e.pat=v[0];e.bmb=v[1]});
 
@@ -234,6 +245,10 @@ const SHOTNAME={bonemerang:'Bonemerang',twister:'Twister jets',megahorn:'Megahor
  psystrike:'Psystrike bursts',rebound:'Bouncing orbs',aeroblast:'Piercing Aeroblast',dragonstream:'Sweeping dragon fire',
  mortar:'Exploding seed bombs',flurry:'Rapid punch flurry',drill:'Piercing Drill Peck',vine:'Sweeping vine lashes',boomer:'Boomerang shells',shuriken:'Water Shuriken',
  hyperfang:'Hyper Fang pincers',closecombat:'Close Combat barrage',bodyslam:'Body Slam shockwaves',steelwing:'Steel Wing blades'};
+Object.assign(SHOTNAME,{prismlaser:'Prismatic Laser shards'});
+Object.assign(SHOTNAME,{glaciate:'Ice shards + dragon stars'});
+Object.assign(SHOTNAME,{judgment:'Judgment (shifts type)',victorystar:'V-flames + Victory Stars',dmaxcannon:'Dynamax Cannon beams'});
+Object.assign(SHOTNAME,{precipice:'Rising stone blades',originpulse:'Rippling pulse waves'});
 Object.assign(SHOTNAME,{flyingpress:'Diving luchador kicks',bigjaw:'Huge piercing jaw bites',jumpkick:'Rapid hopping kicks',ancient:'Ancient rock shards',jaws:'Ravenous water fangs',blades:'Psychic blade slashes',drill:'Spinning drills',diamondstorm:'Glittering diamond storm'});
 Object.assign(SHOTNAME,{crosswing:'Crossing poison wings',cottonsong:'Star songs + cotton puffs',iceclaw:'Icy claw slashes',sandjaws:'Crunching sand jaws',tinkhammer:'Gigaton hammer smashes',glaive:'Piercing ice glaives',plasma:'Plasma fist barrage',wishstar:'Homing wish stars'});
 const BOMBNAME={pillar:'Fire Pillar',ring:'Leaf Storm',wave:'Surf',meteor:'Eruption',shock:'Inferno',sweep:'Blaze Sweep',slash:'Leaf Blade',freeze:'Sleep Powder',cannons:'Hydro Cannon',whirl:'Whirlpool',
@@ -299,9 +314,26 @@ const MEGA={
  absol:{sc:1.3,dr:0.15,id:'0359/0001',name:'Mega Absol',def:['dark'],pat:'m_absol',bmb:'m_doom',shot:'Disaster slashes',bname:'Doom Desire'},
  snorunt:{sc:1.35,dr:0.25,id:'0362/0001',name:'Mega Glalie',def:['ice'],pat:'m_glalie',bmb:'m_glacier',shot:'Freeze-Dry jaws',bname:'Glacial Crush'},
  houndour:{sc:1.3,dr:0.15,id:'0229/0001',name:'Mega Houndoom',def:['dark','fire'],pat:'m_houndoom',bmb:'m_hellfire',shot:'Hellfire fangs',bname:'Hellfire'}};
-const megaLv=s=>Math.max(42,(s.evo.length?s.evo[s.evo.length-1]:5)+15);
+const megaLv=s=>s.key==='eternatus'?100:s.key==='kyurem'?60:FORMU[s.key]?(FORMU[s.key].lv||70):Math.max(42,(s.evo.length?s.evo[s.evo.length-1]:5)+15);
 const MEGA_BASE=600,megaDur=()=>MEGA_BASE+120*U('mega');
 const MG=()=>P&&P.mega>0?MEGA[P.s.key]:null;
+const MASTERU={arceus:'arceus',victini:'victini',eternatus:'eternatus',kyurem:'kyurem'};
+const FORMU={
+ giratina:{boss:'ogiratina',w:'Origin',full:'Origin Forme',m:{sc:1.2,dr:.2,id:'0487/0001',name:'Origin Giratina',def:['ghost','dragon'],pat:'m_origin',bmb:'g_rift',shot:'Distortion rifts + shadow claws',bname:'Shadow Force'}},
+ groudon:{boss:'pgroudon',w:'Primal',full:'Primal Reversion',m:{sc:1.25,dr:.25,id:'0383/0001',name:'Primal Groudon',def:['ground','fire'],pat:'m_pgroudon',bmb:'g_precipice',shot:'Precipice Blades + magma',bname:'Desolate Land'}},
+ kyogre:{boss:'pkyogre',w:'Primal',full:'Primal Reversion',m:{sc:1.25,dr:.25,id:'0382/0001',name:'Primal Kyogre',def:['water'],pat:'m_pkyogre',bmb:'g_originpulse',shot:'Origin Pulse tides',bname:'Primordial Sea'}},
+ rayquaza:{boss:'mrayquaza',w:'Mega',full:'Mega Evolution',m:MEGA.rayquaza},
+ necrozma:{boss:'necrozma',w:'Ultra',full:'Ultra Burst',lv:75,m:{sc:1.4,dr:.3,id:'0800/0003',name:'Ultra Necrozma',def:['psychic','dragon'],pat:'m_ultra',bmb:'g_photon',shot:'Ultra prism beams + light',bname:'Light That Burns the Sky'}}};
+delete MEGA.rayquaza;
+if(!SAVE.forms)SAVE.forms={};if(SAVE.giraO)SAVE.forms.giratina=1;
+function addForm(k){MEGA[k]=FORMU[k].m}
+load('0646/0001');load('0646/0002');
+for(const k in SAVE.forms)if(FORMU[k])addForm(k);
+const MW=s=>s&&FORMU[s.key]?FORMU[s.key].w:s&&s.key==='eternatus'?'Eternamax':s&&s.key==='kyurem'?'Fusion':'Mega';
+const KYW={sc:1.35,dr:.25,id:'0646/0002',name:'White Kyurem',def:['dragon','ice'],pat:'m_whitek',bmb:'g_fusionflare',shot:'Ice Burn + Fusion Flare',bname:'Fusion Flare'},
+      KYB={sc:1.35,dr:.25,id:'0646/0001',name:'Black Kyurem',def:['dragon','ice'],pat:'m_blackk',bmb:'g_fusionbolt',shot:'Freeze Shock + Fusion Bolt',bname:'Fusion Bolt'};
+Object.defineProperty(MEGA,'kyurem',{get(){return SAVE.kyF==='b'?KYB:KYW},enumerable:true,configurable:true});
+MEGA.eternatus={sc:4.8,dr:.8,id:'0890/0001',name:'Eternamax Eternatus',def:['poison','dragon'],pat:'m_eternamax',bmb:'g_eternabeam',shot:'Eternamax beams + poison stars',bname:'Eternabeam'};NO_SHINY_MEGA.add('0890/0001');
 const canMega=()=>P&&MEGA[P.s.key]&&P.stage===lastStage()&&P.lv>=megaLv(P.s);
 Object.assign(MEGA,{hawlucha:{sc:1.3,dr:.15,id:'0701/0001',name:'Mega Hawlucha',def:['fighting','flying'],pat:'m_hawlucha',bmb:'g_flyingpress',shot:'Mega Flying Press',bname:'Mega Flying Press'},
  mawile:{sc:1.35,dr:.25,id:'0303/0001',name:'Mega Mawile',def:['steel','fairy'],pat:'m_mawile',bmb:'g_playrough',shot:'Twin giant jaws',bname:'Mega Play Rough'},
@@ -618,7 +650,7 @@ const dbgOn=()=>DBG.god||DBG.inf||DBG.lv>5||DBG.loop>1;
 let state='select',sel=Math.min(SAVE.sel|0,ROSTER.length-1),page=0,gres=null,gmsg=null,paused=false,frame=0;
 let P,enemies,shots,ebul,gems,parts,pops,boss,dir,score,graze,evo,overT,bombFx,shake;
 // roster screen order: starters, then by rarity, then grouped by type
-const RORD=['starter','common','rare','epic','legendary'],TORD='normal fire water grass electric ice fighting poison ground flying psychic bug rock ghost dragon dark steel fairy'.split(' ');
+const RORD=['starter','common','rare','epic','legendary','master'],TORD='normal fire water grass electric ice fighting poison ground flying psychic bug rock ghost dragon dark steel fairy'.split(' ');
 const ORDER=ROSTER.map((e,i)=>i).sort((a,b)=>RORD.indexOf(ROSTER[a].rar)-RORD.indexOf(ROSTER[b].rar)||TORD.indexOf(ROSTER[a].type)-TORD.indexOf(ROSTER[b].type)||a-b);
 const PER=25,posOf=i=>ORDER.indexOf(i),pageOf=i=>Math.floor(posOf(i)/PER);
 page=pageOf(sel);
@@ -630,7 +662,7 @@ function start(i,skip){
   lastSkip=skip||0;
   const s=ROSTER[i];SAVE.sel=i;saveGame();
   P={s,stage:0,lv:5,xp:0,x:W/2,y:H-90,bombs:3,inv:120,hp:0,bossK:0,earned:0,fire:0,vol:0,bombT:0,dead:0,mm:0,mega:0,adr:0,adrT:0,shiny:hasShiny(s)&&!!SAVE.useShiny[s.key]};
-  enemies=[];shots=[];ebul=[];warns=[];lasers=[];windF=null;darkF=0;rainF=0;pullF=null;iceF=0;zones=[];webs=[];DECOY=null;gems=[];parts=[];pops=[];boss=null;bombFx=null;shake=0;
+  enemies=[];shots=[];ebul=[];warns=[];lasers=[];windF=null;darkF=0;rainF=0;pullF=null;iceF=0;sandF=0;trickF=0;liftF=null;heatF=0;zones=[];webs=[];DECOY=null;gems=[];parts=[];pops=[];boss=null;bombFx=null;shake=0;
   dir={t:0,next:60,bossAt:Math.round(rnd(15,35)*60),warn:0,biome:0,slot:0,loop:0};dir.biome=pickSlot(0);fadeT=0;makeBg();score=0;graze=0;evo=null;
   P.lv=Math.max(5+2*U('start'),DBG.lv);P.bombs=3+U('bomb');if(DBG.loop>1)dir.loop=DBG.loop-1;
   if(skip===2&&!canSkip2(s))skip=1;if(skip&&canSkip(s)){dir.loop=skip;dir.biome=pickSlot(0);makeBg();P.lv=Math.max(P.lv,skipLv(s,skip));P.skipK=skip===2?10:5}
@@ -659,6 +691,7 @@ function onKey(k){
     if(k==='k'&&owns(ROSTER[sel])&&canSkip(ROSTER[sel]))start(sel,1);if(k==='l'&&owns(ROSTER[sel])&&canSkip2(ROSTER[sel]))start(sel,2);
     if(k==='g')state='gacha';
     if(k==='u'&&owns(ROSTER[sel]))state='upg';
+    if(k==='f'&&owns(ROSTER[sel])&&ROSTER[sel].key==='kyurem'){SAVE.kyF=SAVE.kyF==='b'?'w':'b';saveGame();sfx('cursor')}
     if(k==='m')state='debug';
   }else if(state==='debug'){
     if(k==='escape')state='select';
@@ -688,7 +721,8 @@ function skipEvo(){
   if(evo.t<199)evo.t=199;else if(evo.t<299)evo.t=299;
 }
 const inR=(q,x,y,w,h)=>q.x>=x&&q.x<=x+w&&q.y>=y&&q.y<=y+h;
-const toBox=p=>({x:p.x-(W-320)/2,y:p.y-(H-480)/2});
+const BOXS=()=>Math.min(1,H/484,W/322),boxT=()=>{const k=BOXS();ctx.translate((W-320*k)/2,(H-480*k)/2);ctx.scale(k,k)};
+const toBox=p=>{const k=BOXS();return{x:(p.x-(W-320*k)/2)/k,y:(p.y-(H-480*k)/2)/k}};
 function onTap(p){
   if(state==='evolve'){skipEvo();return}
   if(state==='select'){
@@ -702,6 +736,7 @@ function onTap(p){
     else if(inR(q,10,442,145,34)){if(owns(ROSTER[sel]))start(sel);return}
     if(inR(q,165,442,145,34)){state='gacha';return}
     if(owns(ROSTER[sel])&&inR(q,222,110,82,22)){state='upg';return}
+    if(owns(ROSTER[sel])&&ROSTER[sel].key==='kyurem'&&inR(q,130,110,86,22)){SAVE.kyF=SAVE.kyF==='b'?'w':'b';saveGame();sfx('cursor');return}
     if(owns(ROSTER[sel])&&hasShiny(ROSTER[sel])&&inR(q,244,40,60,20)){const k=ROSTER[sel].key;SAVE.useShiny[k]=!SAVE.useShiny[k];saveGame();sfx('cursor');return}
   }else if(state==='debug'){
     debugTap(toBox(p));
@@ -740,13 +775,13 @@ function debugTap(q){
   if(inR(q,12,262,144,32)){DBG.god^=1;return}
   if(inR(q,164,262,144,32)){DBG.inf^=1;return}
   if(inR(q,12,302,144,32)){DBG.lv=DLV[(DLV.indexOf(DBG.lv)+1)%DLV.length];return}
-  if(inR(q,164,302,144,32)){DBG.loop=DBG.loop%3+1;return}
+  if(inR(q,164,302,144,32)){DBG.loop=DBG.loop%5+1;return}
   if(inR(q,12,342,296,32)){SAVE.coins+=1000;saveGame();return}
   if(inR(q,100,420,120,38))state='select';
 }
 function drawDebug(){
   drawBg();ctx.fillStyle='rgba(10,10,12,.72)';ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.translate((W-320)/2,(H-480)/2);
+  ctx.save();boxT();
   txt('Debug',12,20,13,'#ff8f8f','left');coin(250,20,6);txt(String(SAVE.coins),262,20,9,'#ffe08a','left');
   txt('Fight a boss with '+(owns(ROSTER[sel])?ROSTER[sel].names[0]:ROSTER[0].names[0]),160,46,7,'#d4d4dc');
   {const np=Math.ceil(dbl().length/DPER);btn(12,228,60,26,'<','#484852');btn(248,228,60,26,'>','#484852');txt('Bosses '+(dpage+1)+'/'+np,160,241,7,'#d4d4dc')}
@@ -945,7 +980,7 @@ const spotted=()=>{const nm=rollPool();pop(W/2,H*.47,'Spotted: '+nm.join(', '),'
 function nextArea(){
   if(!P||P.dead)return;
   let ns=dir.slot+1;
-  if(ns>=SLOTS.length){ns=0;dir.loop++;pop(W/2,H*.47,'Loop '+(dir.loop+1)+' · wild Pokémon have evolved!','#ff8f8f',170,8)}
+  if(ns>=SLOTS.length){ns=0;dir.loop++;pop(W/2,H*.4-26,'Loop '+(dir.loop+1)+' · wild Pokémon have evolved!','#ff8f8f',170,8)}
   bgPrev.width=bg.width;bgPrev.height=bg.height;bgPrev.getContext('2d').drawImage(bg,0,0);fadeT=90;
   dir.slot=ns;dir.biome=pickSlot(ns);makeBg();
   pop(W/2,H*.4,'Area '+(dir.loop*SLOTS.length+ns+1)+' · '+BIOMES[dir.biome].name,'#fff',170,12);spotted();
@@ -1338,7 +1373,7 @@ function bossAI(e){
   else if(ph!==e.ph){e.ph=ph;switchAtk(e,true)}
   else if(e.pt>=480)switchAtk(e,false);
   // later loops: patterns tick faster (more bullets, quicker cycles)
-  e.d.move(e,a,e.atk);e.pacc=(e.pacc||0)+bossRate()*(e.evolved?1.2:1)*(e.rage?1.25:1);
+  e.d.move(e,a,e.atk);e.pacc=(e.pacc||0)+bossRate()*(e.evolved?1.2:1)*(e.rage?1.25:1)*(e.rate??e.d.rate??1);
   while(e.pacc>=1){e.pacc--;e.pt++;e.d.ph[e.atk](e,e.pt);if(e.evolved&&e.d.evo[e.atk])e.d.evo[e.atk](e,e.pt)}
 }
 const bossRate=()=>1+.3*Math.min(dir.loop,3);
@@ -2125,18 +2160,37 @@ function cardEnd(e){if(e.cardA===undefined||e.cardHit||e.cardT<150||!P||P.dead)r
 function drawCard(){if(!boss||!boss.cardName||!(boss.cardShow>0))return;const k=boss.cardShow,sl=Math.min(1,(150-k)/14),al=Math.min(1,k/20),y=ST+88,w=Math.min(W-24,24+boss.cardName.length*7.2),x=W-12-w*sl;
   ctx.save();ctx.globalAlpha=al;plate(x,y-10,w+20,20,-1);txt('✦ '+boss.cardName,x+w/2+12,y,7,boss.d.legend?'#ffe27a':'#ffd0dc');ctx.restore()}
 // environment effects some bosses use
-let windF=null,darkF=0,iceF=0;
+let windF=null,darkF=0,iceF=0,sandF=0,trickF=0,liftF=null,heatF=0;
 function envTick(){
+  eerieTick();
   if(windF&&windF.warm>0){windF.warm--;if(!boss)windF=null}
   else if(windF){if(--windF.t<=0||!boss)windF=null;else{const v=windF.vx*.5*(isFocus()?.6:1);P.x=clamp(P.x+v,8,W-8);if(drag&&drag.bx!==undefined)drag.bx=clamp(drag.bx+v,8,W-8);
 }}
   if(darkF>0&&(--darkF,!boss))darkF=0;
   if(rainF>0&&(--rainF,!boss))rainF=0;
   if(iceF>0&&(--iceF,!boss))iceF=0;
+  if(sandF>0&&(--sandF,!boss))sandF=0;
+  if(trickF>0&&(--trickF,!boss))trickF=0;
+  if(heatF>0&&(--heatF,!boss))heatF=0;
+  if(liftF){if(!boss)liftF=null;else if(liftF.warm>0)liftF.warm--;else if(--liftF.t<=0)liftF=null;else{const v=liftF.vy*(isFocus()?.6:1);P.y=clamp(P.y+v,ST+56,H-24);if(drag&&drag.by!==undefined)drag.by=clamp(drag.by+v,ST+56,H-24)}}
   zonesTick();
   if(pullF){if(--pullF.t<=0||!boss)pullF=null;else{const dx=pullF.x-P.x,dy=pullF.y-P.y,d=Math.hypot(dx,dy)||1,v=Math.min(d,pullF.str*(isFocus()?.6:1));P.x=clamp(P.x+dx/d*v,8,W-8);P.y=clamp(P.y+dy/d*v,ST+56,H-24);if(drag&&drag.bx!==undefined){drag.bx=clamp(drag.bx+dx/d*v,8,W-8);drag.by=clamp(drag.by+dy/d*v,ST+56,H-24)}}}
 }
-function drawWind(){if(!windF)return;const d=windF.vx>0?1:-1;ctx.save();
+// Eternamax: the sky turns a sick red-purple (player Eternamax or the Eternamax boss); drawn under bullets
+function drawEternaHue(){const on=(P&&MG()&&P.s.key==='eternatus')||(boss&&boss.d===BOSSES.eternatus);eHue+=((on?1:0)-eHue)*.04;if(eHue<.01)return;const k=eHue,pl=.5+.5*Math.sin(frame*.03);ctx.save();
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(150,20,70,'+(.42*k)+')');g.addColorStop(.5,'rgba(110,20,120,'+(.26*k)+')');g.addColorStop(1,'rgba(170,30,80,'+(.38*k)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const r=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(60,0,40,'+((.45+.15*pl)*k)+')');ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha=.25*k;ctx.fillStyle='#ff5a9a';for(let i=0;i<24;i++){const x=(i*137)%W,y=((i*89)-frame*(.3+(i%3)*.2))%H;ctx.fillRect(x,(y+H)%H,2,2)}ctx.restore()}
+let eHue=0,uHue=0;
+function drawUltraHue(){const on=(P&&MG()&&P.s.key==='necrozma')||(boss&&(boss.d===BOSSES.necrozma||boss.d===BOSSES.arceus));uHue+=((on?1:0)-uHue)*.04;if(uHue<.01)return;const k=uHue;ctx.save();
+  ctx.globalCompositeOperation='screen';const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,225,150,'+(.38*k)+')');g.addColorStop(.45,'rgba(255,245,215,'+(.12*k)+')');g.addColorStop(1,'rgba(255,205,110,'+(.2*k)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.07*k;ctx.fillStyle='#fff0b0';for(let i=0;i<5;i++){const a=frame*.004+i*1.2566,cx=W/2,cy=-40;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*H*2,cy+Math.abs(Math.sin(a))*H*2);ctx.lineTo(cx+Math.cos(a+.12)*H*2,cy+Math.abs(Math.sin(a+.12))*H*2);ctx.fill()}
+  ctx.globalAlpha=.35*k;for(let i=0;i<20;i++){const x=(i*151)%W,y=((i*97)+frame*(.4+(i%3)*.2))%H;ctx.fillRect(x,y,2,2)}ctx.restore()}
+function drawWind(){drawEternaHue();drawUltraHue();if(heatF>0){const k=Math.min(1,heatF/30);ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,170,60,'+(.32*k)+')');g.addColorStop(.6,'rgba(255,110,30,'+(.1*k)+')');g.addColorStop(1,'rgba(255,90,20,'+(.16*k)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.18*k;ctx.strokeStyle='#ffe0a0';ctx.lineWidth=1;for(let i=0;i<10;i++){const y=((i*71+frame*.8)%H);ctx.beginPath();for(let x=0;x<=W;x+=12)ctx.lineTo(x,y+Math.sin(x*.05+frame*.1+i)*3);ctx.stroke()}ctx.restore()}
+  if(liftF){const d=liftF.vy<0?-1:1;ctx.save();if(liftF.warm>0){ctx.globalAlpha=.35+.3*Math.sin(frame*.4);ctx.fillStyle='#e8f6ff';for(let i=0;i<4;i++){const x=W*(i+.5)/4,y=d<0?H-30:ST+90;ctx.beginPath();ctx.moveTo(x,y+d*14);ctx.lineTo(x-9,y-d*2);ctx.lineTo(x+9,y-d*2);ctx.fill()}ctx.globalAlpha=1;txt(d<0?'↑ UPDRAFT':'↓ DOWNDRAFT',W/2,ST+108,9,'#e8f6ff')}else{ctx.globalAlpha=.3*Math.min(1,liftF.t/20);ctx.strokeStyle='#e8f6ff';ctx.lineWidth=1.2;for(let i=0;i<14;i++){const x=(i*61)%W+10,len=30+(i*13)%50,sp=8+(i%4)*3,y=(((frame*sp*d+i*173)%(H+len*2))+H+len*2)%(H+len*2)-len;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-d*len);ctx.stroke()}}ctx.restore()}
+  if(trickF>0){const k=Math.min(1,trickF/25);ctx.save();ctx.globalAlpha=.16*k;ctx.fillStyle='#c060ff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=.35*k;ctx.strokeStyle='#ffb0f0';ctx.lineWidth=1;const o=(frame*.6)%40;for(let x=-40+o;x<W+40;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+60,H);ctx.stroke()}for(let y=o;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore()}
+  if(sandF>0){const k=Math.min(1,sandF/30);ctx.save();ctx.globalAlpha=.2*k;ctx.fillStyle='#c8a060';ctx.fillRect(0,0,W,H);ctx.globalAlpha=.45*k;ctx.fillStyle='#f0d898';for(let i=0;i<40;i++){const y=(i*53)%H,sp=6+(i%5)*2,x=((frame*sp+i*131)%(W+40))-20;ctx.fillRect(x,y,8+(i%3)*4,1.5)}ctx.restore()}
+  if(!windF)return;const d=windF.vx>0?1:-1;ctx.save();
   if(windF.warm>0){const a=.35+.3*Math.sin(frame*.4);ctx.globalAlpha=a;for(let i=0;i<5;i++){const y=ST+120+i*(H-ST-160)/4,x=d>0?14:W-14;ctx.fillStyle='#e8f6ff';ctx.beginPath();ctx.moveTo(x+d*14,y);ctx.lineTo(x-d*2,y-9);ctx.lineTo(x-d*2,y+9);ctx.fill();ctx.fillStyle='#0c0c0e';ctx.fillRect(x-d*12-(d<0?0:6),y-2,6,4)}
     ctx.globalAlpha=1;txt(d>0?'GUST →':'← GUST',W/2,ST+108,9,'#e8f6ff');ctx.restore();return}
   const k=Math.min(1,windF.t/20);ctx.globalAlpha=.35*k;ctx.strokeStyle='#e8f6ff';ctx.lineWidth=1.2;ctx.lineCap='round';
@@ -2146,6 +2200,7 @@ function drawEnv(){
   if(rainF>0){const k=Math.min(1,rainF/20)*.3;ctx.save();ctx.globalAlpha=k;ctx.strokeStyle='#cfe8ff';ctx.lineWidth=1;for(let i=0;i<40;i++){const x=((i*97+frame*5)%(W+80))-40,y=((i*53+frame*13)%(H+40))-20;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y+11);ctx.stroke()}ctx.restore()}
   if(iceF>0){const k=Math.min(1,iceF/20);ctx.save();ctx.globalAlpha=.16*k;ctx.fillStyle='#d8f0ff';ctx.fillRect(0,ST+50,W,H);ctx.globalAlpha=.5*k;ctx.fillStyle='#ffffff';for(let i=0;i<18;i++){const x=(i*71+frame*.3)%W,y=ST+60+(i*131)%(H-ST-60);ctx.fillRect(x,y,8+(i%3)*4,1)}ctx.restore()}
   if(pullF){ctx.save();const a=Math.min(1,pullF.t/20)*.5;ctx.strokeStyle='rgba(143,211,255,'+a+')';ctx.lineWidth=2;for(let k=0;k<4;k++){const r=14+k*16+(frame*.6%16);ctx.beginPath();ctx.arc(pullF.x,pullF.y,r,frame*.08+k,frame*.08+k+3.6);ctx.stroke()}ctx.restore()}
+  if(boss&&boss.shadow&&boss.shadow.big){const s=boss.shadow,p=.5+.5*Math.sin(frame*(s.lock?.6:.2));ctx.save();ctx.strokeStyle=s.lock?'rgba(255,70,90,'+(.6+.4*p)+')':'rgba(255,255,255,'+(.45+.35*p)+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(s.x,s.y,s.r+12+p*4,0,6.2832);ctx.stroke();ctx.lineWidth=2;for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]]){ctx.beginPath();ctx.moveTo(s.x+dx*(s.r+6),s.y+dy*(s.r+6));ctx.lineTo(s.x+dx*(s.r+20),s.y+dy*(s.r+20));ctx.stroke()}if(s.lock)txt('!',s.x,s.y-s.r-26,12,'#ff4a5a');ctx.restore()}
   if(boss&&boss.shadow){const s=boss.shadow;ctx.save();ctx.fillStyle=s.dust?'rgba(90,60,30,'+(s.lock?.75:.55)+')':'rgba(0,0,0,'+(s.lock?.55:.35)+')';ctx.beginPath();ctx.ellipse(s.x,s.y+4,s.r*1.3,s.r*.55,0,0,7);ctx.fill();if(s.lock){ctx.strokeStyle='rgba(255,92,138,'+(.5+.4*Math.sin(frame*.6))+')';ctx.lineWidth=2;ctx.stroke()}ctx.restore()}}
 function drawDark(k=1){if(darkF<=0)return;const a=Math.min(1,darkF/25)*.86*k,R=78;ctx.save();const g=ctx.createRadialGradient(P.x,P.y,R*.5,P.x,P.y,R);g.addColorStop(0,'rgba(4,4,14,0)');g.addColorStop(1,'rgba(4,4,14,'+a.toFixed(3)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   if(boss){for(const s of[-1,1]){ctx.fillStyle='rgba(255,60,90,'+a+')';ctx.fillRect(Math.round(boss.x+s*7-2),Math.round(boss.y-6),4,3);ctx.fillStyle='rgba(255,220,230,'+a+')';ctx.fillRect(Math.round(boss.x+s*7-1),Math.round(boss.y-6),1,1)}}ctx.restore()}
@@ -2309,14 +2364,14 @@ Object.assign(BOSSES.panpour,{cards:['Water Gun','Scald','Surf','Geyser']});
 // ================= CAVE rework (reusing the shared mechanics) =================
 const CV={rock:'#a8885a',lrock:'#c8a878',gem:'#8fe8ff',steel:'#c8ccd8',psy:'#e85aa8',poi:'#b06bff',drag:'#7b8cff',ice:'#bfe8ff',sand:'#e0c070'};
 // burrow: digs under, a mound of dirt tracks you, locks (red), then it bursts up through the ground
-function burrowTick(e,c,start,col=CV.rock){const k=c-start;if(k<0||k>120)return false;
+function burrowTick(e,c,start,col=CV.rock,o={}){const k=c-start,LK=o.lock||58,ER=o.erupt||90;if(k<0||k>ER+36)return false;
   if(k===0){e.shadow={x:tgt().x,y:tgt().y,r:6,dust:1};e.bx0=e.x}
   if(k<20){e.alpha=1-k/20;e.y+=2;if(k%3===0)burst(e.x,e.y+10,col,3,2)}
   if(k===20){e.under=1;e.y=-200}
-  if(k>=20&&k<64&&e.shadow){e.shadow.x+=(tgt().x-e.shadow.x)*.09;e.shadow.y+=(tgt().y-e.shadow.y)*.09;e.shadow.r=Math.min(20,e.shadow.r+.5);if(k%4===0)parts.push({x:e.shadow.x+rnd(-10,10),y:e.shadow.y+6,vx:rnd(-.6,.6),vy:rnd(-1.4,-.4),life:16,max:16,col,r:2})}
-  if(k===64&&e.shadow)e.shadow.lock=1;
-  if(k===84&&e.shadow){e.under=0;e.x=e.shadow.x;e.y=e.shadow.y;e.alpha=1;shake=Math.max(shake,10);ring(e,14,1.9,rnd(0,1),{col,r:5.5,shp:['rock','spin']});ring(e,10,1.2,rnd(0,1),{col:CV.lrock,r:4});e.shadow=null}
-  if(k>84){e.y+=(100-e.y)*.07;e.x+=(W/2-e.x)*.04}
+  if(k>=20&&k<LK&&e.shadow){e.shadow.x+=(tgt().x-e.shadow.x)*.07;e.shadow.y+=(tgt().y-e.shadow.y)*.07;e.shadow.r=Math.min(20,e.shadow.r+.5);if(k%4===0)parts.push({x:e.shadow.x+rnd(-10,10),y:e.shadow.y+6,vx:rnd(-.6,.6),vy:rnd(-1.4,-.4),life:16,max:16,col,r:2})}
+  if(k===LK&&e.shadow){e.shadow.lock=1;if(o.big)e.shadow.big=1}
+  if(k===ER&&e.shadow){e.under=0;e.x=e.shadow.x;e.y=e.shadow.y;e.alpha=1;shake=Math.max(shake,10);ring(e,14,1.7,rnd(0,1),{col,r:5.5,shp:['rock','spin'],w:14});ring(e,10,1.1,rnd(0,1),{col:CV.lrock,r:4,w:22});e.shadow=null}
+  if(k>ER){e.y+=(100-e.y)*.07;e.x+=(W/2-e.x)*.04}
   return true}
 const rockfallLanes=(n,safe,col=CV.rock,wt=36)=>{const lw=W/n,s1=Math.floor(Math.random()*n),s2=(s1+2+Math.floor(Math.random()*(n-3)))%n;for(let j=0;j<n;j++){if(j===s1||(safe>1&&j===s2))continue;const x=lw*(j+.5);warn(x,-5,Math.PI/2,wt,()=>eShot(x,-10,Math.PI/2,3.6,{r:9,col,shp:['rock','spin']}))}};
 Object.assign(BOSSES.golem,{cards:['Rock Throw','Rollout','Earthquake','Explosion'],
@@ -2760,11 +2815,726 @@ BOSSES.regigigasM.cards=['Mega Punch','Crush Grip','Regi Call','Giga Impact','Ea
 BOSSES.victini.cards=['Searing Shot','Victory Star','Flame Charge','Zen Headbutt','V-create','Fusion Flare','Final Gambit','VICTORY'];
 BOSSES.duo.cards=['Moonblast','Psychic','Heart Barrier','Calm Mind','Hyper Moonblast','Dazzling Gleam','Psyshock','Fleur Cannon'];
 BOSSES.monkeys.cards=['Flame Burst','Fire Spin','Incinerate','Heat Wave','Tri-Element Spiral','Elemental Beams','Elemental Storm','Triple Trap'];
+
+// ================= DESERT rework: sandstorms, quicksand and things that hide under the sand =================
+const DS2={sand:'#e0c070',dsand:'#b08848',rock:'#a8885a',lrock:'#c8a878',bug:'#ffe08a',fire:'#ff7a2a',magma:'#ffb04a',grass:'#7bd06b',pink:'#ff8ac4',cotton:'#fff6e0',dark:'#6a4ac8',drag:'#7bd06b'};
+// sandstorm: the screen hazes over and sand blows in from one side in gusts with gaps
+const sandstorm=(e,t,dir_)=>{if(!windF&&t%220===1){windF={vx:(dir_||(Math.random()<.5?-1:1))*.7,t:170,warm:40}}sandF=Math.max(sandF,40);
+  if(windF&&!windF.warm&&t%5===0&&t%60<36){const d=windF.vx>0?1:-1,gap=(t/60|0)*97%(H-ST-200)+ST+120;for(let k=0;k<3;k++){const y=rnd(ST+60,H-30);if(Math.abs(y-gap)<55)continue;eShot(d>0?-8:W+8,y,d>0?rnd(-.12,.12):Math.PI+rnd(-.12,.12),rnd(2.4,3.2),{col:k?DS2.sand:DS2.dsand,r:3.5,ty:'ground'})}}};
+// Shuckle: a fortress. Takes half damage, but everything it does is slow and huge.
+// Shell Smash (enraged) trades that defense for speed.
+Object.assign(BOSSES.shuckle,{cards:['Rock Blast','Rollout','Stealth Rock','Shell Smash'],dr:.5,rate:.7,
+  move(e,a){if(!e.shTold&&a>100){e.shTold=1;pop(W/2,150,'Its hard shell halves your damage!','#e8d8a8',110,7)}if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.004)*W*.18,108,.02)},
+  ph:[// Rock Blast: huge, slow boulders bounce around the walls
+   (e,t)=>{if(t%44===0)for(const s of[-1,1])eShot(e.x,e.y,Math.PI/2+s*.6,1.4,{r:11,col:DS2.lrock,bnc:2,life:520,shp:['rock','spin'],ty:'rock'});if(t%44===22)fan(e,3,1.5,.32,{col:DS2.bug,r:6,ty:'bug'})},
+   // Rollout: tucks into its shell and slowly rolls across a warned lane
+   (e,t)=>rollTick(e,t,140,4.5,DS2.lrock),
+   // Stealth Rock: big rocks drift into place, hang there, then burst slowly
+   (e,t)=>{if(t%50===0)for(let k=0;k<3;k++)eShot(e.x,e.y,Math.PI/2+(k-1)*.65+rnd(-.1,.1),1.5,{acc:.975,mine:{stop:52,t:90,n:IV(e,6,8),sp:1.1,col:DS2.rock},col:DS2.lrock,r:11,shp:['rock','spin'],ty:'rock'})},
+   // Shell Smash (enraged): the shell cracks. Its defense drops, but it gets fast
+   (e,t)=>{if(!e.smashed){e.smashed=1;e.dr=.15;e.rate=1.15;pop(e.x,e.y-50,'Shell Smash! Defense fell...','#ffe08a',90,8)}const c=t%90;if(c<24)e.flash=c%6<3?2:0;if(c===24){shake=8;ring(e,18,.8,rnd(0,1),{acc:1.04,max:3.6,col:DS2.bug,r:5,ty:'bug'})}if(c===50)ring(e,12,1.4,rnd(0,1),{col:DS2.rock,r:8,bnc:1,life:300,shp:['rock','spin'],ty:'rock'});if(c%30===15)fan(e,3,2.8,.25,{col:DS2.bug,r:4})}]});
+Object.assign(BOSSES.camerupt,{cards:['Eruption','Earth Power','Lava Plume','Fissure'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.007)*W*.25,106,.03)},
+  ph:[// Eruption: magma blasts skyward, and pools of lava bubble up where it lands
+   (e,t)=>{if(t%6===0)eShot(e.x,e.y,-Math.PI/2+rnd(-.9,.9),rnd(2.8,3.8),{ay:.07,col:t%12?DS2.fire:DS2.magma,r:4.5,ty:'fire'});if(t%90===10)for(let k=0;k<IV(e,2,3);k++)lavaPool(k?rnd(40,W-40):tgt().x+rnd(-40,40),k?rnd(ST+140,H-60):tgt().y+rnd(-30,30),24,50,140)},
+   // Earth Power: the ground splits under you and fires upward
+   (e,t)=>{if(t%45===1)for(const x of[tgt().x,rnd(20,W-20)])warn(x,H+5,-Math.PI/2,34,()=>{for(let k=0;k<6;k++)eShot(x,H+8,-Math.PI/2,0,{w:1+k*5,wv:[0,-3.4],col:DS2.dsand,r:5.5,shp:['rock','spin'],ty:'ground'})});if(t%30===15)fan(e,3,2.3,.26,{col:DS2.magma,r:4,ty:'fire'})},
+   // Lava Plume: heavy rings of fire, then a thin ember ring
+   (e,t)=>{if(t%44===0)ring(e,14,1,t,{r:7,col:DS2.fire,ty:'fire',shp:['flame','dirf']});if(t%44===22)ring(e,20,1.6,t+.15,{col:DS2.magma,r:3.5,ty:'fire'})},
+   // Fissure (enraged): cracks open in sequence, chasing you across the floor
+   (e,t)=>{const c=t%100;if(c===1){e.fx=tgt().x;e.fd=tgt().x<W/2?1:-1}if(c>=1&&c<=61&&c%15===1){const x=clamp(e.fx+e.fd*((c-1)/15)*64,16,W-16);warn(x,H+5,-Math.PI/2,40,()=>{shake=Math.max(shake,5);beam(x,H+8,-Math.PI/2,{col:DS2.magma,r:6,life:28,ty:'ground'})})}if(c%25===12)fan(e,3,2.4,.3,{col:DS2.fire,r:4,ty:'fire'})}]});
+Object.assign(BOSSES.maractus,{cards:['Petal Dance','Spiky Shield','Cotton Spore','Pin Missile'],
+  move(e,a){lerpTo(e,W/2+Math.sin(a*.02)*W*.32,100+Math.sin(a*.06)*20,.06)},
+  ph:[// Petal Dance: it twirls, flinging a spiral of petals
+   (e,t)=>{if(t%4===0)for(const k of[0,Math.PI])eShot(e.x,e.y,t*.11+k,1.9,{col:t%8?DS2.pink:'#ffd27a',r:4,cv:.004,shp:['leaf','dir'],ty:'grass'})},
+   // Spiky Shield: needles orbit it like a shield, then launch at you
+   (e,t)=>{if(t%100===1)for(let i=0;i<IV(e,10,14);i++)eShot(e.x,e.y,0,0,{orb:{a:i/IV(e,10,14)*TAU,r:0,host:e},w:46+i*4,wv:'aim',wsp:2.6,col:DS2.grass,r:4,shp:['needle','dir'],ty:'grass'});if(t%40===20)fan(e,3,2,.35,{col:DS2.pink,r:4,ty:'grass'})},
+   // Cotton Spore: big slow cotton drifts down, needles snipe through it
+   (e,t)=>{if(t%16===0)eShot(e.x+rnd(-30,30),e.y,Math.PI/2+rnd(-.7,.7),rnd(.6,1),{r:7,col:DS2.cotton,life:380});if(t%34===17){const a=aim(e);for(let k=0;k<4;k++)eShot(e.x,e.y,a,3.6-k*.35,{col:DS2.grass,r:3,shp:['needle','dir'],ty:'grass'})}},
+   // Pin Missile (enraged): needles spray, freeze, then re-aim at you
+   (e,t)=>{if(t%38===0)for(let k=0;k<10;k++)eShot(e.x,e.y,Math.PI/2+(k-4.5)*.3,2.4,{acc:.95,min:0,reaim:{t:34,sp:3},col:DS2.grass,r:3.5,shp:['needle','dir'],ty:'grass'});if(t%38===19)ring(e,12,1.3,t,{col:DS2.pink,r:4,shp:['leaf','dir'],ty:'grass'})}]});
+Object.assign(BOSSES.krookodile,{cards:['Sand Tomb','Dig','Crunch','Earthquake'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.008)*W*.25,104,.04)},
+  ph:[// Sand Tomb: quicksand drags you toward the middle while sand swirls
+   (e,t)=>{const c=t%190;if(c===1)pullF={x:clamp(tgt().x,80,W-80),y:H*.6,str:.28,t:160};if(pullF&&t%6===0){const a=t*.2;eShot(pullF.x+Math.cos(a)*140,pullF.y+Math.sin(a)*140,a+Math.PI/2+.5,2,{cv:.02,col:DS2.sand,r:4.5,life:150,shp:['rock','spin'],ty:'ground'})}if(t%40===20)fan(e,3,2.3,.3,{col:DS2.dark,r:4,ty:'dark'})},
+   // Dig: vanishes under the sand, a shadow hunts you, then it bursts out
+   (e,t)=>{const c=t%150;burrowTick(e,c,1,DS2.dsand,{lock:62,erupt:96});if(!e.under&&!e.shadow&&c>130&&t%8===0)fan(e,3,2.2,.3,{col:DS2.dark,r:4,ty:'dark'})},
+   // Crunch: walls of fangs close in from both sides, leaving a gap
+   (e,t)=>{if(t%80===1){const T=tgt(),g=IV(e,46,38);for(const L of[0,1])for(let y=ST+50;y<H-20;y+=16){if(y>T.y-g&&y<T.y+g)continue;eShot(L?W+8:-8,y,L?Math.PI:0,1.7,{col:L?DS2.dark:'#9a7ae0',r:5,life:220,shp:['shard','dir'],ty:'dark'})}}if(t%80===40)fan(e,5,2.2,.22,{col:DS2.sand,r:4,ty:'ground'})},
+   // Earthquake (enraged): the dunes shake, cracked rings and falling rocks
+   (e,t)=>{if(t%40===0){shake=Math.max(shake,6);ring(e,20,.7,rnd(0,1),{acc:1.04,max:3.4,col:DS2.rock,r:5.5,shp:['rock','spin'],ty:'ground'})}if(t%9===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.2,3),{col:DS2.lrock,r:4,shp:['rock','spin'],ty:'rock'})}]});
+Object.assign(BOSSES.flygon,{cards:['Sandstorm','Dragon Rush','Boomburst','Dragon Pulse'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,104,.36)},
+  ph:[// Sandstorm: the desert's signature. Haze, a sideways push, and sand in gusts (with gaps)
+   (e,t)=>{sandstorm(e,t);if(t%42===21)fan(e,3,2.4,.24,{col:DS2.drag,r:4,ty:'dragon',shp:['star','spin']})},
+   // Dragon Rush: telegraphed dives that leave a trail of sand
+   (e,t)=>{dashTick(e,t,64,11,t=>trail(e,t,DS2.sand,['rock','spin'],4));if(!e.dashing&&!e.hold&&t%24===0)fan(e,3,2.4,.28,{col:DS2.drag,r:4,ty:'dragon'})},
+   // Boomburst: its wings hum, sending out rotating rings with two gaps
+   (e,t)=>{if(t%28===0){const g=t*.11;for(let i=0;i<24;i++){const a=i/24*TAU;if(ANG(a,g)<.4||ANG(a,g+Math.PI)<.4)continue;eShot(e.x,e.y,a,1.8,{col:i%2?DS2.drag:DS2.sand,r:4,ty:'dragon'})}}},
+   // Dragon Pulse (enraged): sandstorm + a sweeping dragon beam
+   (e,t)=>{sandstorm(e,t);if(t%110===20)sweepAway(e,DS2.drag,'dragon',6)}]});
+Object.assign(BOSSES.cacturne,{cards:['Faint Attack','Needle Arm','Spikes','Night Daze'],
+  move(e,a,ph){if(DM(e))return;if(ph===0)return;e.alpha=Math.min(1,(e.alpha??1)+.05);lerpTo(e,W/2+Math.sin(a*.011)*W*.28,102,.05)},
+  ph:[// Faint Attack: fades out, reappears somewhere else, then strikes
+   (e,t)=>{const c=t%110;if(c<16)e.alpha=1-c/16;else if(c===16){e.x=rnd(50,W-50);e.y=rnd(70,170)}else if(c<34)e.alpha=(c-16)/18;else e.alpha=1;if(c===40){fan(e,5,2.4,.2,{col:DS2.dark,r:4.5,ty:'dark'});ring(e,IV(e,10,14),1.4,rnd(0,1),{col:DS2.grass,r:3,shp:['needle','dir'],ty:'grass'})}},
+   // Needle Arm: two needle-arm beams swing outward
+   (e,t)=>{if(t%60===1)whips(e,DS2.grass,'grass');if(t%60===40)fan(e,4,2.2,.3,{col:DS2.grass,r:3,shp:['needle','dir'],ty:'grass'})},
+   // Spikes: cactus spikes stick in the sand, then pop
+   (e,t)=>{if(t%36===0)for(let k=0;k<2;k++)eShot(e.x,e.y,Math.PI/2+rnd(-.8,.8),2,{acc:.97,mine:{stop:44,t:78,n:IV(e,6,8),sp:1.6,col:DS2.grass},col:'#3f9a45',r:6,shp:['needle','dir'],ty:'grass'})},
+   // Night Daze (enraged): night falls on the desert, dark rings with a gap
+   (e,t)=>{darkF=Math.max(darkF,20);if(t%34===0){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<22;i++){const a=i/22*TAU;if(ANG(a,gap)<.38)continue;eShot(e.x,e.y,a,1.7,{col:DS2.dark,r:4.5,ty:'dark'})}}if(t%34===17)fan(e,3,2.6,.25,{col:DS2.grass,r:3,shp:['needle','dir']})}]});
+
+// ================= MOONLIT TEMPLE rework: mirrors, illusions and Trick Room =================
+const TM={psy:'#e85aa8',lpsy:'#ffd0ec',fairy:'#ff9ad0',moon:'#fff3c0',dark:'#6a4ac8',ldark:'#c8a0ff',poi:'#b06bff',gas:'#a888c0',mist:'#e6d4f0',steel:'#c8ccd8',dsteel:'#8a8aa0',fight:'#ff8a5c',leaf:'#7bd06b'};
+// fire the same thing from the boss and from its mirror image across the temple
+const mirror=(e,fn)=>{fn();const x0=e.x;e.x=W-x0;if(Math.abs(e.x-x0)>40)fn();e.x=x0};
+Object.assign(BOSSES.gardevoir,{cards:['Moonblast','Psychic','Future Sight','Trick Room'],
+  move(e,a){lerpTo(e,W/2+Math.sin(a*.009)*W*.25,100+Math.sin(a*.02)*14,.04)},
+  ph:[// Moonblast: slow moons burst into hearts
+   (e,t)=>{if(t%70===1)for(const i of[-1,1])eShot(e.x+i*20,e.y,Math.PI/2+i*.35,1.3,{r:8,col:TM.moon,ty:'fairy',split:{t:60,n:IV(e,8,10),sp:1.6,r:4,col:TM.fairy}});if(t%35===18){const a=aim(e);for(let k=-1;k<=1;k++)eShot(e.x,e.y,a+k*.22,2.6,{col:TM.psy,r:3.5,ty:'psychic'})}},
+   // Psychic: it and its mirror image throw diamonds that freeze, then all turn to face you
+   (e,t)=>{if(t%50===1)mirror(e,()=>snap(e,IV(e,7,9),TM.psy,['diamond','spin'],'psychic',2.6));if(t%50===25)fan(e,3,2,.3,{col:TM.lpsy,r:3.5,ty:'psychic'})},
+   // Future Sight: a ring closes in on where you were standing
+   (e,t)=>{if(t%85===1){const T=tgt(),x=T.x,y=T.y;for(let i=0;i<14;i++){const a=i/14*TAU;eShot(x+Math.cos(a)*95,y+Math.sin(a)*95,a+Math.PI,0,{w:48,wv:[-Math.cos(a)*1.6,-Math.sin(a)*1.6],col:TM.fairy,r:4.5,ty:'fairy',life:150})}}if(t%28===14)fan(e,5,2,.3,{col:TM.psy,r:3,ty:'psychic'})},
+   // Trick Room (enraged): the room twists. Bullets crawl out slowly... then speed up
+   (e,t)=>{trickF=Math.max(trickF,30);if(t%40===0)ring(e,18,.35,t*.07,{acc:1.035,max:3.2,col:t%80?TM.psy:TM.fairy,r:4.5,ty:'psychic'});if(t%40===20)mirror(e,()=>fan(e,3,.5,.3,{acc:1.05,max:3.6,col:TM.moon,r:4,ty:'fairy'}))}]});
+Object.assign(BOSSES.zoroark,{cards:['Night Daze','Illusion','Foul Play','Night Slash'],
+  move(e,a,ph){if(DM(e))return;if(a%(ph===1?60:90)===0){e.tx=rnd(60,W-60);e.tyy=rnd(75,160)}if(e.tx!==undefined)lerpTo(e,e.tx,e.tyy,.07)},
+  ph:[// Night Daze: dark rings with a gap, and claws thrown at you
+   (e,t)=>{e.clones=null;e.alpha=1;if(t%40===0){const gap=aim(e)+rnd(-1,1);for(let i=0;i<24;i++){const a=i/24*TAU;if(ANG(a,gap)<.38)continue;eShot(e.x,e.y,a,1.7,{col:TM.dark,r:4.5,ty:'dark'})}}if(t%40===20){const a=aim(e);for(let k=0;k<3;k++)eShot(e.x,e.y,a,3.8-k*.35,{col:TM.ldark,r:3,shp:['shard','dir'],ty:'dark'})}},
+   // Illusion: two copies appear and everyone attacks. Only the real one can be hurt
+   (e,t)=>{e.clones=[-100,100];e.alpha=.75+.25*Math.sin(t*.1);if(t%36===0)fromAll(e,()=>fan(e,3,2.4,.2,{col:TM.ldark,r:3.5,shp:['shard','dir'],ty:'dark'}));if(t%60===30)ring(e,12,1.3,t,{col:TM.dark,r:4,ty:'dark'})},
+   // Foul Play: claw slashes cross the screen while shadows rain down
+   (e,t)=>{e.clones=null;e.alpha=1;if(t%70===1){const L=Math.random()<.5,x=L?0:W,y0=rnd(80,170),a=Math.atan2(clamp(tgt().y,y0+80,H-40)-y0,(L?W:0)-x);warn(x,y0,a,36,()=>beam(x,y0,a,{col:TM.ldark,r:3.5,life:30,ty:'dark'}))}if(t%8===0)eShot(rnd(0,W),-6,Math.PI/2+rnd(-.15,.15),rnd(1.3,2),{col:'#4a3a7a',r:4,ty:'dark'})},
+   // Night Slash (enraged): telegraphed lunges leaving crescent slashes
+   (e,t)=>{e.clones=null;e.alpha=1;dashTick(e,t,60,11,t=>trail(e,t,TM.ldark,['crescent','dir'],4));if(!e.dashing&&!e.hold&&t%26===0)fan(e,3,2.4,.25,{col:TM.dark,r:4,ty:'dark'})}]});
+Object.assign(BOSSES.gweezing,{cards:['Strange Steam','Misty Terrain','Smog','Haze'],
+  move(e,a){lerpTo(e,W/2+Math.sin(a*.008)*W*.22,128+Math.sin(a*.025)*18,.035)},
+  ph:[// Strange Steam: curling streams of hearts
+   (e,t)=>{if(t%12===0)for(const s of[-1,1])eShot(e.x+s*18,e.y+8,Math.PI/2+s*(.6+.4*Math.sin(t*.03)),1.8,{cv:-s*.006,col:TM.fairy,r:4,ty:'fairy'});if(t%60===30)fan(e,3,2.3,.25,{col:TM.poi,r:3.5,ty:'poison'})},
+   // Misty Terrain: big drifting mist puffs, with heart rings in between
+   (e,t)=>{if(t%14===0)eShot(rnd(20,W-20),-8,Math.PI/2,rnd(.6,1),{r:7,col:TM.mist,ty:'fairy',life:330});if(t%48===0)ring(e,14,1.5,t*.07,{col:TM.fairy,r:4,ty:'fairy'})},
+   // Smog: smoke puffs pop into heart rings, and leave poison puddles behind
+   (e,t)=>{if(t%60===1)for(const i of[-1,1])eShot(e.x,e.y,aim(e)+i*.5,1.6,{r:9,col:TM.gas,ty:'poison',split:{t:50,n:10,sp:1.6,r:4,col:TM.fairy,ty:'fairy'}});if(t%120===40)lavaPool(tgt().x+rnd(-50,50),tgt().y+rnd(-40,20),24,50,150,1);if(t%22===11)eShot(e.x,e.y,aim(e),2.4,{col:TM.poi,r:4,ty:'poison'})},
+   // Haze (enraged): the temple fills with gas. Only your light shows the way
+   (e,t)=>{darkF=Math.max(darkF,24);if(t%5===0)eShot(rnd(0,W),-6,Math.PI/2,rnd(1.3,1.9),{col:TM.poi,r:4,ty:'poison'});if(t%44===0)ring(e,12,1.4,t,{col:TM.fairy,r:4.5,ty:'fairy'})}]});
+Object.assign(BOSSES.mawile,{cards:['Iron Head','Play Rough','Crunch','Sucker Punch'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,104,.3)},
+  ph:[// Iron Head: charges at you (with a warning), shedding gears
+   (e,t)=>{dashTick(e,t,64,10,t=>trail(e,t,TM.steel,['gear','spin'],4));if(!e.dashing&&!e.hold&&t%24===0)fan(e,3,2.3,.28,{col:TM.fairy,r:4,ty:'fairy'})},
+   // Play Rough: wobbling streams of hearts in bursts
+   (e,t)=>{if(t%6===0&&t%54<27)for(const s of[-1,1])eShot(e.x+s*10,e.y,aim(e)+s*.3,2.4,{snake:{a:8,f:.15},col:t%12?TM.fairy:'#ffd0ec',r:4,ty:'fairy'})},
+   // Crunch: its giant jaws snap shut from both sides. Find the gap
+   (e,t)=>{if(t%90===1)closeJaws(IV(e,46,38),1.7);if(t%90===45)ring(e,10,1.5,t,{col:TM.fairy,r:4,ty:'fairy'})},
+   // Sucker Punch (enraged): vanishes, then appears right above you and strikes
+   (e,t)=>{const c=t%80;if(c<14)e.alpha=1-c/14;else if(c===14){e.x=clamp(tgt().x,40,W-40);e.y=clamp(tgt().y-170,60,200)}else if(c<28)e.alpha=(c-14)/14;else e.alpha=1;if(c===30){fan(e,5,2.6,.22,{col:TM.steel,r:5,shp:['gear','spin'],ty:'steel'});ring(e,10,1.3,rnd(0,1),{col:TM.fairy,r:4,ty:'fairy'})}}]});
+Object.assign(BOSSES.gallade,{cards:['Psycho Cut','Sacred Sword','Close Combat','Leaf Blade'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,100,.3)},
+  ph:[// Psycho Cut: it and its mirror image throw blades that stop, then dart at you
+   (e,t)=>{e.alpha=1;if(t%46===1)mirror(e,()=>{for(let k=0;k<IV(e,5,7);k++)eShot(e.x,e.y,Math.PI/2+(k-(IV(e,5,7)-1)/2)*.4,2.4,{acc:.95,min:0,reaim:{t:36,sp:3},col:TM.psy,r:5,shp:['crescent','dir'],ty:'psychic'})})},
+   // Sacred Sword: telegraphed lunges, with a cooldown so you can recover
+   (e,t)=>{e.alpha=1;dashTick(e,t,64,11,t=>trail(e,t,TM.lpsy,['diamond','spin'],4));if(!e.dashing&&!e.hold&&t%26===0)fan(e,3,2.6,.22,{col:TM.leaf,r:3.5,ty:'grass'})},
+   // Close Combat: fists rain down while blade rings spin out
+   (e,t)=>{e.alpha=1;if(t%13===0)eShot(rnd(10,W-10),-8,Math.PI/2,rnd(2.4,3),{col:TM.fight,r:5.5,ty:'fighting',shp:['knuckle','none']});if(t%32===16)ring(e,14,1.5,t,{col:TM.psy,r:4,shp:['diamond','spin'],ty:'psychic'})},
+   // Leaf Blade (enraged): two arm-blades sweep outward, leaves scatter
+   (e,t)=>{e.alpha=1;if(t%64===1)whips(e,TM.leaf,'grass',5);if(t%64===44)ring(e,12,1.6,t,{col:TM.leaf,r:4,shp:['leaf','dir'],ty:'grass'})}]});
+
+// ================= POISON SWAMP rework: bubbles rise from the muck, sludge puddles linger =================
+const SP={poi:'#b06bff',dpoi:'#7a3aa8',lpoi:'#d8a0ff',mud:'#8a6438',water:'#4aa8ff',lwater:'#8fd3ff',fight:'#ff8a5c',dark:'#6a4ac8',drag:'#7b8cff',fire:'#ff7a2a',gas:'#9b5bff'};
+// swamp bubbles: rise slowly from the bottom, wobble, then pop into a small ring
+const bubbles=(n,col=SP.poi,pop=SP.lpoi,ty='poison')=>{for(let i=0;i<n;i++){const x=rnd(20,W-20);eShot(x,H+10,-Math.PI/2+rnd(-.08,.08),rnd(.9,1.3),{r:7,col,ty,snake:{a:6,f:.06},split:{t:Math.floor(rnd(150,230)),n:8,sp:1.3,r:3.5,col:pop,ty},life:400})}};
+Object.assign(BOSSES.toxicroak,{cards:['Poison Jab','Drain Punch','Bounce','Toxic'],
+  move(e,a,ph){if(DM(e)||ph===2)return;MOV.strafe(e,a,100,.34)},
+  ph:[// Poison Jab: a warned line of needles, then a poison ring
+   (e,t)=>{if(t%44===1){const a0=aim(e),x=e.x,y=e.y;warn(x,y,a0,30,()=>{for(let k=0;k<7;k++)eShot(x,y,a0+rnd(-.05,.05),5-k*.45,{col:SP.lpoi,r:3.5,shp:['needle','dir'],ty:'poison'})})}if(t%44===22)ring(e,12,1.5,t,{col:SP.poi,r:4.5,ty:'poison'})},
+   // Drain Punch: fists swing out in bursts
+   (e,t)=>{if(t%9===0&&t%72<36)for(const s of[-1,1])eShot(e.x+s*14,e.y,Math.PI/2+s*Math.sin(t*.05)*.7,2.5,{col:t%18?SP.fight:SP.poi,r:5,shp:['knuckle','none'],ty:'fighting'})},
+   // Bounce: it leaps between lily pads, splashing rings where it lands
+   (e,t)=>{MOV.hop(e,t,80);if(t%80===79){shake=Math.max(shake,4);ring(e,IV(e,12,16),1.5,rnd(0,1),{col:SP.lwater,r:4.5,ty:'water'});fan(e,3,2.4,.3,{col:SP.fight,r:5,shp:['knuckle','none'],ty:'fighting'})}},
+   // Toxic (enraged): the swamp bubbles over and leaves toxic puddles
+   (e,t)=>{if(t%50===0)bubbles(IV(e,3,4));if(t%110===30)lavaPool(tgt().x+rnd(-40,40),tgt().y+rnd(-30,30),24,50,150,1);if(t%30===15)fan(e,3,2.5,.28,{col:SP.poi,r:4.5,ty:'poison'})}]});
+Object.assign(BOSSES.swampert,{cards:['Muddy Water','Earthquake','Hydro Pump','Surf'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.009)*W*.24,104,.04)},
+  ph:[// Muddy Water: a warned wall of mud from the side, with a gap at your height
+   (e,t)=>{if(t%70===1){const L=Math.random()<.5,gy=clamp(tgt().y+rnd(-40,40),150,H-60);for(let k=0;k<14;k++){const y=gy+(k-6.5)*14;if(Math.abs(y-tgt().y)<24)continue;warn(L?0:W,y,L?0:Math.PI,34,()=>eShot(L?-6:W+6,y,L?0:Math.PI,2.8,{col:SP.mud,r:5,ty:'ground'}))}}if(t%35===18)fan(e,3,2.2,.3,{col:SP.water,r:4,ty:'water'})},
+   // Earthquake: the swamp floor shakes and muddy bubbles rise
+   (e,t)=>{if(t%40===0){shake=Math.max(shake,5);ring(e,20,.7,rnd(0,1),{acc:1.04,max:3.4,col:SP.mud,r:5.5,shp:['rock','spin'],ty:'ground'})}if(t%60===30)bubbles(2,SP.mud,SP.lwater,'ground')},
+   // Hydro Pump: a water beam sweeps away from you, with rain on the side
+   (e,t)=>{if(t%100===10)sweepAway(e,SP.water,'water',7);if(t%4===0)eShot(rnd(0,W),-8,Math.PI/2+.12,rnd(3,3.6),{col:SP.lwater,r:3,ty:'water'})},
+   // Surf (enraged): waves roll down the screen, each with a gap to slip through
+   (e,t)=>{if(t%46===0){const g=clamp(tgt().x+rnd(-70,70),40,W-40);for(let x=8;x<W;x+=16){if(Math.abs(x-g)<IV(e,34,28))continue;eShot(x,-8,Math.PI/2,1.8,{col:(x/16|0)%2?SP.water:SP.lwater,r:5,ty:'water'})}}if(t%46===23)fan(e,3,2.2,.3,{col:SP.mud,r:5,shp:['rock','spin']})}]});
+Object.assign(BOSSES.muk,{cards:['Sludge Bomb','Gunk Shot','Minimize','Acid Armor'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.006)*W*.2,104,.03)},
+  ph:[// Sludge Bomb: blobs burst into droplets, and splatter puddles near you
+   (e,t)=>{if(t%50===1)for(let i=-1;i<=1;i++)eShot(e.x,e.y,aim(e)+i*.55,1.8,{r:11,col:SP.dpoi,ty:'poison',split:{t:50,n:IV(e,10,14),sp:1.6,r:3.5,col:SP.lpoi,ty:'poison'}});if(t%100===60)lavaPool(tgt().x+rnd(-50,50),tgt().y+rnd(-40,20),24,50,140,1)},
+   // Gunk Shot: sludge sprays out in every direction
+   (e,t)=>{if(e.sc0)e.sc+=(e.sc0-e.sc)*.08;if(t%8===0)eShot(e.x,e.y,Math.PI/2+rnd(-1.2,1.2),rnd(1.8,2.6),{acc:.985,max:3,col:SW[t%4],r:rnd(4,7),life:360,ty:'poison'});if(t%60===30)fan(e,5,2.2,.25,{col:SP.dpoi,r:5,ty:'poison'})},
+   // Minimize: it shrinks and spins out sludge spirals
+   (e,t)=>{e.sc0=e.sc0||e.sc;e.sc+=(e.sc0*.6-e.sc)*.06;if(t%3===0)for(let k=0;k<3;k++)eShot(e.x,e.y,t*.06+k*2.094,1.9,{col:SW[k],r:5,ty:'poison'});if(t%44===22)eShot(e.x,e.y,aim(e),2.6,{hom:.03,homT:70,r:7,col:SP.lpoi,ty:'poison'})},
+   // Acid Armor (enraged): it melts into the swamp. Bubbles everywhere, rings that speed up
+   (e,t)=>{if(e.sc0)e.sc+=(e.sc0-e.sc)*.08;if(t%40===0)bubbles(IV(e,3,4));if(t%40===20)ring(e,16,.5,t*.1,{acc:1.035,max:3,col:SP.poi,r:5,ty:'poison'})}]});
+Object.assign(BOSSES.skuntank,{cards:['Smokescreen','Night Slash','Toxic Spikes','Flamethrower'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,102,.32)},
+  ph:[// Smokescreen: the swamp goes dark, slow gas clouds drift out
+   (e,t)=>{darkF=Math.max(darkF,22);if(t%34===0)for(let k=0;k<6;k++)eShot(e.x,e.y,k/6*TAU+t*.02,.9,{r:9,col:SP.gas,life:300,acc:1.01,max:1.8,ty:'poison'});if(t%16===8)eShot(e.x,e.y,aim(e)+rnd(-.3,.3),2.6,{col:SP.dark,r:4,ty:'dark'})},
+   // Night Slash: crescents fan out in pairs
+   (e,t)=>{if(t%32===0)for(const s of[-1,1])for(let k=0;k<5;k++)eShot(e.x,e.y,aim(e)+s*(.22+k*.13),2.4+k*.12,{col:SP.dark,r:4.5,ty:'dark',shp:['crescent','dir']});if(t%32===16)ring(e,12,1.5,t,{col:SP.poi,r:4,ty:'poison'})},
+   // Toxic Spikes: spikes stick in the mud, then pop
+   (e,t)=>{if(t%34===0)for(let k=0;k<2;k++)eShot(e.x,e.y,Math.PI/2+rnd(-.8,.8),2,{acc:.97,mine:{stop:44,t:78,n:IV(e,6,8),sp:1.6,col:SP.poi},col:SP.dpoi,r:6,shp:['needle','dir'],ty:'poison'})},
+   // Flamethrower (enraged): it lights its own gas. A fire beam sweeps away, embers rain
+   (e,t)=>{if(t%96===10)sweepAway(e,SP.fire,'fire',6);if(t%6===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(1.6,2.2),{col:t%12?SP.fire:SP.gas,r:4,ty:'fire'})}]});
+Object.assign(BOSSES.dragalge,{cards:['Dragon Pulse','Sludge Wave','Toxic','Draco Meteor'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.01)*W*.28,104,.05)},
+  ph:[// Dragon Pulse: three warned beams, then dragon rings
+   (e,t)=>{if(t%60===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-1;k<=1;k++)warn(x,y,a0+k*.38,36,()=>beam(x,y,a0+k*.38,{col:SP.drag,r:4,life:30,ty:'dragon'}))}if(t%30===15)ring(e,10,1.5,t,{col:SP.poi,r:4,ty:'poison'})},
+   // Sludge Wave: the swamp boils. Bubbles rise from below while stars spin out
+   (e,t)=>{if(t%44===0)bubbles(IV(e,3,4));if(t%5===0)for(let k=0;k<2;k++)eShot(e.x,e.y,t*.1*(k?1:-1),2,{col:k?SP.drag:SP.poi,r:4,shp:['star','spin'],ty:'dragon'})},
+   // Toxic: homing toxic orbs with a drizzle of sludge
+   (e,t)=>{if(t%34===0)for(let k=0;k<4;k++)eShot(e.x,e.y,k*1.571+t*.03,1.6,{hom:.035,homT:90,col:SP.lpoi,r:6,ty:'poison'});if(t%10===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.2,3),{col:SP.dpoi,r:4,ty:'poison'})},
+   // Draco Meteor (enraged): meteors crash down on warned spots and shatter
+   (e,t)=>{if(t%40===1)for(const x of[tgt().x,rnd(30,W-30)])warn(x,-5,Math.PI/2,36,()=>eShot(x,-10,Math.PI/2,4,{r:10,col:SP.drag,ty:'dragon',shp:['star','spin'],split:{t:Math.floor(clamp(tgt().y-30,60,H)/4),n:10,sp:1.7,r:4,col:'#c8d0ff',ty:'dragon'}}));if(t%40===20)fan(e,3,2.3,.3,{col:SP.poi,r:4,ty:'poison'})}]});
+
+// ================= SKY RUINS rework: updrafts, cloud cover and dives from above =================
+const SK={w:'#ffffff',sky:'#8fd3ff',drag:'#7b8cff',pdrag:'#c07bff',fire:'#ff7a2a',gold:'#ffd24a',pink:'#ff9ae0',blue:'#5ab4ff',steel:'#c8ccd8',lsteel:'#e8f0ff',cloud:'#f4f8ff'};
+// updraft: warned, then a gentle vertical push for a while (focus resists it)
+const updraft=(t,per=260)=>{if(!liftF&&t%per===1)liftF={vy:(tgt().y>H*.6?-1:1)*(Math.random()<.75?1:-1)*.55,t:150,warm:44}};
+Object.assign(BOSSES.altaria,{cards:['Cotton Guard','Sing','Dragon Pulse','Moonblast'],
+  move(e,a){lerpTo(e,W/2+Math.sin(a*.012)*W*.32,95+Math.sin(a*.03)*20,.04)},
+  ph:[// Cotton Guard: big fluffy clouds drift down, with sky-blue shots in between
+   (e,t)=>{if(t%26===0)for(let k=0;k<5;k++)eShot(e.x,e.y,Math.PI/2+(k-2)*.4+rnd(-.1,.1),1,{r:8,col:SK.cloud,life:320,acc:1.008,max:1.8,ty:'flying'});if(t%14===7)eShot(e.x,e.y,aim(e),2.7,{col:SK.sky,r:3.5,ty:'flying'})},
+   // Sing: notes ripple outward in rings with two gaps that turn
+   (e,t)=>{if(t%26===0){const g=t*.1;for(let i=0;i<24;i++){const a=i/24*TAU;if(ANG(a,g)<.4||ANG(a,g+Math.PI)<.4)continue;eShot(e.x,e.y,a,1.7,{col:i%2?SK.sky:SK.w,r:4,shp:['star','spin'],ty:'normal'})}}},
+   // Dragon Pulse: three warned beams, then a cloud ring
+   (e,t)=>{if(t%50===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-1;k<=1;k++)warn(x,y,a0+k*.34,36,()=>beam(x,y,a0+k*.34,{col:SK.drag,r:4,life:30,ty:'dragon'}))}if(t%25===12)ring(e,12,1.4,t,{col:SK.w,r:5,ty:'flying'})},
+   // Moonblast (enraged): slow moons drift out and burst into stars, while an updraft blows
+   (e,t)=>{updraft(t,240);if(t%60===1)for(const i of[-1,1])eShot(e.x+i*20,e.y,Math.PI/2+i*.4,1.3,{r:8,col:'#fff3c0',ty:'fairy',split:{t:60,n:IV(e,8,10),sp:1.6,r:4,col:SK.sky,ty:'fairy'}});if(t%30===15)fan(e,3,2.4,.25,{col:SK.drag,r:4,ty:'dragon'})}]});
+Object.assign(BOSSES.togekiss,{cards:['Air Slash','Dazzling Gleam','Aura Sphere','Tailwind'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,100,.34)},
+  ph:[// Air Slash: wind blades fan out, freeze, and dart at you
+   (e,t)=>{if(t%44===0)for(let k=0;k<7;k++)eShot(e.x,e.y,Math.PI/2+(k-3)*.32,2.4,{acc:.95,min:0,reaim:{t:36,sp:3},col:SK.lsteel,r:4.5,shp:['crescent','dir'],ty:'flying'});if(t%44===22)ring(e,10,1.4,t,{col:SK.pink,r:4.5,shp:['heart','none'],ty:'fairy'})},
+   // Dazzling Gleam: three-armed spiral of hearts and light
+   (e,t)=>{if(t%5===0)for(let k=0;k<3;k++)eShot(e.x,e.y,t*.065+k*2.094,1.9,{col:k?SK.pink:SK.w,r:4.5,shp:['heart','none'],ty:'fairy'})},
+   // Aura Sphere: homing spheres while hearts fall from the clouds
+   (e,t)=>{if(t%40===0)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.7,1.6,{hom:.035,homT:90,col:SK.blue,r:7,ty:'fighting'});if(t%10===5)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.2,3),{col:SK.pink,r:4,shp:['heart','none'],ty:'fairy'})},
+   // Tailwind (enraged): the wind turns, pushing you up or down, as blades sweep
+   (e,t)=>{updraft(t,220);if(t%30===0)fan(e,5,2.4,.22,{col:SK.lsteel,r:4.5,shp:['crescent','dir'],ty:'flying'});if(t%30===15)ring(e,12,1.5,t,{col:SK.pink,r:4,shp:['heart','none'],ty:'fairy'})}]});
+Object.assign(BOSSES.salamence,{cards:['Flamethrower','Draco Meteor','Fly','Outrage'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,100,.36)},
+  ph:[// Flamethrower: a fire beam sweeps away from you, embers spray
+   (e,t)=>{if(t%90===10)sweepAway(e,SK.fire,'fire',7);if(t%5===0)eShot(e.x,e.y,rnd(0,TAU),1.4,{col:SK.gold,r:3.5,shp:['flame','dirf'],ty:'fire'})},
+   // Draco Meteor: meteors fall on warned spots and burst
+   (e,t)=>{if(t%54===1)for(let k=0;k<IV(e,3,4);k++){const x=k?rnd(20,W-20):tgt().x;warn(x,-5,Math.PI/2,40,()=>eShot(x,-10,Math.PI/2,4.5,{r:10,col:SK.fire,ty:'dragon',split:{t:40,n:8,sp:2,r:3.5,col:SK.gold,ty:'fire'}}))}if(t%27===13)fan(e,3,2.5,.25,{col:SK.drag,r:4,ty:'dragon'})},
+   // Fly: it soars off-screen, then dives (with a warning) leaving fire behind
+   (e,t)=>{dashTick(e,t,62,12,t=>trail(e,t,SK.fire,['flame','dirf'],3));if(!e.dashing&&!e.hold&&t%24===0)fan(e,3,2.4,.28,{col:SK.drag,r:4,ty:'dragon'})},
+   // Outrage (enraged): rampaging rings of dragon fire, with falling meteors
+   (e,t)=>{if(t%30===0)ring(e,IV(e,14,18),1.7,t*.13,{col:t%60?SK.drag:SK.fire,r:4.5,ty:'dragon'});if(t%60===45){const x=tgt().x;warn(x,-5,Math.PI/2,36,()=>eShot(x,-10,Math.PI/2,4.5,{r:10,col:SK.fire,ty:'dragon',split:{t:40,n:8,sp:2,r:3.5,col:SK.gold}}))}}]});
+Object.assign(BOSSES.noivern,{cards:['Supersonic','Air Slash','Hurricane','Boomburst'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,98,.36)},
+  ph:[// Supersonic: double sound rings, each with a gap
+   (e,t)=>{if(t%32===0){const g=aim(e)+rnd(-.8,.8);for(let r=0;r<2;r++)for(let i=0;i<24;i++){const a=i/24*TAU+r*.13;if(ANG(a,g)<.4)continue;eShot(e.x,e.y,a,1.9+r*.7,{col:r?SK.pdrag:SK.drag,r:3.5,ty:'dragon'})}}},
+   // Air Slash: blades whirl out in four arms, changing direction
+   (e,t)=>{if(t%5===0){const d=(t/60|0)%2?1:-1;for(let k=0;k<4;k++)eShot(e.x,e.y,t*.05*d+k*1.571,2.2,{col:SK.lsteel,r:4.5,shp:['crescent','dir'],ty:'flying'})}},
+   // Hurricane: an updraft blows while wind walls slide in from the sides
+   (e,t)=>{updraft(t,230);if(t%56===1)for(const L of[0,1])for(let k=0;k<12;k++){const y=ST+50+k*26+(L?13:0);eShot(L?-6:W+6,y,L?.15:Math.PI-.15,0,{w:1+k*3,wv:[L?2.4:-2.4,.35],col:SK.pdrag,r:4,ty:'flying'})}if(t%28===14)fan(e,3,2.5,.2,{col:SK.drag,r:4,ty:'dragon'})},
+   // Boomburst (enraged): its ears blast. Expanding rings that slow, then speed up
+   (e,t)=>{if(t%36===0){shake=Math.max(shake,4);ring(e,IV(e,22,28),2.6,t*.1,{acc:.97,min:.6,col:SK.pdrag,r:4,ty:'normal'})}if(t%36===18)ring(e,16,.8,t*.1+.1,{acc:1.03,max:3,col:SK.w,r:3.5,ty:'normal'})}]});
+Object.assign(BOSSES.bskarmory,{cards:['Steel Wing','Spikes','Air Cutter','Brave Bird'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,100,.34)},
+  ph:[// Steel Wing: steel feathers fan out from both wings
+   (e,t)=>{if(t%22===0)for(const s of[-1,1])for(let k=0;k<5;k++)eShot(e.x+s*18,e.y,Math.PI/2+s*(.15+k*.22),2.6,{col:SK.steel,r:4.5,shp:['shard','dir'],ty:'steel'});if(t%22===11)ring(e,10,1.5,t,{col:SK.lsteel,r:4,ty:'flying'})},
+   // Spikes: spikes float into place and burst
+   (e,t)=>{if(t%34===0)for(let k=0;k<2;k++)eShot(e.x,e.y,Math.PI/2+rnd(-.8,.8),2,{acc:.97,mine:{stop:44,t:78,n:IV(e,6,8),sp:1.6,col:SK.steel},col:'#8a8aa0',r:6,shp:['needle','dir'],ty:'steel'});if(t%5===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.4,3.2),{col:SK.steel,r:3,shp:['needle','dir'],ty:'steel'})},
+   // Air Cutter: three warned wind beams, then golden needles at you
+   (e,t)=>{if(t%46===1){const x=e.x,y=e.y,a0=aim(e);for(let k=-1;k<=1;k++){const a=a0+k*.45;warn(x,y,a,34,()=>beam(x,y,a,{col:SK.steel,r:3.5,life:30,ty:'flying'}))}}if(t%12===0)eShot(e.x,e.y,aim(e),3.2,{col:SK.gold,r:3.5,shp:['needle','dir'],ty:'steel'})},
+   // Brave Bird (enraged): reckless dives with a warning and cooldown, feathers everywhere
+   (e,t)=>{dashTick(e,t,58,12,t=>trail(e,t,SK.steel,['shard','dir'],3));if(!e.dashing&&!e.hold&&t%22===0)ring(e,10,1.6,t,{col:SK.lsteel,r:4,ty:'flying'})}]});
+
+// ================= Hoenn weather trio rework =================
+const HW={sea:'#3d8fe0',water:'#5ab4ff',foam:'#d8f0ff',drop:'#8fd3ff',bolt:'#fff27a',sand:'#c8a060',rock:'#a8885a',fire:'#ff7a2a',sun:'#ffd27a',grn:'#3fbf7a',lgrn:'#b8ffd0',gold:'#ffd27a',wind:'#e8f0ff'};
+Object.assign(BOSSES.kyogre,{cards:['Water Pulse','Aqua Ring','Water Spout','Thunder','Whirlpool','Origin Pulse'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.006)*W*.22,110,.03)},
+  ph:[// Water Pulse: a turning ring of water with a gap
+   (e,t)=>{if(t%38===0){const gap=aim(e)+rnd(-.6,.6);for(let i=0;i<28;i++){const a=i/28*TAU+t*.01;if(ANG(a,gap)<.32)continue;eShot(e.x,e.y,a,1.6,{r:6,col:HW.sea,ty:'water'})}}},
+   // Aqua Ring: bubbles circle it like a shield, then launch at you one by one
+   (e,t)=>{if(t%96===1)for(let i=0;i<14;i++)eShot(e.x,e.y,0,0,{orb:{a:i/14*TAU,r:0,host:e},w:44+i*4,wv:'aim',wsp:2.5,col:HW.water,r:5.5,ty:'water'});if(t%48===24)ring(e,14,1.4,t,{col:HW.foam,r:4,ty:'water'})},
+   // Water Spout: geysers burst up from the sea floor under warned spots
+   (e,t)=>{if(t%42===1)for(const x of[tgt().x,rnd(20,W-20),rnd(20,W-20)])warn(x,H+5,-Math.PI/2,34,()=>{for(let k=0;k<8;k++)eShot(x+rnd(-6,6),H+8,-Math.PI/2,0,{w:1+k*4,wv:[rnd(-.4,.4),-4],col:HW.water,r:5,shp:['drop','dir'],ty:'water'})});if(t%42===21)ring(e,16,1.6,t,{col:HW.drop,r:4,ty:'water'})},
+   // Thunder: the storm strikes in lanes, two are always safe
+   (e,t)=>{if(t%64===1)thunderLanes(6,2,40);if(t%4===0)eShot(e.x,e.y,t*.15,1.9,{col:HW.water,r:3.5,ty:'water'})},
+   // Whirlpool: the sea drags you in while water spirals around the eye
+   (e,t)=>{const c=t%190;if(c===1)pullF={x:clamp(tgt().x,80,W-80),y:H*.6,str:.3,t:160};if(pullF&&t%5===0){const a=t*.2;eShot(pullF.x+Math.cos(a)*140,pullF.y+Math.sin(a)*140,a+Math.PI/2+.5,2,{cv:.02,col:HW.water,r:4.5,life:150,shp:['drop','dir'],ty:'water'})}if(t%40===20)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.8,2,{hom:.035,homT:80,r:6,col:HW.sea,ty:'water'})},
+   // Origin Pulse: walls of water fall, the gap shifts a little each time so you can follow it
+   (e,t)=>{if(t%44===0){e.og=clamp((e.og??tgt().x)+rnd(-60,60),40,W-40);for(let x=8;x<W;x+=14)if(Math.abs(x-e.og)>IV(e,32,26))eShot(x,-8,Math.PI/2,2.4,{r:4.5,col:HW.sea,shp:['drop','dir'],ty:'water'})}if(t%44===22)eShot(e.x,e.y,aim(e),2,{r:8,col:HW.drop,ty:'water',split:{t:40,n:10,sp:1.9,r:3.5,col:HW.foam,ty:'water'}})}]});
+Object.assign(BOSSES.groudon,{cards:['Precipice Blades','Fire Blast','Earthquake','Solar Beam','Eruption','Rock Tomb'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.006)*W*.2,112,.03)},
+  ph:[// Precipice Blades: stone blades erupt under you. One of the three is always safe
+   (e,t)=>{if(t%50===1){const xs=[tgt().x-40,tgt().x,tgt().x+40].map(x=>clamp(x,10,W-10)),sk=Math.floor(Math.random()*3);xs.forEach((x,j)=>{if(j===sk)return;warn(x,H+5,-Math.PI/2,36,()=>{for(let k=0;k<7;k++)eShot(x+rnd(-5,5),H+8,-Math.PI/2,0,{w:1+k*4,wv:[0,-4],col:HW.sand,r:6,shp:['needle','dir'],ty:'ground'})})})}if(t%25===12)fan(e,3,2.2,.3,{col:HW.fire,r:4,ty:'fire'})},
+   // Fire Blast: huge fireballs burst into embers
+   (e,t)=>{if(t%42===0)for(let i=-1;i<=1;i++)eShot(e.x,e.y,aim(e)+i*.4,2.1,{r:9,col:HW.fire,ty:'fire',shp:['flame','dirf'],split:{t:45,n:IV(e,9,11),sp:1.8,r:4,col:HW.sun,ty:'fire'}})},
+   // Earthquake: the ground cracks in rings while rocks fly
+   (e,t)=>{if(t%40===0){shake=Math.max(shake,6);ring(e,24,.6,rnd(0,1),{acc:1.04,max:3.6,col:HW.sand,r:6,shp:['rock','spin'],ty:'ground'})}if(t%7===3)eShot(e.x,e.y,Math.PI/2+rnd(-.9,.9),rnd(2,3),{col:HW.rock,r:3.5,shp:['rock','spin'],ty:'rock'})},
+   // Solar Beam: the sun blazes, it charges... then a huge beam sweeps away from you
+   (e,t)=>{const c=t%100;if(c>10&&c<40)e.flash=c%6<3?2:0;if(c===10){pop(e.x,e.y-50,'☀','#ffd27a',30,14);sweepAway(e,HW.sun,'grass',8)}if(c%25===0)fan(e,5,2.3,.25,{col:HW.sand,r:4,ty:'ground'})},
+   // Eruption: magma blasts skyward and lava pools bubble up near you
+   (e,t)=>{if(t%4===0)eShot(e.x,e.y,-Math.PI/2+rnd(-1.1,1.1),rnd(3,4.6),{ay:.075,col:t%8?HW.fire:HW.sun,r:4.5,ty:'fire'});if(t%90===1)for(let k=0;k<IV(e,2,3);k++)lavaPool(k?rnd(40,W-40):tgt().x+rnd(-40,40),k?rnd(ST+140,H-60):tgt().y+rnd(-30,30),26,50,150)},
+   // Rock Tomb: rock walls slide in from both sides. Stay in the gap
+   (e,t)=>{if(t%64===1){const gy=clamp(tgt().y,ST+90,H-50),g=IV(e,30,24);for(const s of[-1,1])for(let k=0;k<11;k++){const y=gy+(k-5)*18;if(Math.abs(y-gy)<g)continue;warn(s<0?0:W,y,s<0?0:Math.PI,30,()=>eShot(s<0?-6:W+6,y,s<0?0:Math.PI,2.4,{col:HW.rock,r:6,shp:['rock','spin'],ty:'rock'}))}}if(t%32===16)for(const k of[-1,1])eShot(e.x,e.y,aim(e)+k*.5,2.2,{hom:.035,homT:80,col:HW.sand,r:5,shp:['rock','spin'],ty:'rock'})}]});
+Object.assign(BOSSES.rayquazab,{cards:['Dragon Ascent','Air Slash','Dragon Pulse','Twister','Draco Meteor','Hyper Beam'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,108,.3)},
+  ph:[// Dragon Ascent: telegraphed dives (with a cooldown), leaving green stars behind
+   (e,t)=>{dashTick(e,t,64,13,t=>trail(e,t,HW.grn,['star','spin'],3));if(!e.dashing&&!e.hold&&t%24===0)fan(e,3,2.5,.26,{col:HW.gold,r:4,ty:'flying',shp:['crescent','dir']})},
+   // Air Slash: wind blades fan out, freeze, then dart at you
+   (e,t)=>{if(t%44===0)for(let k=0;k<IV(e,7,9);k++)eShot(e.x,e.y,Math.PI/2+(k-(IV(e,7,9)-1)/2)*.3,2.4,{acc:.95,min:0,reaim:{t:36,sp:3},col:HW.wind,r:4.5,shp:['crescent','dir'],ty:'flying'});if(t%44===22)ring(e,12,1.5,t,{col:HW.grn,r:4,shp:['star','spin'],ty:'dragon'})},
+   // Dragon Pulse: three warned beams, then a ring of light
+   (e,t)=>{if(t%56===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-1;k<=1;k++)warn(x,y,a0+k*.32,40,()=>beam(x,y,a0+k*.32,{col:HW.grn,r:4,life:30,ty:'dragon'}))}if(t%28===14)ring(e,14,1.7,t,{col:HW.gold,r:3.5,ty:'dragon'})},
+   // Twister: an updraft blows while a double spiral twists out
+   (e,t)=>{updraft(t,230);if(t%3===0)for(let k=0;k<2;k++)eShot(e.x,e.y,t*.1+k*Math.PI,2,{col:k?HW.grn:HW.gold,r:4,ty:k?'dragon':'flying',shp:k?['star','spin']:['crescent','dir']})},
+   // Draco Meteor: meteors fall from space onto warned spots
+   (e,t)=>{if(t%50===1)for(let k=0;k<IV(e,3,4);k++){const x=k?rnd(20,W-20):tgt().x;warn(x,-5,Math.PI/2,40,()=>eShot(x,-10,Math.PI/2,4.5,{r:10,col:HW.grn,ty:'dragon',shp:['star','spin'],split:{t:40,n:8,sp:2,r:3.5,col:HW.lgrn,ty:'dragon'}}))}if(t%25===12)fan(e,3,2.4,.3,{col:HW.gold,r:4})},
+   // Hyper Beam: a long charge, then a massive beam sweeps away from you
+   (e,t)=>{const c=t%110;if(c<36)e.flash=c%6<3?2:0;if(c===1)sweepAway(e,HW.gold,'normal',10);if(c%4===0&&c>40)for(let k=0;k<3;k++)eShot(e.x,e.y,t*.07+k*2.094,2.2,{col:HW.grn,r:4,shp:['star','spin'],ty:'dragon'})}]});
+
+// ================= Hoenn Masters rework: Desolate Land, Primordial Sea, Delta Stream =================
+const PM={mag:'#ff6a1a',sun:'#ffd27a',sand:'#c8a060',rock:'#a8885a',lava:'#ff3a1a',sea:'#3d8fe0',water:'#5ab4ff',foam:'#d8f0ff',drop:'#8fd3ff',ice:'#bfe8ff',grn:'#3fbf7a',lgrn:'#b8ffd0',gold:'#ffd27a',wind:'#e8f0ff'};
+Object.assign(BOSSES.pgroudon,{cards:['Desolate Land','Precipice Blades','Eruption','Earthquake','Solar Beam','Fissure','Rock Tomb','Continental Crush'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.005)*W*.2,112,.025)},
+  ph:[// Desolate Land: the sun scorches the field. Lava pools bubble up, fire rings roll out
+   (e,t)=>{heatF=Math.max(heatF,40);if(t%80===1)for(let k=0;k<3;k++)lavaPool(k?rnd(40,W-40):tgt().x+rnd(-40,40),k?rnd(ST+140,H-60):tgt().y+rnd(-30,30),26,50,160);if(t%30===0)ring(e,18,1.5,t*.1,{col:t%60?PM.mag:PM.sun,r:4.5,shp:['flame','dirf'],ty:'fire'})},
+   // Precipice Blades: blades erupt under you. One near spot is always safe
+   (e,t)=>{heatF=Math.max(heatF,40);if(t%42===1){const xs=[tgt().x-40,tgt().x,tgt().x+40,rnd(20,W-20)].map(x=>clamp(x,10,W-10)),sk=Math.floor(Math.random()*3);xs.forEach((x,j)=>{if(j===sk)return;warn(x,H+5,-Math.PI/2,34,()=>{for(let k=0;k<8;k++)eShot(x+rnd(-5,5),H+8,-Math.PI/2,0,{w:1+k*4,wv:[0,-4.3],col:k%2?PM.sand:PM.mag,r:6,shp:['needle','dir'],ty:'ground'})})})}if(t%21===10)fan(e,3,2.4,.3,{col:PM.mag,r:4,ty:'fire'})},
+   // Eruption: magma rains back down, pools form near you
+   (e,t)=>{heatF=Math.max(heatF,40);if(t%3===0)eShot(e.x,e.y,-Math.PI/2+rnd(-1.3,1.3),rnd(3.4,5),{ay:.08,col:t%6?PM.mag:PM.sun,r:5,ty:'fire'});if(t%70===1)lavaPool(tgt().x+rnd(-30,30),tgt().y+rnd(-20,20),26,50,140)},
+   // Earthquake: cracked rings speed outward, rocks fly
+   (e,t)=>{heatF=Math.max(heatF,40);if(t%34===0){shake=Math.max(shake,7);ring(e,26,.5,rnd(0,1),{acc:1.045,max:3.8,col:PM.sand,r:6,shp:['rock','spin'],ty:'ground'})}if(t%34===17)ring(e,14,1.8,t,{col:PM.mag,r:4.5,ty:'fire'})},
+   // Solar Beam: no charging needed in this sun. Two beams sweep away from you
+   (e,t)=>{heatF=Math.max(heatF,40);const c=t%90;if(c===1)sweepAway(e,PM.sun,'grass',8);if(c===46){const x=e.x,y=e.y,a=aim(e)+(Math.random()<.5?-.9:.9);warn(x,y,a,30,()=>beam(x,y,a,{col:PM.sun,r:6,life:34,ty:'grass'}))}if(t%10===5)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.4,3),{col:PM.mag,r:4.5,ty:'fire'})},
+   // Fissure: cracks chase you across the floor
+   (e,t)=>{heatF=Math.max(heatF,40);const c=t%84;if(c===1){e.fx=tgt().x;e.fd=tgt().x<W/2?1:-1}if(c<=49&&c%12===1){const x=clamp(e.fx+e.fd*((c-1)/12)*58,16,W-16);warn(x,H+5,-Math.PI/2,36,()=>{shake=Math.max(shake,5);beam(x,H+8,-Math.PI/2,{col:PM.lava,r:6,life:26,ty:'ground'})})}if(t%20===10)fan(e,3,2.5,.28,{col:PM.sand,r:4.5,shp:['rock','spin'],ty:'ground'})},
+   // Rock Tomb: molten rock walls close in from both sides. Stay in the gap
+   (e,t)=>{heatF=Math.max(heatF,40);if(t%56===1){const gy=clamp(tgt().y,ST+90,H-50);for(const s of[-1,1])for(let k=0;k<13;k++){const y=gy+(k-6)*16;if(Math.abs(y-gy)<24)continue;warn(s<0?0:W,y,s<0?0:Math.PI,28,()=>eShot(s<0?-6:W+6,y,s<0?0:Math.PI,2.6,{col:k%2?PM.rock:PM.mag,r:6,shp:['rock','spin'],ty:'rock'}))}}if(t%28===14)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.6,2.2,{hom:.035,homT:80,col:PM.sun,r:5,ty:'fire'})},
+   // Continental Crush (finale): it leaps off-screen and crashes down where its shadow locks
+   (e,t)=>{heatF=Math.max(heatF,40);const c=t%130;stompTick(e,c,1,26,PM.mag);if(c===81){ring(e,18,2.4,rnd(0,1),{col:PM.sand,r:5,shp:['rock','spin'],ty:'ground'});for(let k=0;k<3;k++)lavaPool(e.x+rnd(-70,70),e.y+rnd(-50,50),22,40,120)}if(c>90&&t%6===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.4,3.2),{col:PM.rock,r:5,shp:['rock','spin'],ty:'rock'})}]});
+Object.assign(BOSSES.pkyogre,{cards:['Primordial Sea','Water Spout','Thunder','Whirlpool','Aqua Ring','Ice Beam','Origin Pulse','Tidal Finale'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.006)*W*.22,112,.03)},
+  ph:[// Primordial Sea: a downpour, and turning rings with a gap
+   (e,t)=>{if(t%32===0){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<32;i++){const a=i/32*TAU+t*.01;if(ANG(a,gap)<.3)continue;eShot(e.x,e.y,a,1.7,{r:6,col:PM.sea,ty:'water'})}}if(t%3===0)eShot(rnd(-40,W),-6,Math.PI/2-.3,rnd(2.8,3.4),{col:PM.drop,r:3,shp:['drop','dir'],ty:'water'})},
+   // Water Spout: geysers erupt from the sea floor
+   (e,t)=>{if(t%36===1)for(const x of[tgt().x,rnd(20,W-20),rnd(20,W-20),rnd(20,W-20)])warn(x,H+5,-Math.PI/2,32,()=>{for(let k=0;k<9;k++)eShot(x+rnd(-5,5),H+8,-Math.PI/2,0,{w:1+k*3,wv:[rnd(-.4,.4),-4.4],col:PM.water,r:5,shp:['drop','dir'],ty:'water'})});if(t%18===9)fan(e,3,2.4,.3,{col:PM.foam,r:4,ty:'water'})},
+   // Thunder: the storm strikes in lanes. Two are safe
+   (e,t)=>{if(t%54===1)thunderLanes(7,2,38);if(t%3===0)eShot(e.x,e.y,t*.15,2.1,{col:PM.water,r:4,ty:'water'})},
+   // Whirlpool: a stronger pull, a tighter spiral
+   (e,t)=>{const c=t%180;if(c===1)pullF={x:clamp(tgt().x,80,W-80),y:H*.58,str:.36,t:150};if(pullF&&t%4===0){const a=t*.22;eShot(pullF.x+Math.cos(a)*140,pullF.y+Math.sin(a)*140,a+Math.PI/2+.5,2.1,{cv:.022,col:PM.water,r:4.5,life:150,shp:['drop','dir'],ty:'water'})}if(t%36===18)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.8,2.1,{hom:.04,homT:80,r:6,col:PM.sea,ty:'water'})},
+   // Aqua Ring: two rings of bubbles orbit, then launch one by one
+   (e,t)=>{if(t%90===1)for(let i=0;i<18;i++)eShot(e.x,e.y,0,0,{orb:{a:i/18*TAU,r:0,host:e},w:40+i*3,wv:'aim',wsp:2.7,col:i%2?PM.water:PM.foam,r:5.5,ty:'water'});if(t%30===15)ring(e,16,1.5,t,{col:PM.drop,r:4,ty:'water'})},
+   // Ice Beam: a freezing beam sweeps away from you, snowflakes scatter
+   (e,t)=>{if(t%84===10)sweepAway(e,PM.ice,'ice',7);if(t%6===0)eShot(e.x,e.y,rnd(0,TAU),1.6,{col:PM.ice,r:4,shp:['flake','spin'],ty:'ice'})},
+   // Origin Pulse: falling water walls, the gap drifts so you can follow it
+   (e,t)=>{if(t%38===0){e.og=clamp((e.og??tgt().x)+rnd(-60,60),40,W-40);for(let x=6;x<W;x+=12)if(Math.abs(x-e.og)>28)eShot(x,-8,Math.PI/2,2.6,{r:4.5,col:PM.sea,shp:['drop','dir'],ty:'water'})}if(t%19===9)eShot(e.x,e.y,aim(e),2,{r:9,col:PM.drop,ty:'water',split:{t:40,n:12,sp:2,r:3.5,col:PM.foam,ty:'water'}})},
+   // Tidal Finale: walls from above and rings from Kyogre at once
+   (e,t)=>{if(t%46===0){e.og=clamp((e.og??tgt().x)+rnd(-50,50),40,W-40);for(let x=6;x<W;x+=12)if(Math.abs(x-e.og)>30)eShot(x,-8,Math.PI/2,2.2,{r:4.5,col:PM.sea,shp:['drop','dir'],ty:'water'})}if(t%46===23){const gap=aim(e)+rnd(-.4,.4);for(let i=0;i<34;i++){const a=i/34*TAU;if(ANG(a,gap)<.3)continue;eShot(e.x,e.y,a,1.8,{r:5.5,col:i%2?PM.sea:PM.water,ty:'water'})}}}]});
+Object.assign(BOSSES.mrayquaza,{cards:['Delta Stream','Dragon Ascent','Dragon Pulse','Air Slash','Twister','Draco Meteor','Hyper Beam','Origin of the Sky'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,106,.32)},
+  ph:[// Delta Stream: mysterious winds. Gusts push you while wind blades blow in with gaps
+   (e,t)=>{if(!windF&&t%200===1)windF={vx:Math.random()<.5?-1:1,t:140,warm:40};if(windF&&!windF.warm&&t%5===0&&t%50<30){const d=windF.vx>0?1:-1,gap=(t/50|0)*113%(H-ST-200)+ST+120;for(let k=0;k<2;k++){const y=rnd(ST+60,H-30);if(Math.abs(y-gap)<55)continue;eShot(d>0?-8:W+8,y,d>0?0:Math.PI,rnd(2.6,3.2),{col:PM.wind,r:4,shp:['crescent','dir'],ty:'flying'})}}if(t%26===13)fan(e,3,2.6,.25,{col:PM.grn,r:4,shp:['star','spin'],ty:'dragon'})},
+   // Dragon Ascent: very fast dives, always warned, with a cooldown
+   (e,t)=>{dashTick(e,t,56,14,t=>trail(e,t,PM.grn,['star','spin'],2));if(!e.dashing&&!e.hold&&t%20===0)fan(e,5,2.6,.22,{col:PM.gold,r:4,shp:['crescent','dir'],ty:'flying'})},
+   // Dragon Pulse: five warned beams fan out
+   (e,t)=>{if(t%54===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-2;k<=2;k++)warn(x,y,a0+k*.3,40,()=>beam(x,y,a0+k*.3,{col:PM.grn,r:4.5,life:30,ty:'dragon'}))}if(t%12===6)fan(e,3,2.8,.2,{col:PM.gold,r:4,ty:'flying',shp:['crescent','dir']})},
+   // Air Slash: blades from it and its mirror image freeze, then dart at you
+   (e,t)=>{if(t%40===0)mirror(e,()=>{for(let k=0;k<7;k++)eShot(e.x,e.y,Math.PI/2+(k-3)*.3,2.5,{acc:.95,min:0,reaim:{t:34,sp:3.2},col:PM.wind,r:4.5,shp:['crescent','dir'],ty:'flying'})})},
+   // Twister: updrafts while a triple spiral twists out
+   (e,t)=>{updraft(t,210);if(t%3===0)for(let k=0;k<3;k++)eShot(e.x,e.y,t*.1+k*2.094,2.2,{col:k?PM.grn:PM.gold,r:4,shp:['star','spin'],ty:'dragon'})},
+   // Draco Meteor: a meteor shower on warned spots
+   (e,t)=>{if(t%44===1)for(let k=0;k<5;k++){const x=k?rnd(20,W-20):tgt().x;warn(x,-5,Math.PI/2,38,()=>eShot(x,-10,Math.PI/2,4.8,{r:10,col:PM.grn,ty:'dragon',shp:['star','spin'],split:{t:40,n:8,sp:2.1,r:3.5,col:PM.lgrn,ty:'dragon'}}))}if(t%22===11)fan(e,3,2.6,.3,{col:PM.gold,r:4})},
+   // Hyper Beam: a long charge, then a massive sweeping beam, stars spiralling
+   (e,t)=>{const c=t%96;if(c<34)e.flash=c%6<3?2:0;if(c===1)sweepAway(e,PM.gold,'normal',11);if(t%2===0&&c>40)for(let k=0;k<2;k++)eShot(e.x,e.y,t*.09+k*Math.PI,2.4,{col:PM.grn,r:4.5,shp:['star','spin'],ty:'dragon'})},
+   // Origin of the Sky (finale): gusts and updrafts at once, stars fall, rings burst
+   (e,t)=>{updraft(t,200);if(!windF&&t%200===100)windF={vx:Math.random()<.5?-1:1,t:120,warm:40};if(t%3===0)eShot(rnd(0,W),-8,Math.PI/2+rnd(-.2,.2),rnd(3,4.2),{col:[PM.grn,PM.gold,PM.wind][t%3],r:5,shp:['star','spin'],ty:'dragon'});if(t%34===17){shake=Math.max(shake,5);ring(e,22,1.7,rnd(0,1),{col:PM.lgrn,r:4,ty:'dragon'})}}]});
+
+// ================= Ultra Necrozma & Eternamax Eternatus rework =================
+const UN={w:'#fffbe8',g:'#ffd27a',lg:'#fff6a0',pur:'#c07bff'},PRISM=['#ff6a6a','#ffb04a','#ffe94a','#7bff7b','#5ab4ff','#c07bff'];
+Object.assign(BOSSES.necrozma,{cards:['Prismatic Laser','Photon Geyser','Refraction','Dragon Pulse','Light Prism','Ultra Burst','Photon Flash','Light That Burns the Sky'],
+  move(e,a,ph){if(DM(e))return;if(ph===6){if(a%60===0){burst(e.x,e.y,UN.lg,12,3);e.x=rnd(40,W-40);e.y=rnd(70,180);burst(e.x,e.y,UN.lg,12,3)}return}lerpTo(e,W/2+Math.sin(a*.012)*W*.28,105,.05)},
+  ph:[// Prismatic Laser: a golden beam sweeps away from you, shedding prism shards
+   (e,t)=>{if(t%80===10)sweepAway(e,UN.lg,'psychic',7);if(t%6===0)eShot(e.x,e.y,rnd(0,TAU),1.5,{col:PRISM[(t/6|0)%6],r:3.5,shp:['diamond','spin'],ty:'psychic'})},
+   // Photon Geyser: pillars of light burst up from below on warned spots
+   (e,t)=>{if(t%46===1)for(const x of[tgt().x,rnd(20,W-20),rnd(20,W-20)])warn(x,H+5,-Math.PI/2,36,()=>beam(x,H+8,-Math.PI/2,{col:UN.lg,r:7,life:28,ty:'psychic'}));if(t%23===11)ring(e,14,1.6,t,{col:UN.g,r:4,shp:['diamond','spin'],ty:'psychic'})},
+   // Refraction: light orbs fly out, stop, and refract into rings of prism shards
+   (e,t)=>{if(t%34===0)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.7,2.2,{acc:.97,mine:{stop:42,t:72,n:8,sp:1.6,col:PRISM[(t/34+k|0)%6]},col:UN.w,r:7,ty:'psychic'})},
+   // Dragon Pulse: homing dragon stars while diamonds fall like light
+   (e,t)=>{if(t%38===0)for(let k=0;k<5;k++)eShot(e.x,e.y,aim(e)+(k-2)*.5,2.2,{hom:.045,homT:70,col:UN.pur,r:5,ty:'dragon',shp:['star','spin']});if(t%6===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.6,3.2),{col:UN.lg,r:3.5,shp:['diamond','spin'],ty:'psychic'})},
+   // Light Prism: it and its reflection spin out arms of rainbow light
+   (e,t)=>{if(t%4===0)mirror(e,()=>{for(let k=0;k<3;k++)eShot(e.x,e.y,t*.06+k*2.094,2.1,{col:PRISM[(k*2+(t/24|0))%6],r:4,shp:['diamond','spin'],ty:'psychic'})})},
+   // Ultra Burst: eight warned beams burst out like a star, then gold fans
+   (e,t)=>{if(t%54===1){const x=e.x,y=e.y,o=rnd(0,.4);for(let k=0;k<8;k++){const a=k/8*TAU+o;warn(x,y,a,38,()=>beam(x,y,a,{col:UN.lg,r:4.5,life:30,ty:'psychic'}))}}if(t%18===9)fan(e,3,2.8,.22,{col:UN.pur,r:4,ty:'dragon'})},
+   // Photon Flash: it blinks around the arena, bursting rings of light each time
+   (e,t)=>{if(t%60===4){ring(e,IV(e,26,30),2,rnd(0,1),{col:UN.lg,r:4,shp:['diamond','spin'],ty:'psychic'});ring(e,14,1.1,rnd(0,1),{col:UN.g,r:6,ty:'psychic'})}},
+   // Light That Burns the Sky (finale): a huge sweeping beam, refracting orbs and falling light
+   (e,t)=>{const c=t%110;if(c<30)e.flash=c%6<3?2:0;if(c===1)sweepAway(e,UN.w,'psychic',11);if(c===60)for(let k=0;k<4;k++)eShot(e.x,e.y,aim(e)+(k-1.5)*.6,2.2,{acc:.97,mine:{stop:40,t:66,n:8,sp:1.7,col:PRISM[k]},col:UN.w,r:7,ty:'psychic'});if(t%4===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(3,4),{col:t%8?UN.g:UN.lg,r:4,shp:['diamond','spin'],ty:'psychic'})}]});
+const ET={r:'#ff3a6a',p:'#b06bff',d:'#8a2a5a',lp:'#ff9ad0'};
+Object.assign(BOSSES.eternatus,{cards:['Dynamax Cannon','Cross Poison','Sludge Bomb','Dragon Tail','Flamethrower','Venom Walls','Eternabeam','Darkest Day'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.004)*W*.15,118,.02)},
+  ph:[// Dynamax Cannon: three thick warned beams, then a spread of red shots
+   (e,t)=>{if(t%50===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-1;k<=1;k++)warn(x,y,a0+k*.38,40,()=>beam(x,y,a0+k*.38,{col:ET.r,r:7,life:32,ty:'dragon'}))}if(t%25===12)fan(e,5,2.5,.2,{col:ET.p,r:4,ty:'poison'})},
+   // Cross Poison: four arms of poison spin out, changing direction
+   (e,t)=>{if(t%3===0){const d=(t/90|0)%2?1:-1;for(let k=0;k<4;k++)eShot(e.x,e.y,t*.05*d+k*1.571,2,{col:k%2?ET.r:ET.p,r:4.5,ty:'poison'})}},
+   // Sludge Bomb: toxic blobs stop, then burst into rings
+   (e,t)=>{if(t%30===0)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.65,2.1,{acc:.97,mine:{stop:44,t:74,n:IV(e,8,10),sp:1.6,col:ET.p},col:ET.d,r:8,ty:'poison'})},
+   // Dragon Tail: its tail sweeps rings out that speed up, with sludge falling
+   (e,t)=>{if(t%36===0)ring(e,24,.6,rnd(0,1),{acc:1.04,max:3.6,col:ET.r,r:6,ty:'dragon'});if(t%9===4)eShot(rnd(0,W),-8,Math.PI/2,rnd(1.4,2.2),{r:7,col:ET.d,life:400,ty:'poison'})},
+   // Flamethrower: a red-hot beam sweeps away from you, embers scatter
+   (e,t)=>{if(t%86===10)sweepAway(e,ET.r,'fire',8);if(t%5===0)eShot(e.x,e.y,rnd(0,TAU),1.5,{col:t%10?ET.r:'#ffb04a',r:3.5,shp:['flame','dirf'],ty:'fire'})},
+   // Venom Walls: poison walls close in from both sides. Stay in the gap
+   (e,t)=>{if(t%60===1){const gy=clamp(tgt().y,ST+90,H-50);for(const s of[-1,1])for(let k=0;k<13;k++){const y=gy+(k-6)*15;if(Math.abs(y-gy)<24)continue;warn(s<0?0:W,y,s<0?0:Math.PI,28,()=>eShot(s<0?-6:W+6,y,s<0?0:Math.PI,2.5,{col:k%2?ET.r:ET.p,r:5,ty:'poison'}))}}if(t%30===15)ring(e,14,1.6,t,{col:ET.p,r:4,ty:'poison'})},
+   // Eternabeam: six warned beams fire out from its core and slowly rotate
+   (e,t)=>{if(t%64===1){const x=e.x,y=e.y,o=rnd(0,1);for(let k=0;k<6;k++){const a=k/6*TAU+o;warn(x,y,a,42,()=>beam(x,y,a,{col:ET.r,r:6,rot:.008,life:44,ty:'dragon'}))}}if(t%4===0)eShot(e.x,e.y,t*.13,2.2,{col:ET.p,r:4,ty:'poison'})},
+   // Darkest Day (finale): the sky goes black, rings pulse from the core, homing venom hunts you
+   (e,t)=>{darkF=Math.max(darkF,24);if(t%30===0){shake=Math.max(shake,6);ring(e,IV(e,26,30),.5,rnd(0,1),{acc:1.045,max:3.8,col:t%60?ET.r:ET.p,r:6,ty:'dragon'})}if(t%24===12)for(const k of[-1,1])eShot(e.x,e.y,aim(e)+k*.6,2.6,{hom:.045,homT:60,col:ET.lp,r:5,ty:'poison'})}]});
+
+// ================= The Regis: each one fires its own braille "Regi Code" =================
+// Regi Code: bullets form the Regi's face pattern, hang still for a moment, then fly at you as one rigid block
+const RG={rock:'#c8a878',drock:'#a8885a',ice:'#bfe8ff',wice:'#ffffff',steel:'#c8ccd8',dsteel:'#8a8aa0',elec:'#fff27a',delec:'#ffe14d',drag:'#7b8cff',ldrag:'#c8c0ff',fight:'#3f6ed8'};
+const REGIDOTS={rock:[[-1,-1],[1,-1],[-1,0],[0,0],[1,0],[-1,1],[1,1]],ice:[[0,0],[-1,0],[1,0],[-.5,-.87],[.5,-.87],[-.5,.87],[.5,.87]],steel:[[0,-1.2],[-1,-.6],[1,-.6],[0,0],[-1,.6],[1,.6],[0,1.2]],elec:[[-3,0],[-2,0],[-1,0],[0,0],[1,0],[2,0],[3,0],[0,-1],[0,1]],drag:[[-2,-1],[-1,0],[0,1],[1,0],[2,-1],[0,-.6]]};
+const regiCode=(e,dots,col,ty,shp,n=2,sp=2.3,sc=11)=>{for(let j=0;j<n;j++){const ox=(j-(n-1)/2)*80,cx=clamp(e.x+ox,40,W-40),cy=e.y+40,T=tgt(),a=Math.atan2(T.y-cy,T.x-cx);for(const[px,py]of dots)eShot(cx+px*sc,cy+py*sc,0,0,{w:44+j*14,wv:[Math.cos(a)*sp,Math.sin(a)*sp],col,r:5.5,ty,shp,life:400})}};
+// Zap Cannon: every Regi has it. A slow homing orb that bursts into sparks
+const zapCannon=(e,n=16)=>eShot(e.x,e.y,aim(e),1.3,{r:10,hom:.03,homT:90,col:RG.elec,ty:'electric',split:{t:90,n,sp:2,r:3.5,col:RG.delec,ty:'electric'}});
+Object.assign(BOSSES.regirock,{cards:['Rock Slide','Stone Edge','Earthquake','Hammer Arm','Regi Code','Rock Tomb'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.005)*W*.2,112,.03)},
+  ph:[// Rock Slide: boulders fall in lanes, two are always safe
+   (e,t)=>{if(t%48===1)rockfallLanes(7,2,RG.drock,40);if(t%24===12)fan(e,3,2.2,.3,{col:RG.rock,r:4.5,shp:['rock','spin'],ty:'rock'})},
+   // Stone Edge: sharp stones circle it, then all launch at you
+   (e,t)=>{if(t%54===1)for(let i=0;i<8;i++){const a=i/8*TAU;eShot(e.x+Math.cos(a)*36,e.y+Math.sin(a)*36,0,0,{w:36+i*3,wv:'aim',wsp:3,col:RG.drock,r:6,shp:['needle','dir'],ty:'rock'})}if(t%27===13)ring(e,14,1.5,t,{col:RG.rock,r:4.5,ty:'rock'})},
+   // Earthquake: rings crack outward and speed up
+   (e,t)=>{if(t%38===0){shake=Math.max(shake,6);ring(e,24,.6,rnd(0,1),{acc:1.04,max:3.6,col:RG.rock,r:6,shp:['rock','spin'],ty:'ground'})}if(t%10===5)eShot(e.x,e.y,aim(e)+rnd(-.3,.3),2.8,{col:RG.drock,r:4,shp:['rock','spin'],ty:'rock'})},
+   // Hammer Arm: giant fists slam down from above
+   (e,t)=>{if(t%14===0)eShot(rnd(10,W-10),-8,Math.PI/2,rnd(2.2,3),{col:RG.fight,r:7,ty:'fighting',shp:['knuckle','none']});if(t%42===21)fan(e,5,2.4,.22,{col:RG.rock,r:4.5,ty:'rock'})},
+   // Regi Code: its 'H' of dots forms up, then slams into you as one block
+   (e,t)=>{if(t%60===1)regiCode(e,REGIDOTS.rock,RG.rock,'rock',['rock','spin'],IV(e,2,3));if(t%60===40)zapCannon(e,14)},
+   // Rock Tomb: rock walls close in from both sides. Stay in the gap
+   (e,t)=>{if(t%60===1){const gy=clamp(tgt().y,ST+90,H-50);for(const s of[-1,1])for(let k=0;k<13;k++){const y=gy+(k-6)*15;if(Math.abs(y-gy)<24)continue;warn(s<0?0:W,y,s<0?0:Math.PI,28,()=>eShot(s<0?-6:W+6,y,s<0?0:Math.PI,2.4,{col:k%2?RG.rock:RG.drock,r:6,shp:['rock','spin'],ty:'rock'}))}}if(t%30===15)ring(e,12,1.5,t,{col:RG.rock,r:4.5,ty:'rock'})}]});
+Object.assign(BOSSES.regice,{cards:['Ice Beam','Icicle Crash','Blizzard','Ice Shard','Regi Code','Sheer Cold'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.005)*W*.2,112,.03)},
+  ph:[// Ice Beam: four of five warned beams fire. Find the missing one
+   (e,t)=>{if(t%55===1){const sk=Math.floor(rnd(0,5))-2;for(let k=-2;k<=2;k++){if(k===sk)continue;const a=aim(e)+k*.3,x=e.x,y=e.y;warn(x,y,a,40,()=>beam(x,y,a,{col:RG.ice,r:4,life:30,ty:'ice'}))}}if(t%27===13)ring(e,12,1.4,t,{col:RG.wice,r:4,shp:['flake','spin'],ty:'ice'})},
+   // Icicle Crash: icicles drop on warned spots
+   (e,t)=>{if(t%40===1)for(const x of[tgt().x,rnd(20,W-20),rnd(20,W-20)])warn(x,-5,Math.PI/2,34,()=>{for(let k=0;k<4;k++)eShot(x+rnd(-5,5),-8,Math.PI/2,0,{w:1+k*6,wv:[0,3.4],col:'#d8f4ff',r:6,shp:['shard','dir'],ty:'ice'})});if(t%20===10)fan(e,3,2.2,.3,{col:RG.ice,r:4,ty:'ice'})},
+   // Blizzard: snow blows in sideways while flakes fan out
+   (e,t)=>{if(t%3===0)eShot(rnd(-60,W),-6,Math.PI/2-.45,rnd(2,2.8),{col:RG.wice,r:4,shp:['flake','spin'],ty:'ice'});if(t%46===23)fan(e,5,2.2,.24,{col:RG.ice,r:4.5,ty:'ice'})},
+   // Ice Shard: crossing rings of shards and flakes
+   (e,t)=>{if(t%24===0)ring(e,18,1.8,t*.17,{col:RG.ice,r:3.5,shp:['shard','dir'],ty:'ice'});if(t%48===12)ring(e,9,1.1,t*.17+.17,{col:RG.wice,r:6,shp:['flake','spin'],ty:'ice'})},
+   // Regi Code: its hexagon of ice forms up, then flies at you
+   (e,t)=>{if(t%60===1)regiCode(e,REGIDOTS.ice,RG.ice,'ice',['flake','spin'],IV(e,2,3));if(t%60===40)zapCannon(e,14)},
+   // Sheer Cold: the floor freezes (you slide!) as frozen walls fall with a gap
+   (e,t)=>{iceF=Math.max(iceF,20);if(t%56===0){e.og=clamp((e.og??tgt().x)+rnd(-60,60),40,W-40);for(let x=6;x<W;x+=14)if(Math.abs(x-e.og)>IV(e,34,28))eShot(x,-8,Math.PI/2,2,{col:'#d8f4ff',r:5,shp:['flake','spin'],ty:'ice'})}}]});
+Object.assign(BOSSES.registeel,{cards:['Flash Cannon','Gyro Ball','Metal Sound','Hammer Arm','Regi Code','Iron Defense'],
+  move(e,a,ph){e.dr=ph===5?.6:0;if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.005)*W*.2,112,.03)},
+  ph:[// Flash Cannon: three warned beams of steel light
+   (e,t)=>{if(t%56===1)for(let k=0;k<3;k++){const a=aim(e)+(k-1)*.45,x=e.x,y=e.y;warn(x,y,a,38,()=>beam(x,y,a,{col:'#eef2f8',r:4.5,life:30,ty:'steel'}))}if(t%20===10)fan(e,3,2.4,.22,{col:RG.dsteel,r:3.5,ty:'steel'})},
+   // Gyro Ball: gears bounce off the walls
+   (e,t)=>{if(t%34===0)ring(e,12,1.5,t*.1,{col:RG.steel,r:6,shp:['gear','spin'],bnc:2,life:420,ty:'steel'})},
+   // Metal Sound: fast pulses of sound with a gap aimed near you
+   (e,t)=>{if(t%20===0){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<28;i++){const a=i/28*TAU;if(ANG(a,gap)<.32)continue;eShot(e.x,e.y,a,1.5,{col:RG.dsteel,r:3.5,ty:'steel'})}}},
+   // Hammer Arm: fists rain while gears spin out
+   (e,t)=>{if(t%13===0)eShot(rnd(10,W-10),-8,Math.PI/2,rnd(2.2,3),{col:RG.fight,r:7,ty:'fighting',shp:['knuckle','none']});if(t%36===18)ring(e,14,1.5,t,{col:RG.steel,r:4.5,shp:['gear','spin'],ty:'steel'})},
+   // Regi Code: its ring of dots forms up, then flies at you
+   (e,t)=>{if(t%60===1)regiCode(e,REGIDOTS.steel,RG.steel,'steel',['gear','spin'],IV(e,2,3));if(t%60===40)zapCannon(e,14)},
+   // Iron Defense: it hardens (takes much less damage), while gear walls slide in. Dodge and wait it out
+   (e,t)=>{if(t%20<4)e.flash=2;if(t%64===1)for(const s of[-1,1])for(let k=0;k<7;k++){const y=ST+90+k*((H-ST-140)/6);eShot(s<0?-6:W+6,y+(s<0?0:30),s<0?0:Math.PI,0,{w:26+k*5,wv:[s<0?2.6:-2.6,0],col:RG.steel,r:6,shp:['gear','spin'],ty:'steel'})}if(t%32===16)fan(e,3,2.2,.3,{col:RG.dsteel,r:4,ty:'steel'})}]});
+Object.assign(BOSSES.regieleki,{cards:['Rapid Shock','Electroweb','Thunder','Thunder Cage','Regi Code','Volt Switch'],
+  move(e,a,ph){if(DM(e))return;if(ph>=2){if(a%35===0){e.tx=rnd(40,W-40);e.tyy=rnd(70,180)}lerpTo(e,e.tx??W/2,e.tyy??110,.14)}else lerpTo(e,W/2+Math.sin(a*.02)*W*.35,108,.08)},
+  ph:[// Rapid Shock: a fast, jittery stream of sparks at you (in bursts)
+   (e,t)=>{if(t%3===0&&t%60<36)eShot(e.x,e.y,aim(e)+rnd(-.3,.3),3.8,{col:RG.elec,r:3,shp:['spark','spin2'],ty:'electric'})},
+   // Electroweb: spark rings that spin out quickly
+   (e,t)=>{if(t%20===0)ring(e,20,2.3,t*.13,{col:RG.delec,r:3.5,shp:['spark','spin2'],ty:'electric'})},
+   // Thunder: lightning strikes in lanes, two are safe
+   (e,t)=>{if(t%46===1)thunderLanes(7,2,30);if(t%12===6)fan(e,3,3,.2,{col:RG.delec,r:3,ty:'electric'})},
+   // Thunder Cage: crackling arcs snap into place around you
+   (e,t)=>{if(t%54===1)arcs(IV(e,3,4),32,RG.elec,1);if(t%9===4)eShot(e.x,e.y,aim(e)+rnd(-.4,.4),3.2,{col:RG.elec,r:3,shp:['spark','spin2'],ty:'electric'})},
+   // Regi Code: its line of dots forms up, then zaps at you
+   (e,t)=>{if(t%50===1)regiCode(e,REGIDOTS.elec,RG.elec,'electric',['spark','spin2'],IV(e,2,3),2.8,9);if(t%50===30)zapCannon(e,18)},
+   // Volt Switch: it dashes across the screen (warned), leaving sparks
+   (e,t)=>{dashTick(e,t,48,15,t=>trail(e,t,RG.elec,['spark','spin2'],2));if(!e.dashing&&!e.hold&&t%14===0)fan(e,3,3,.22,{col:RG.delec,r:3,ty:'electric'})}]});
+// Regidrago: Dragon Energy. The more HP it has, the more it fires
+const DE=(e,lo,hi)=>Math.round(lo+(hi-lo)*Math.max(0,e.hp/e.max));
+Object.assign(BOSSES.regidrago,{cards:['Dragon Energy','Dragon Breath','Draco Meteor','Outrage','Regi Code','Dragon Pulse'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.005)*W*.2,112,.03)},
+  ph:[// Dragon Energy: a fan of warned beams. Fewer as its HP falls
+   (e,t)=>{if(t%50===1){const n=DE(e,3,7),a0=aim(e),x=e.x,y=e.y;for(let k=0;k<n;k++){const a=a0+(k-(n-1)/2)*.24;warn(x,y,a,40,()=>beam(x,y,a,{col:RG.drag,r:4.5,life:30,ty:'dragon'}))}}},
+   // Dragon Breath: big orbs burst into stars
+   (e,t)=>{if(t%38===0)for(let i=-1;i<=1;i++)eShot(e.x,e.y,aim(e)+i*.45,2,{r:10,col:'#6f5cf0',ty:'dragon',split:{t:50,n:DE(e,8,13),sp:1.9,r:3.5,col:RG.ldrag,ty:'dragon'}})},
+   // Draco Meteor: meteors fall in lanes, one is safe
+   (e,t)=>{if(t%44===1){const lanes=7,lw=W/lanes,o=Math.floor(Math.random()*lanes);for(let j=0;j<lanes;j++){if(j===o)continue;const x=lw*(j+.5);warn(x,-5,Math.PI/2,38,()=>eShot(x,-10,Math.PI/2,3.8,{r:9,col:RG.drag,shp:['star','spin'],ty:'dragon'}))}}if(t%22===11)fan(e,3,2.3,.3,{col:RG.ldrag,r:4,ty:'dragon'})},
+   // Outrage: a triple spiral of stars that grows with its HP
+   (e,t)=>{if(t%3===0){const n=DE(e,2,4);for(let k=0;k<n;k++)eShot(e.x,e.y,t*.08+k*TAU/n,2.1,{col:k%2?RG.drag:RG.ldrag,r:4,shp:['star','spin'],ty:'dragon'})}},
+   // Regi Code: its dragon-head dots form up, then fly at you
+   (e,t)=>{if(t%60===1)regiCode(e,REGIDOTS.drag,RG.drag,'dragon',['star','spin'],IV(e,2,3));if(t%60===40)zapCannon(e,14)},
+   // Dragon Pulse: a sweeping dragon beam and falling stars
+   (e,t)=>{if(t%90===10)sweepAway(e,RG.drag,'dragon',7);if(t%4===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(3,3.8),{col:t%8?RG.drag:RG.ldrag,r:4.5,shp:['star','spin'],ty:'dragon'})}]});
+
+// ================= Arceus & Kyurem rework =================
+const AR={w:'#fffbe8',g:'#ffe08a',lg:'#fff6d8',fire:'#ff7a2a',lfire:'#ffd27a',elec:'#fff27a',delec:'#ffe14d',drag:'#7b8cff',ldrag:'#c8c0ff'},PLATES=['fire','water','grass','electric','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy','normal'];
+Object.assign(BOSSES.arceus,{cards:['Judgment','Extreme Speed','Flame Plate','Sacred Fire','Zap Plate','Thunder Cage','Draco Plate','Judgment of All Plates'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.009)*W*.26,106,.045)},
+  ph:[// Judgment: a fan of warned beams of holy light, gold rings between
+   (e,t)=>{if(t%46===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-3;k<=3;k++)warn(x,y,a0+k*.26,38,()=>beam(x,y,a0+k*.26,{col:AR.lg,r:4,life:30,ty:'normal'}))}if(t%23===11)ring(e,12,1.8,t,{col:AR.g,r:3.5,ty:'normal'})},
+   // Extreme Speed: blinding dives (warned, with a cooldown) leaving light behind
+   (e,t)=>{dashTick(e,t,54,14,t=>trail(e,t,AR.g,['diamond','spin'],2));if(!e.dashing&&!e.hold&&t%22===0)fan(e,5,2.4,.22,{col:AR.lg,r:4,ty:'normal'})},
+   // Flame Plate: magma rains back down and lava pools form
+   (e,t)=>{if(t%3===0)eShot(e.x,e.y,-Math.PI/2+rnd(-1.2,1.2),rnd(3.4,4.8),{ay:.08,col:t%6?AR.fire:AR.lfire,r:4.5,ty:'fire'});if(t%80===1)for(let k=0;k<2;k++)lavaPool(k?rnd(40,W-40):tgt().x+rnd(-40,40),k?rnd(ST+140,H-60):tgt().y+rnd(-30,30),26,50,150)},
+   // Sacred Fire: holy fireballs burst, embers fall
+   (e,t)=>{if(t%40===0)for(let i=-1;i<=1;i++)eShot(e.x,e.y,aim(e)+i*.5,2,{r:10,col:AR.fire,ty:'fire',shp:['flame','dirf'],split:{t:45,n:12,sp:2,r:4,col:AR.lfire,ty:'fire'}});if(t%7===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.6,3.2),{col:'#ff9f43',r:4,ty:'fire'})},
+   // Zap Plate: lightning strikes in lanes, two are safe
+   (e,t)=>{if(t%48===1)thunderLanes(7,2,36);if(t%7===0)eShot(e.x,e.y,t*.17,2.2,{col:AR.delec,r:3.5,ty:'electric',shp:['spark','spin2']})},
+   // Thunder Cage: crackling arcs snap into place around you, homing sparks
+   (e,t)=>{if(t%52===1)arcs(IV(e,3,4),34,AR.elec,1);if(t%26===13)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.6,2.4,{hom:.04,homT:50,col:AR.delec,r:4.5,ty:'electric'})},
+   // Draco Plate: meteors fall in lanes (one safe) while stars spiral out
+   (e,t)=>{if(t%46===1){const lanes=7,lw=W/lanes,o=Math.floor(Math.random()*lanes);for(let j=0;j<lanes;j++){if(j===o)continue;const x=lw*(j+.5);warn(x,-5,Math.PI/2,38,()=>eShot(x,-10,Math.PI/2,3.8,{r:9,col:AR.drag,shp:['star','spin'],ty:'dragon'}))}}if(t%3===0)for(let k=0;k<2;k++)eShot(e.x,e.y,t*.07+k*Math.PI,2.2,{col:k?AR.drag:AR.ldrag,r:4,ty:'dragon',shp:['star','spin']})},
+   // Judgment of All Plates (finale): all 18 types burst out at once, holy beams rotate, plates fall
+   (e,t)=>{if(t%34===0)PLATES.forEach((ty,i)=>eShot(e.x,e.y,i/18*TAU+t*.02,1.8,{ty,col:(TYPEPX[ty]||TYPEPX.normal)[0],r:5}));if(t%80===40){const x=e.x,y=e.y,o=rnd(0,1);for(let k=0;k<6;k++){const a=k/6*TAU+o;warn(x,y,a,40,()=>beam(x,y,a,{col:AR.w,r:5,rot:.006,life:40,ty:'normal'}))}}if(t%6===0){const ty=PLATES[(t/6|0)%18];eShot(rnd(0,W),-8,Math.PI/2,rnd(2.6,3.4),{ty,col:(TYPEPX[ty]||TYPEPX.normal)[0],r:4.5,shp:['diamond','spin']})}}]});
+const KY={ice:'#bfe8ff',wice:'#ffffff',lice:'#d8f4ff',drag:'#7b8cff',fire:'#ff7a2a',lfire:'#ff9f43',elec:'#5ab4ff',delec:'#8fd3ff',gold:'#fff27a'};
+Object.assign(BOSSES.kyurem,{cards:['Glaciate','Icicle Spear','Ice Burn','Fusion Flare','Freeze Shock','Fusion Bolt','Bolt Strike','Absolute Zero'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.006)*W*.22,112,.03)},
+  ph:[// Glaciate: blizzard snow, and the ground turns slippery
+   (e,t)=>{iceF=Math.max(iceF,20);if(t%3===0)eShot(rnd(-60,W),-6,Math.PI/2-.45,rnd(2,2.8),{col:KY.wice,r:4,shp:['flake','spin'],ty:'ice'});if(t%32===16)fan(e,5,2.3,.2,{col:KY.drag,r:4,ty:'dragon',shp:['star','spin']})},
+   // Icicle Spear: icicles drop in lanes, one is safe
+   (e,t)=>{if(t%46===1){const lanes=7,lw=W/lanes,o=Math.floor(Math.random()*lanes);for(let j=0;j<lanes;j++){if(j===o)continue;const x=lw*(j+.5);warn(x,-5,Math.PI/2,36,()=>{for(let k=0;k<3;k++)eShot(x,-8,Math.PI/2,0,{w:1+k*8,wv:[0,3.2],col:KY.lice,r:7,shp:['shard','dir'],ty:'ice'})})}}},
+   // Ice Burn (White Kyurem): a weaving stream of white fire, ice rings
+   (e,t)=>{if(t%2===0&&t%60<40){const a=aim(e)+Math.sin(t*.05)*.6;eShot(e.x,e.y,a,3,{col:t%4?KY.fire:KY.wice,r:4.5,ty:'fire'})}if(t%40===20)ring(e,18,1.6,t,{col:KY.ice,r:4,shp:['flake','spin'],ty:'ice'})},
+   // Fusion Flare: white suns burst into flames, lava pools form
+   (e,t)=>{if(t%40===0)for(let i=-1;i<=1;i++)eShot(e.x,e.y,aim(e)+i*.45,2,{r:11,col:KY.wice,ty:'fire',split:{t:45,n:12,sp:2,r:4,col:KY.lfire,ty:'fire'}});if(t%90===45)lavaPool(tgt().x+rnd(-40,40),tgt().y+rnd(-30,30),24,50,140)},
+   // Freeze Shock (Black Kyurem): frozen lightning strikes in lanes
+   (e,t)=>{if(t%44===1)thunderLanes(7,2,32);if(t%4===0)eShot(e.x,e.y,t*.15,2.3,{col:KY.elec,r:3.5,ty:'electric',shp:['spark','spin2']})},
+   // Fusion Bolt: it dashes at you (warned), leaving frozen sparks
+   (e,t)=>{dashTick(e,t,56,13,t=>trail(e,t,KY.elec,['spark','spin2'],2));if(!e.dashing&&!e.hold&&t%20===0)fan(e,3,2.8,.24,{col:KY.lice,r:4.5,shp:['shard','dir'],ty:'ice'})},
+   // Bolt Strike: rings of lightning that speed up, ice shards at you
+   (e,t)=>{if(t%36===0){shake=Math.max(shake,5);ring(e,26,.6,rnd(0,1),{acc:1.045,max:3.8,col:KY.elec,r:5.5,ty:'electric'})}if(t%12===6)eShot(e.x,e.y,aim(e)+rnd(-.2,.2),3,{col:KY.lice,r:4.5,shp:['shard','dir'],ty:'ice'})},
+   // Absolute Zero (finale): the arena freezes over, a beam sweeps, frozen walls fall with a gap
+   (e,t)=>{iceF=Math.max(iceF,20);if(t%100===10)sweepAway(e,KY.elec,'electric',7);if(t%52===26){e.og=clamp((e.og??tgt().x)+rnd(-60,60),40,W-40);for(let x=6;x<W;x+=14)if(Math.abs(x-e.og)>32)eShot(x,-8,Math.PI/2,2,{col:KY.lice,r:5,shp:['flake','spin'],ty:'ice'})}}]});
+
+// ================= Last 15 legendaries rework =================
+const LG={psy:'#e85aa8',pink:'#ff9ad0',lpink:'#ffd0ec',pur:'#c07bff',dpur:'#6a3a9a',ghost:'#9b5bff',leaf:'#7bd06b',lleaf:'#b8ff7a',dleaf:'#3f9a45',gold:'#ffd27a',w:'#ffffff',rock:'#c8a878',drock:'#a8885a',steel:'#c8ccd8',dsteel:'#8a8aa0',fire:'#ff7a2a',lfire:'#ffd27a',mag:'#ff5a1a',elec:'#fff27a',delec:'#ffe14d',dark:'#6a4ac8',ldark:'#c8a0ff',drag:'#7b8cff',fight:'#ff8a5c',poi:'#b06bff',water:'#5ab4ff',red:'#ff4a4a'};
+const blink=(e,a,per,col)=>{if(a%per===0){burst(e.x,e.y,col,10,2);e.x=rnd(40,W-40);e.y=rnd(70,180);burst(e.x,e.y,col,10,2)}};
+const sideWalls=(e,c1,c2,ty,shp,gapH=24)=>{const gy=clamp(tgt().y,ST+90,H-50);for(const s of[-1,1])for(let k=0;k<13;k++){const y=gy+(k-6)*15;if(Math.abs(y-gy)<gapH)continue;warn(s<0?0:W,y,s<0?0:Math.PI,28,()=>eShot(s<0?-6:W+6,y,s<0?0:Math.PI,2.4,{col:k%2?c1:c2,r:5.5,ty,shp}))}};
+const lanes=(n,safe,col,ty,shp,wt=38,sp=3.8)=>{const lw=W/n,s=new Set();while(s.size<safe)s.add(Math.floor(Math.random()*n));for(let j=0;j<n;j++){if(s.has(j))continue;const x=lw*(j+.5);warn(x,-5,Math.PI/2,wt,()=>eShot(x,-10,Math.PI/2,sp,{r:9,col,shp,ty}))}};
+const closeIn=(n,R,col,ty,shp,wait=46,sp=1.6)=>{const T=tgt(),x=T.x,y=T.y,g=rnd(0,TAU);for(let i=0;i<n;i++){const a=i/n*TAU;if(ANG(a,g)<.45)continue;eShot(x+Math.cos(a)*R,y+Math.sin(a)*R,a+Math.PI,0,{w:wait,wv:[-Math.cos(a)*sp,-Math.sin(a)*sp],col,r:5,ty,shp,life:200})}};
+Object.assign(BOSSES.mew,{cards:['Psychic','Transform','Metronome','Ancient Power','Bubble Play','Teleport'],
+  move(e,a,ph){if(DM(e))return;if(ph===5){blink(e,a,55,LG.pink);return}lerpTo(e,W/2+Math.sin(a*.015)*W*.32,104+Math.sin(a*.04)*16,.06)},
+  ph:[// Psychic: playful diamonds freeze, then all turn to face you
+   (e,t)=>{e.clones=null;if(t%46===1)snap(e,IV(e,8,10),LG.psy,['diamond','spin'],'psychic',2.6);if(t%23===12)fan(e,3,2.2,.3,{col:LG.pink,r:4,shp:['heart','none'],ty:'fairy'})},
+   // Transform: two copies of Mew join in (only the real one can be hurt)
+   (e,t)=>{e.clones=[-90,90];if(t%40===0)fromAll(e,()=>fan(e,3,2.2,.24,{col:LG.pink,r:4,ty:'psychic'}))},
+   // Metronome: a random move every couple of seconds
+   (e,t)=>{e.clones=null;const c=t%110;if(c===1){e.met=Math.floor(Math.random()*4);pop(e.x,e.y-40,['Flamethrower','Bubble Beam','Thunder','Leaf Storm'][e.met]+'!','#fff',60,7)}if(e.met===0&&t%3===0&&c<70)eShot(e.x,e.y,aim(e)+Math.sin(t*.1)*.5,3,{col:LG.fire,r:4.5,ty:'fire',shp:['flame','dirf']});if(e.met===1&&t%8===0&&c<80)ring(e,8,1.6,t*.2,{col:LG.water,r:5,ty:'water'});if(e.met===2&&c===10)thunderLanes(6,2,34);if(e.met===3&&t%4===0&&c<80)eShot(e.x,e.y,t*.13,2,{col:LG.leaf,r:4,shp:['leaf','dir'],ty:'grass'})},
+   // Ancient Power: rocks orbit it, then launch one by one
+   (e,t)=>{if(t%90===1)for(let i=0;i<10;i++)eShot(e.x,e.y,0,0,{orb:{a:i/10*TAU,r:0,host:e},w:44+i*4,wv:'aim',wsp:2.5,col:LG.rock,r:5.5,shp:['rock','spin'],ty:'rock'});if(t%30===15)ring(e,10,1.4,t,{col:LG.lpink,r:4,ty:'psychic'})},
+   // Bubble Play: big floaty bubbles rise from below and pop
+   (e,t)=>{if(t%44===0)bubbles(3,LG.pink,LG.lpink,'psychic');if(t%22===11)fan(e,3,2.2,.3,{col:LG.psy,r:4,ty:'psychic'})},
+   // Teleport: it blinks around and bursts hearts each time
+   (e,t)=>{if(t%55===4)ring(e,IV(e,16,20),1.7,rnd(0,1),{col:LG.pink,r:4.5,shp:['heart','none'],ty:'fairy'})}]});
+Object.assign(BOSSES.lmewtwo,{cards:['Psystrike','Barrier','Psycho Cut','Future Sight','Shadow Ball','Teleport'],
+  move(e,a,ph){e.dr=ph===1?.6:0;if(DM(e))return;if(ph===5){blink(e,a,50,LG.pur);return}lerpTo(e,W/2+Math.sin(a*.01)*W*.26,104,.05)},
+  ph:[// Psystrike: a fan of warned psychic beams
+   (e,t)=>{if(t%50===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-2;k<=2;k++)warn(x,y,a0+k*.3,38,()=>beam(x,y,a0+k*.3,{col:LG.pur,r:4.5,life:30,ty:'psychic'}))}if(t%25===12)ring(e,12,1.5,t,{col:LG.psy,r:4,ty:'psychic'})},
+   // Barrier: it takes much less damage. Psychic walls slide in from the sides
+   (e,t)=>{if(t%20<4)e.flash=2;if(t%62===1)sideWalls(e,LG.pur,LG.psy,'psychic',['diamond','spin'])},
+   // Psycho Cut: it and its mirror image throw blades that stop, then dart at you
+   (e,t)=>{if(t%44===1)mirror(e,()=>{for(let k=0;k<5;k++)eShot(e.x,e.y,Math.PI/2+(k-2)*.4,2.4,{acc:.95,min:0,reaim:{t:36,sp:3},col:LG.psy,r:5,shp:['crescent','dir'],ty:'psychic'})})},
+   // Future Sight: rings close in on where you are (each with a gap)
+   (e,t)=>{if(t%70===1)closeIn(16,110,LG.pur,'psychic',['diamond','spin']);if(t%35===18)fan(e,3,2.3,.3,{col:LG.psy,r:4,ty:'psychic'})},
+   // Shadow Ball: dark orbs burst into rings
+   (e,t)=>{if(t%38===0)for(let k=-1;k<=1;k++)eShot(e.x,e.y,aim(e)+k*.45,2,{r:9,col:LG.dpur,ty:'ghost',split:{t:50,n:10,sp:1.7,r:4,col:LG.pur,ty:'ghost'}})},
+   // Teleport: it blinks and fires a ring of psychic power each time
+   (e,t)=>{if(t%50===4){ring(e,IV(e,18,22),1.9,rnd(0,1),{col:LG.pur,r:4,ty:'psychic'});fan(e,3,2.6,.25,{col:LG.psy,r:4})}}]});
+Object.assign(BOSSES.celebi,{cards:['Leaf Storm','Time Rewind','Magical Leaf','Ancient Power','Future Sight','Time Travel'],
+  move(e,a,ph){if(DM(e))return;if(ph===5){blink(e,a,60,LG.lleaf);return}lerpTo(e,W/2+Math.sin(a*.014)*W*.3,104+Math.sin(a*.05)*14,.06)},
+  ph:[// Leaf Storm: a whirling double spiral of leaves
+   (e,t)=>{if(t%4===0)for(const k of[0,Math.PI])eShot(e.x,e.y,t*.1+k,2,{col:t%8?LG.leaf:LG.lleaf,r:4,shp:['leaf','dir'],ty:'grass'})},
+   // Time Rewind: leaves fly out... then time rewinds and they come back for you
+   (e,t)=>{if(t%36===0)for(let k=0;k<IV(e,9,11);k++)eShot(e.x,e.y,Math.PI/2+(k-(IV(e,9,11)-1)/2)*.3,2.6,{boom:40,col:LG.lleaf,r:4.5,shp:['leaf','dir'],ty:'grass'})},
+   // Magical Leaf: leaves that home in on you
+   (e,t)=>{if(t%34===0)for(let k=0;k<4;k++)eShot(e.x,e.y,aim(e)+(k-1.5)*.6,2,{hom:.04,homT:80,col:LG.leaf,r:5,shp:['leaf','dir'],ty:'grass'});if(t%17===8)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.2,2.8),{col:LG.dleaf,r:4,shp:['leaf','dir'],ty:'grass'})},
+   // Ancient Power: rocks circle, then launch
+   (e,t)=>{if(t%90===1)for(let i=0;i<10;i++)eShot(e.x,e.y,0,0,{orb:{a:i/10*TAU,r:0,host:e},w:44+i*4,wv:'aim',wsp:2.5,col:LG.rock,r:5.5,shp:['rock','spin'],ty:'rock'});if(t%30===15)ring(e,12,1.5,t,{col:LG.leaf,r:4,shp:['leaf','dir'],ty:'grass'})},
+   // Future Sight: a ring of light closes in on you (with a gap)
+   (e,t)=>{if(t%70===1)closeIn(16,110,LG.lpink,'psychic',['diamond','spin']);if(t%35===18)fan(e,3,2.2,.3,{col:LG.leaf,r:4,ty:'grass'})},
+   // Time Travel: it vanishes and reappears, leaves rewinding behind it
+   (e,t)=>{if(t%60===4)for(let k=0;k<12;k++)eShot(e.x,e.y,k/12*TAU,2.2,{boom:36,col:LG.lleaf,r:4.5,shp:['leaf','dir'],ty:'grass'})}]});
+Object.assign(BOSSES.mlopunny,{cards:['Bounce','High Jump Kick','Fake Out','Dizzy Punch','Baby-Doll Eyes','Mega Dash'],
+  move(e,a,ph){if(DM(e)||ph===0)return;lerpTo(e,W/2+Math.sin(a*.02)*W*.34,104,.07)},
+  ph:[// Bounce: it hops toward you, stars burst where it lands
+   (e,t)=>{MOV.hop(e,t,64);if(t%64===63){shake=Math.max(shake,4);ring(e,IV(e,12,16),1.6,rnd(0,1),{col:LG.gold,r:4.5,shp:['star','spin'],ty:'normal'})}},
+   // High Jump Kick: warned dives with a cooldown
+   (e,t)=>{dashTick(e,t,56,13,t=>trail(e,t,LG.fight,['star','spin'],3));if(!e.dashing&&!e.hold&&t%20===0)fan(e,3,2.5,.25,{col:LG.pink,r:4,ty:'normal'})},
+   // Fake Out: a sudden clap: a fast ring after a flash
+   (e,t)=>{const c=t%60;if(c>20&&c<34)e.flash=c%4<2?2:0;if(c===34){ring(e,IV(e,20,24),2.4,rnd(0,1),{col:LG.w,r:4,ty:'normal'});ring(e,10,1.2,rnd(0,1),{col:LG.pink,r:5,shp:['heart','none'],ty:'normal'})}},
+   // Dizzy Punch: wobbling fists in bursts
+   (e,t)=>{if(t%7===0&&t%56<28)for(const s of[-1,1])eShot(e.x+s*10,e.y,aim(e)+s*.3,2.4,{snake:{a:8,f:.15},col:LG.fight,r:5,shp:['knuckle','none'],ty:'fighting'})},
+   // Baby-Doll Eyes: hearts drift down slowly, a curtain to weave through
+   (e,t)=>{if(t%10===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(1.2,1.7),{col:t%20?LG.pink:LG.lpink,r:6,shp:['heart','none'],ty:'fairy'});if(t%40===20)fan(e,3,2.4,.25,{col:LG.fight,r:4})},
+   // Mega Dash: dives faster, leaving star trails both ways
+   (e,t)=>{dashTick(e,t,48,15,t=>trail(e,t,LG.gold,['star','spin'],2));if(!e.dashing&&!e.hold&&t%16===0)ring(e,10,1.6,t,{col:LG.pink,r:4,shp:['heart','none']})}]});
+Object.assign(BOSSES.mgengar,{cards:['Shadow Ball','Hex','Curse','Sludge Bomb','Perish Song','Shadow Realm'],
+  move(e,a,ph){e.alpha=ph>=4?.55+.45*Math.abs(Math.sin(a*.07)):1;if(DM(e))return;if(ph===5){blink(e,a,70,LG.ghost);return}lerpTo(e,W/2+Math.sin(a*.009)*W*.26,108,.04)},
+  ph:[// Shadow Ball: orbs burst into rings
+   (e,t)=>{if(t%38===0)for(let k=-1;k<=1;k++)eShot(e.x,e.y,aim(e)+k*.4,2,{r:9,col:LG.dpur,ty:'ghost',split:{t:52,n:9,sp:1.6,r:3.5,col:LG.pur,ty:'ghost'}})},
+   // Hex: rings of wisps that stop and lunge at you
+   (e,t)=>{if(t%44===1)snap(e,IV(e,8,10),LG.ghost,['wisp','dirf'],'ghost',2.6);if(t%22===11)ring(e,10,1.4,t,{col:LG.pur,r:4,ty:'ghost'})},
+   // Curse: ghostly hands sweep out as two beams
+   (e,t)=>{if(t%56===1)whips(e,LG.ghost,'ghost',5);if(t%56===36)fan(e,5,2.2,.22,{col:LG.pur,r:4,ty:'ghost'})},
+   // Sludge Bomb: poison blobs stop and burst, puddles form
+   (e,t)=>{if(t%36===0)for(let k=0;k<2;k++)eShot(e.x,e.y,Math.PI/2+rnd(-.8,.8),2,{acc:.97,mine:{stop:44,t:76,n:8,sp:1.6,col:LG.poi},col:LG.dpur,r:7,ty:'poison'});if(t%110===50)lavaPool(tgt().x+rnd(-40,40),tgt().y+rnd(-30,30),24,50,140,1)},
+   // Perish Song: the room darkens, slow notes ring out with a gap
+   (e,t)=>{darkF=Math.max(darkF,22);if(t%30===0){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<24;i++){const a=i/24*TAU;if(ANG(a,gap)<.38)continue;eShot(e.x,e.y,a,1.5,{col:LG.ghost,r:4.5,shp:['star','spin'],ty:'ghost'})}}},
+   // Shadow Realm: it vanishes, reappears, and claws strike in a ring
+   (e,t)=>{if(t%70===6)ring(e,IV(e,18,22),1.8,rnd(0,1),{col:LG.ghost,r:4.5,shp:['wisp','dirf'],ty:'ghost'});if(t%70===30)fan(e,5,2.6,.22,{col:LG.pur,r:4})}]});
+Object.assign(BOSSES.msceptile,{cards:['Leaf Blade','Leaf Storm','Dragon Pulse','Bullet Seed','Frenzy Plant','Mega Leaf Blade'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,104,.32)},
+  ph:[// Leaf Blade: two blade beams swing outward
+   (e,t)=>{if(t%54===1)whips(e,LG.leaf,'grass',5);if(t%54===34)fan(e,5,2.4,.22,{col:LG.lleaf,r:4,shp:['leaf','dir'],ty:'grass'})},
+   // Leaf Storm: leaves blow out, freeze, then dart at you
+   (e,t)=>{if(t%42===0)for(let k=0;k<9;k++)eShot(e.x,e.y,Math.PI/2+(k-4)*.32,2.4,{acc:.95,min:0,reaim:{t:34,sp:3},col:LG.leaf,r:4.5,shp:['leaf','dir'],ty:'grass'})},
+   // Dragon Pulse: three warned beams
+   (e,t)=>{if(t%52===1){const a0=aim(e),x=e.x,y=e.y;for(let k=-1;k<=1;k++)warn(x,y,a0+k*.34,38,()=>beam(x,y,a0+k*.34,{col:LG.drag,r:4.5,life:30,ty:'dragon'}))}if(t%26===13)ring(e,12,1.5,t,{col:LG.leaf,r:4,shp:['leaf','dir']})},
+   // Bullet Seed: rapid wavy seed bursts
+   (e,t)=>{if(t%5===0&&t%50<30)for(const s of[-1,1])eShot(e.x+s*10,e.y,aim(e)+s*.22,2.8,{snake:{a:8,f:.16},col:LG.lleaf,r:3.5,ty:'grass'})},
+   // Frenzy Plant: roots burst up from the ground on warned spots
+   (e,t)=>{if(t%44===1)for(const x of[tgt().x,rnd(20,W-20),rnd(20,W-20)])warn(x,H+5,-Math.PI/2,36,()=>{for(let k=0;k<7;k++)eShot(x+rnd(-5,5),H+8,-Math.PI/2,0,{w:1+k*4,wv:[0,-4],col:k%2?LG.dleaf:LG.leaf,r:5.5,shp:['needle','dir'],ty:'grass'})});if(t%22===11)fan(e,3,2.2,.3,{col:LG.leaf,r:4})},
+   // Mega Leaf Blade: warned dashes trailing leaves
+   (e,t)=>{dashTick(e,t,56,13,t=>trail(e,t,LG.leaf,['leaf','dir'],2));if(!e.dashing&&!e.hold&&t%20===0)fan(e,3,2.6,.25,{col:LG.drag,r:4,ty:'dragon'})}]});
+Object.assign(BOSSES.maerodactyl,{cards:['Sky Drop','Rock Slide','Ancient Power','Stone Edge','Tailwind','Giga Dive'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,102,.36)},
+  ph:[// Sky Drop: warned dives with a cooldown, rocks shed behind
+   (e,t)=>{dashTick(e,t,58,13,t=>trail(e,t,LG.rock,['rock','spin'],3));if(!e.dashing&&!e.hold&&t%22===0)fan(e,3,2.4,.26,{col:LG.w,r:4,shp:['crescent','dir'],ty:'flying'})},
+   // Rock Slide: boulders in lanes, two are safe
+   (e,t)=>{if(t%46===1)rockfallLanes(7,2,LG.drock,38);if(t%23===11)fan(e,3,2.2,.3,{col:LG.rock,r:4.5,shp:['rock','spin']})},
+   // Ancient Power: rocks orbit, then launch at you
+   (e,t)=>{if(t%88===1)for(let i=0;i<10;i++)eShot(e.x,e.y,0,0,{orb:{a:i/10*TAU,r:0,host:e},w:42+i*4,wv:'aim',wsp:2.6,col:LG.rock,r:6,shp:['rock','spin'],ty:'rock'});if(t%44===22)ring(e,12,1.5,t,{col:LG.drock,r:4.5,ty:'rock'})},
+   // Stone Edge: sharp stones rise from the ground on warned spots
+   (e,t)=>{if(t%42===1)for(const x of[tgt().x,rnd(20,W-20)])warn(x,H+5,-Math.PI/2,34,()=>{for(let k=0;k<6;k++)eShot(x,H+8,-Math.PI/2,0,{w:1+k*5,wv:[0,-3.8],col:LG.rock,r:6,shp:['needle','dir'],ty:'rock'})});if(t%21===10)fan(e,3,2.4,.25,{col:LG.drock,r:4})},
+   // Tailwind: an updraft blows while wind blades sweep
+   (e,t)=>{updraft(t,220);if(t%28===0)fan(e,5,2.4,.22,{col:LG.w,r:4.5,shp:['crescent','dir'],ty:'flying'})},
+   // Giga Dive: faster dives, with a rock ring when it re-enters
+   (e,t)=>{dashTick(e,t,50,15,t=>trail(e,t,LG.drock,['rock','spin'],2),()=>ring({x:e.x,y:20},12,1.6,0,{col:LG.rock,r:5,shp:['rock','spin']}))}]});
+Object.assign(BOSSES.xurkitree,{cards:['Tail Glow','Thunder Cage','Discharge','Electric Terrain','Power Whip','Volt Burst'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.008)*W*.25,110,.04)},
+  ph:[// Tail Glow: its body crackles, then it unloads a fan of sparks
+   (e,t)=>{const c=t%60;if(c<20)e.flash=c%4<2?2:0;if(c===20)for(let k=0;k<IV(e,9,11);k++)eShot(e.x,e.y,aim(e)+(k-(IV(e,9,11)-1)/2)*.2,2.6,{col:LG.elec,r:3.5,shp:['spark','spin2'],ty:'electric'})},
+   // Thunder Cage: crackling arcs snap into place around you
+   (e,t)=>{if(t%54===1)arcs(IV(e,3,4),34,LG.elec,1);if(t%9===4)eShot(e.x,e.y,aim(e)+rnd(-.4,.4),2.8,{col:LG.delec,r:3,shp:['spark','spin2'],ty:'electric'})},
+   // Discharge: sparks burst in rings that speed up
+   (e,t)=>{if(t%34===0)ring(e,22,.6,rnd(0,1),{acc:1.04,max:3.4,col:LG.elec,r:4,shp:['spark','spin2'],ty:'electric'})},
+   // Electric Terrain: lightning strikes in lanes, two are safe
+   (e,t)=>{if(t%50===1)thunderLanes(7,2,36);if(t%5===0)eShot(e.x,e.y,t*.15,2,{col:LG.delec,r:3.5,ty:'electric'})},
+   // Power Whip: two cable beams swing outward
+   (e,t)=>{if(t%56===1)whips(e,LG.elec,'electric',5);if(t%56===36)ring(e,14,1.5,t,{col:LG.delec,r:4,shp:['spark','spin2'],ty:'electric'})},
+   // Volt Burst: a slow homing orb that explodes into sparks, walls of current from the sides
+   (e,t)=>{if(t%60===1)eShot(e.x,e.y,aim(e),1.3,{r:11,hom:.03,homT:90,col:LG.elec,ty:'electric',split:{t:90,n:18,sp:2,r:3.5,col:LG.delec,ty:'electric'}});if(t%120===60)sideWalls(e,LG.elec,LG.delec,'electric',['spark','spin2'])}]});
+Object.assign(BOSSES.guzzlord,{cards:['Crunch','Stomp','Gastro Acid','Dragon Rage','Gluttony','Hyper Beam'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.005)*W*.15,115,.03)},
+  ph:[// Crunch: giant dark jaws snap shut from the sides. Find the gap
+   (e,t)=>{if(t%90===1)sideWalls(e,LG.dark,LG.ldark,'dark',['shard','dir'],26);if(t%45===22)fan(e,5,2.2,.22,{col:LG.dark,r:4.5,ty:'dark'})},
+   // Stomp: it leaps off-screen and crashes down where its shadow locks
+   (e,t)=>{const c=t%130;stompTick(e,c,1,20,LG.dark);if(c>90&&t%10===0)fan(e,3,2.2,.3,{col:LG.drag,r:4.5,ty:'dragon'})},
+   // Gastro Acid: acid splashes, puddles form near you
+   (e,t)=>{if(t%8===0)eShot(e.x,e.y,Math.PI/2+rnd(-1.1,1.1),rnd(1.8,2.6),{acc:.985,max:3,col:LG.poi,r:rnd(4,7),life:360,ty:'poison'});if(t%100===40)lavaPool(tgt().x+rnd(-40,40),tgt().y+rnd(-30,30),26,50,150,1)},
+   // Dragon Rage: rings of dragon fire that speed up
+   (e,t)=>{if(t%36===0){shake=Math.max(shake,5);ring(e,22,.6,rnd(0,1),{acc:1.04,max:3.4,col:LG.drag,r:5.5,ty:'dragon'})}if(t%12===6)eShot(e.x,e.y,aim(e)+rnd(-.2,.2),2.8,{col:LG.ldark,r:4,ty:'dark'})},
+   // Gluttony: it inhales. You're pulled toward its mouth while debris swirls in
+   (e,t)=>{const c=t%180;if(c===1)pullF={x:e.x,y:clamp(e.y+150,H*.3,H*.45),str:.22,t:150};if(pullF&&t%5===0){const a=t*.2;eShot(pullF.x+Math.cos(a)*150,pullF.y+Math.sin(a)*150,a+Math.PI/2+.5,2,{cv:.02,col:LG.ldark,r:4.5,life:150,shp:['rock','spin'],ty:'dark'})}},
+   // Hyper Beam: a long charge, then a huge beam sweeps away from you
+   (e,t)=>{const c=t%110;if(c<34)e.flash=c%6<3?2:0;if(c===1)sweepAway(e,LG.ldark,'dark',10);if(c>40&&t%5===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.4,3),{col:LG.dark,r:4.5,ty:'dark'})}]});
+Object.assign(BOSSES.stakataka,{cards:['Rock Wall','Gyro Ball','Iron Defense','Stone Edge','Wide Guard','Collapse'],
+  move(e,a,ph){e.dr=ph===2?.6:0;if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.004)*W*.15,115,.025)},
+  ph:[// Rock Wall: walls of blocks fall, the gap drifts a little each time
+   (e,t)=>{if(t%48===0){const gap=stkGap(e,40);for(let x=8;x<W;x+=16)if(Math.abs(x-gap)>IV(e,38,32))eShot(x,-8,Math.PI/2,1.8,{col:LG.drock,r:6,shp:['rock','spin'],ty:'rock'})}},
+   // Gyro Ball: gears bounce off the walls
+   (e,t)=>{if(t%34===0)ring(e,12,1.5,t*.1,{col:LG.steel,r:6,shp:['gear','spin'],bnc:2,life:420,ty:'steel'});if(t%34===17)fan(e,3,2.2,.25,{col:LG.drock,r:4.5})},
+   // Iron Defense: its blocks lock together (it takes much less damage) as block walls slide in
+   (e,t)=>{if(t%20<4)e.flash=2;if(t%70===1)sideWalls(e,LG.drock,LG.steel,'rock',['rock','spin'])},
+   // Stone Edge: stones shoot up from the ground on warned spots
+   (e,t)=>{if(t%40===1)for(const x of[tgt().x,rnd(20,W-20)])warn(x,H+5,-Math.PI/2,34,()=>{for(let k=0;k<6;k++)eShot(x,H+8,-Math.PI/2,0,{w:1+k*5,wv:[0,-3.6],col:LG.rock,r:6,shp:['needle','dir'],ty:'rock'})})},
+   // Wide Guard: rings of blocks with a wide gap pointed near you
+   (e,t)=>{if(t%34===0){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<22;i++){const a=i/22*TAU;if(ANG(a,gap)<.42)continue;eShot(e.x,e.y,a,1.5,{col:i%2?LG.drock:LG.steel,r:5.5,shp:['rock','spin'],ty:'rock'})}}},
+   // Collapse: its body comes apart. Blocks fall in lanes (two safe) and gears scatter
+   (e,t)=>{if(t%50===1)lanes(7,2,LG.drock,'rock',['rock','spin'],40,3.4);if(t%25===12)ring(e,10,1.5,t,{col:LG.steel,r:5,shp:['gear','spin'],ty:'steel'})}]});
+Object.assign(BOSSES.heatran,{cards:['Magma Storm','Lava Plume','Flash Cannon','Earth Power','Heat Wave','Eruption'],
+  move(e,a){if(DM(e))return;lerpTo(e,W/2+Math.sin(a*.006)*W*.2,110,.03)},
+  ph:[// Magma Storm: a ring of fire closes in on you (with a gap)
+   (e,t)=>{heatF=Math.max(heatF,30);if(t%66===1)closeIn(18,120,LG.fire,'fire',['flame','dirf']);if(t%33===16)fan(e,3,2.2,.3,{col:LG.lfire,r:4,ty:'fire'})},
+   // Lava Plume: heavy rings of fire, lava pools near you
+   (e,t)=>{heatF=Math.max(heatF,30);if(t%42===0)ring(e,14,1,t,{r:7,col:LG.mag,ty:'fire',shp:['flame','dirf']});if(t%42===21)ring(e,20,1.6,t+.15,{col:LG.lfire,r:3.5,ty:'fire'});if(t%100===50)lavaPool(tgt().x+rnd(-40,40),tgt().y+rnd(-30,30),24,50,140)},
+   // Flash Cannon: three warned steel beams
+   (e,t)=>{heatF=Math.max(heatF,30);if(t%52===1)for(let k=-1;k<=1;k++){const a=aim(e)+k*.42,x=e.x,y=e.y;warn(x,y,a,38,()=>beam(x,y,a,{col:'#eef2f8',r:4.5,life:30,ty:'steel'}))}if(t%26===13)ring(e,12,1.5,t,{col:LG.steel,r:4.5,shp:['gear','spin'],ty:'steel'})},
+   // Earth Power: the ground cracks under you and erupts
+   (e,t)=>{heatF=Math.max(heatF,30);if(t%42===1)for(const x of[tgt().x,rnd(20,W-20)])warn(x,H+5,-Math.PI/2,34,()=>{for(let k=0;k<6;k++)eShot(x,H+8,-Math.PI/2,0,{w:1+k*5,wv:[0,-3.6],col:LG.mag,r:5.5,ty:'ground'})});if(t%21===10)fan(e,3,2.3,.25,{col:LG.fire,r:4})},
+   // Heat Wave: waves of heat roll down, each with a gap
+   (e,t)=>{heatF=Math.max(heatF,30);if(t%46===0){e.og=clamp((e.og??tgt().x)+rnd(-60,60),40,W-40);for(let x=8;x<W;x+=16)if(Math.abs(x-e.og)>IV(e,34,28))eShot(x,-8,Math.PI/2,1.9,{col:(x/16|0)%2?LG.fire:LG.lfire,r:5,ty:'fire',shp:['flame','dirf']})}},
+   // Eruption: magma blasts skyward and rains back down
+   (e,t)=>{heatF=Math.max(heatF,30);if(t%3===0)eShot(e.x,e.y,-Math.PI/2+rnd(-1.2,1.2),rnd(3.2,4.6),{ay:.075,col:t%6?LG.mag:LG.lfire,r:4.5,ty:'fire'});if(t%90===1)lavaPool(tgt().x+rnd(-40,40),tgt().y+rnd(-30,30),26,50,150)}]});
+Object.assign(BOSSES.virizion,{cards:['Sacred Sword','Leaf Blade','Giga Drain','Close Combat','Swords Dance','Stone Edge'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,104,.34)},
+  ph:[// Sacred Sword: warned charges with a cooldown, blades left behind
+   (e,t)=>{dashTick(e,t,58,13,t=>trail(e,t,LG.lleaf,['crescent','dir'],3));if(!e.dashing&&!e.hold&&t%22===0)fan(e,3,2.5,.24,{col:LG.fight,r:4,ty:'fighting'})},
+   // Leaf Blade: two blade beams swing outward
+   (e,t)=>{if(t%54===1)whips(e,LG.leaf,'grass',5);if(t%54===34)ring(e,12,1.5,t,{col:LG.lleaf,r:4,shp:['leaf','dir'],ty:'grass'})},
+   // Giga Drain: green orbs drift out, stop, and burst
+   (e,t)=>{if(t%34===0)for(let k=0;k<3;k++)eShot(e.x,e.y,aim(e)+(k-1)*.7,2.1,{acc:.97,mine:{stop:42,t:72,n:8,sp:1.6,col:LG.lleaf},col:LG.leaf,r:7,ty:'grass'})},
+   // Close Combat: fists rain down while blades fan out
+   (e,t)=>{if(t%13===0)eShot(rnd(10,W-10),-8,Math.PI/2,rnd(2.2,3),{col:LG.fight,r:6,ty:'fighting',shp:['knuckle','none']});if(t%30===15)fan(e,5,2.4,.22,{col:LG.lleaf,r:4,shp:['crescent','dir'],ty:'grass'})},
+   // Swords Dance: blades orbit it, then launch at you one by one
+   (e,t)=>{if(t%90===1)for(let i=0;i<12;i++)eShot(e.x,e.y,0,0,{orb:{a:i/12*TAU,r:0,host:e},w:44+i*4,wv:'aim',wsp:2.6,col:LG.lleaf,r:5,shp:['crescent','dir'],ty:'grass'})},
+   // Stone Edge: stones shoot up on warned spots, leaves rain
+   (e,t)=>{if(t%42===1)for(const x of[tgt().x,rnd(20,W-20)])warn(x,H+5,-Math.PI/2,34,()=>{for(let k=0;k<6;k++)eShot(x,H+8,-Math.PI/2,0,{w:1+k*5,wv:[0,-3.6],col:LG.rock,r:6,shp:['needle','dir'],ty:'rock'})});if(t%8===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(2.2,2.8),{col:LG.leaf,r:4,shp:['leaf','dir'],ty:'grass'})}]});
+Object.assign(BOSSES.kingambit,{cards:['Kowtow Cleave','Iron Head','Sucker Punch','Supreme Overlord','Night Slash','Guillotine'],
+  move(e,a,ph){if(DM(e))return;if(ph===2){const c=a%80;if(c<14)e.alpha=1-c/14;else if(c===14){e.x=clamp(tgt().x,40,W-40);e.y=clamp(tgt().y-170,60,200)}else if(c<28)e.alpha=(c-14)/14;else e.alpha=1;return}e.alpha=1;lerpTo(e,W/2+Math.sin(a*.006)*W*.2,110,.03)},
+  ph:[// Kowtow Cleave: it bows... then a cleaving blade fan that never misses (aimed, but warned)
+   (e,t)=>{e.clones=null;if(t%56===1){const a0=aim(e),x=e.x,y=e.y;warn(x,y,a0,36,()=>{for(let k=-3;k<=3;k++)eShot(x,y,a0+k*.16,3.2,{col:LG.ldark,r:5,shp:['crescent','dir'],ty:'dark'})})}if(t%28===14)ring(e,12,1.5,t,{col:LG.steel,r:4.5,ty:'steel'})},
+   // Iron Head: steel gears bounce around the walls
+   (e,t)=>{e.clones=null;if(t%34===0)ring(e,10,1.5,t*.1,{col:LG.steel,r:6,shp:['gear','spin'],bnc:2,life:400,ty:'steel'})},
+   // Sucker Punch: it vanishes and strikes from right above you
+   (e,t)=>{e.clones=null;if(t%80===30){fan(e,5,2.6,.22,{col:LG.dark,r:5,shp:['shard','dir'],ty:'dark'});ring(e,10,1.3,rnd(0,1),{col:LG.steel,r:4,ty:'steel'})}},
+   // Supreme Overlord: its Pawniard army joins in (only the king can be hurt)
+   (e,t)=>{e.clones=[-110,-55,55,110];if(t%44===0)fromAll(e,()=>fan(e,3,2.1,.24,{col:LG.ldark,r:4,shp:['shard','dir'],ty:'dark'}))},
+   // Night Slash: crescents fan out in pairs
+   (e,t)=>{e.clones=null;if(t%32===0)for(const s of[-1,1])for(let k=0;k<5;k++)eShot(e.x,e.y,aim(e)+s*(.22+k*.13),2.4+k*.12,{col:LG.dark,r:4.5,ty:'dark',shp:['crescent','dir']})},
+   // Guillotine: giant blade walls close in from both sides
+   (e,t)=>{e.clones=null;if(t%70===1)sideWalls(e,LG.steel,LG.ldark,'steel',['shard','dir'],26);if(t%35===18)fan(e,3,2.4,.25,{col:LG.dark,r:4})}]});
+// Annihilape: Rage Fist hits harder the lower its HP gets
+const RF=(e,lo,hi)=>Math.round(hi-(hi-lo)*Math.max(0,e.hp/e.max));
+Object.assign(BOSSES.annihilape,{cards:['Rage Fist','Close Combat','Shadow Punch','Bulk Up','Rage','Last Respects'],
+  move(e,a){if(DM(e))return;MOV.strafe(e,a,104,.32)},
+  ph:[// Rage Fist: more fists the more hurt it is
+   (e,t)=>{if(t%30===0){const n=RF(e,3,7);for(let k=0;k<n;k++)eShot(e.x,e.y,aim(e)+(k-(n-1)/2)*.22,2.6,{col:LG.fight,r:6,shp:['knuckle','none'],ty:'fighting'})}},
+   // Close Combat: fists rain down, rings in between
+   (e,t)=>{if(t%12===0)eShot(rnd(10,W-10),-8,Math.PI/2,rnd(2.2,3),{col:LG.fight,r:6,ty:'fighting',shp:['knuckle','none']});if(t%34===17)ring(e,14,1.5,t,{col:LG.ghost,r:4,ty:'ghost'})},
+   // Shadow Punch: ghostly fists freeze, then all lunge at you
+   (e,t)=>{if(t%44===1)snap(e,IV(e,8,10),LG.ghost,['knuckle','none'],'ghost',2.8)},
+   // Bulk Up: it flexes (glows) then charges at you, warned
+   (e,t)=>{dashTick(e,t,58,13,t=>trail(e,t,LG.ghost,['wisp','dirf'],3));if(!e.dashing&&!e.hold&&t%22===0)fan(e,3,2.4,.25,{col:LG.fight,r:5,shp:['knuckle','none']})},
+   // Rage: the screen shakes, rings of fists that speed up
+   (e,t)=>{if(t%34===0){shake=Math.max(shake,6);ring(e,RF(e,14,22),.6,rnd(0,1),{acc:1.04,max:3.4,col:LG.fight,r:5.5,shp:['knuckle','none'],ty:'fighting'})}},
+   // Last Respects: the spirits of the fallen rise from below
+   (e,t)=>{if(t%40===0)bubbles(3,LG.ghost,LG.ldark,'ghost');if(t%20===10)fan(e,3,2.4,.25,{col:LG.fight,r:5,shp:['knuckle','none']})}]});
+// Shining Audino stays a friendly XP pinata: slow, gentle, lots of space
+Object.assign(BOSSES.laudino,{cards:['Disarming Voice','Heal Pulse','Double Slap','Hyper Voice','Wish','Lucky Chant'],
+  move(e,a){lerpTo(e,W/2+Math.sin(a*.012)*W*.3,105,.05)},
+  ph:[// Disarming Voice: soft rings of hearts with big gaps
+   (e,t)=>{if(t%40===0){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<16;i++){const a=i/16*TAU;if(ANG(a,gap)<.6)continue;eShot(e.x,e.y,a,1.3,{col:LG.pink,r:5,shp:['heart','none'],ty:'fairy'})}}},
+   // Heal Pulse: gentle homing pulses
+   (e,t)=>{if(t%34===0)for(let i=0;i<4;i++)eShot(e.x,e.y,i/4*TAU+t*.03,1.4,{hom:.02,homT:80,col:LG.gold,r:5.5,ty:'fairy'})},
+   // Double Slap: a pair of slow hand fans
+   (e,t)=>{if(t%30===0)for(const s of[-1,1])eShot(e.x+s*14,e.y,aim(e)+s*.3,1.8,{col:LG.lpink,r:6,shp:['knuckle','none'],ty:'normal'})},
+   // Hyper Voice: one big slow ring at a time
+   (e,t)=>{if(t%48===0)ring(e,14,1.2,t,{col:LG.gold,r:5,shp:['star','spin'],ty:'normal'})},
+   // Wish: stars fall gently from above
+   (e,t)=>{if(t%14===0)eShot(rnd(0,W),-8,Math.PI/2,rnd(1.2,1.6),{col:LG.gold,r:5,shp:['star','spin'],ty:'normal'})},
+   // Lucky Chant: a slow golden spiral
+   (e,t)=>{if(t%6===0)eShot(e.x,e.y,t*.08,1.4,{col:t%12?LG.gold:LG.pink,r:4.5,shp:['star','spin'],ty:'normal'})}]});
 // Kyogre brings the rain; Rayquaza whips up gusts
 BOSSES.kyogre.ph=BOSSES.kyogre.ph.map(f=>(e,t)=>{rainF=Math.max(rainF,30);if(t%10===0)eShot(rnd(-60,W),-8,Math.PI/2-.35,rnd(2.4,3),{col:'#8fd3ff',r:3,shp:['drop','dir'],ty:'water'});f(e,t)});
 BOSSES.pkyogre.ph=BOSSES.pkyogre.ph.map(f=>(e,t)=>{rainF=Math.max(rainF,30);f(e,t)});
 BOSSES.rayquazab.ph=BOSSES.rayquazab.ph.map(f=>(e,t)=>{if(t%210===60&&!windF)windF={vx:Math.random()<.5?-1.1:1.1,t:110,warm:40};f(e,t)});
-BOSSES.mrayquaza.ph=BOSSES.mrayquaza.ph.map(f=>(e,t)=>{if(t%240===80&&!windF)windF={vx:Math.random()<.5?-1:1,t:100,warm:40};f(e,t)});
+
 // ================= MASTER: Origin Forme Giratina (the world drains of colour, then it arrives) =================
 MASTER_AREAS.ogiratina='*';DIM['0487/0001']=DIM['0487/0001']||[80,96];
 let greyF=0,invF=0;
@@ -2776,11 +3546,11 @@ BOSSES.ogiratina={id:'0487/0001',name:'Giratina',types:['ghost','dragon'],bt:'gh
  ph:[// Shadow Sneak: shadows drift out, stop, then lunge at you
   (e,t)=>{if(t%40===0)snap(e,10,GR.w,['wisp','dirf'],'ghost');if(t%40===20)fan(e,3,2.2,.3,{col:GR.g,r:5})},
   // Shadow Claw: claws rake beside you and swing outward
-  (e,t)=>{if(t%56===1)whips(e,GR.w,'ghost',5);if(t%56===36)ring(e,14,1.6,t,{col:GR.g,r:4,shp:['crescent','dir']})},
+  (e,t)=>{if(t%56===1)whips(e,GR.w,'ghost',5.5);if(t%56===20||t%56===44){const a0=aim(e);for(let k=-3;k<=3;k++)eShot(e.x,e.y,a0+k*.2,2.6,{col:k%2?GR.g:GR.w,r:7,shp:['crescent','dir'],ty:'ghost'})}if(t%56===32)ring(e,22,1.7,t,{col:GR.w,r:6.5,shp:['crescent','dir'],ty:'ghost'})},
   // Shadow Force: it vanishes into the other world... and comes out right under you
-  (e,t)=>{const c=t%130;if(c===1&&!e.shadow){}if(!burrowTick(e,c,1,GR.d)&&c%20===0)fan(e,5,2.2,.22,{col:GR.w,r:4.5,shp:['wisp','dirf']});if(e.shadow)e.shadow.dust=0},
+  (e,t)=>{const c=t%200;if(!burrowTick(e,c,50,GR.d,{lock:100,erupt:140,big:1})&&c>=50&&c%24===0)fan(e,5,2.2,.22,{col:GR.w,r:4.5,shp:['wisp','dirf']});if(e.shadow){e.shadow.dust=0;e.shadow.big=1}},
   // Distortion: space bends toward a point while rings spin around it
-  (e,t)=>{const c=t%190;if(c===1)pullF={x:W/2,y:H*.56,str:.32,t:160};if(pullF&&t%5===0){const a=t*.2;eShot(pullF.x+Math.cos(a)*150,pullF.y+Math.sin(a)*150,a+Math.PI/2+.5,2,{cv:.02,col:GR.w,r:4.5,life:150,ty:'ghost'})}if(t%40===20)fan(e,3,2.2,.3,{col:GR.g,r:4})},
+  (e,t)=>{const c=t%190;if(c===1)pullF={x:clamp(tgt().x,90,W-90),y:H*.56,str:.6,t:165};if(pullF&&t%4===0)for(const o of[0,Math.PI]){const a=t*.15+o;eShot(pullF.x+Math.cos(a)*125,pullF.y+Math.sin(a)*125,a+Math.PI/2+.75,2.1,{cv:.026,col:o?GR.g:GR.w,r:4.5,life:140,ty:'ghost'})}if(t%30===15)fan(e,3,2.4,.28,{col:GR.w,r:4.5,shp:['wisp','dirf']})},
   // Dragon Pulse: splitting orbs + a beam that sweeps away from you
   (e,t)=>{if(t%40===1)for(let i=-1;i<=1;i++)eShot(e.x,e.y,aim(e)+i*.5,1.8,{r:10,col:GR.d,ty:'dragon',split:{t:45,n:10,sp:1.9,r:3.5,col:GR.w,ty:'dragon'}});if(t%80===40)sweepAway(e,GR.w,'dragon')},
   // Rift: tears open around you and things come through
@@ -2790,9 +3560,14 @@ BOSSES.ogiratina={id:'0487/0001',name:'Giratina',types:['ghost','dragon'],bt:'gh
   // Distortion World: its shadows join in, rifts open, and it keeps vanishing
   (e,t)=>{e.clones=[-110,110];const c=t%150;if(c%38===1)fromAll(e,()=>fan(e,3,2.4,.3,{col:GR.w,r:4.5,shp:['wisp','dirf'],ty:'ghost'}));if(c===100){const T=tgt(),a=rnd(0,TAU),x=clamp(T.x+Math.cos(a)*150,10,W-10),y=clamp(T.y+Math.sin(a)*150,ST+60,H-10),to=Math.atan2(T.y-y,T.x-x);warn(x,y,to,30,()=>{for(let k=-2;k<=2;k++)eShot(x,y,to+k*.16,2.6,{col:GR.w,r:4.5,ty:'ghost'})},190)}if(t%60===30)ring(e,16,1.6,t,{col:GR.g,r:4})}]};
 // fade the whole world to grey (bosses, bullets, background) but keep the player in colour
-function eerieTick(){const g=(dir&&dir.eerie&&!boss)||(boss&&boss.d.grey)?1:0,v=boss&&boss.d.grey&&boss.age>30?1:0;greyF+=(g-greyF)*(g?.012:.04);invF+=(v-invF)*.03;if(greyF<.003)greyF=0;if(invF<.003)invF=0}
-function invertBg(){if(invF<=0)return;ctx.save();ctx.globalCompositeOperation='difference';ctx.fillStyle='rgba(255,255,255,'+invF.toFixed(3)+')';ctx.fillRect(0,0,W,H);ctx.restore()}
-function greyPass(){if(greyF<=0)return;ctx.save();ctx.globalCompositeOperation='saturation';ctx.fillStyle='rgba(128,128,128,'+Math.min(1,greyF).toFixed(3)+')';ctx.fillRect(0,0,W,H);ctx.restore();
+let ripR=-1;
+function eerieTick(){const gb=boss&&boss.d.grey,g=(dir&&dir.eerie&&!boss)||gb?1:0;if(gb&&boss.age>=40&&ripR===-1&&!boss.ripped){boss.ripped=1;ripR=0;sfx('bossdie');shake=12}if(ripR>=0){ripR+=7;if(ripR>Math.hypot(W,H)+20){ripR=-2;greyF=0;invF=1}}
+  if(gb&&ripR===-2){greyF=0;invF=1;return}if(!gb){if(ripR!==-1&&!g)ripR=-1;invF+=(0-invF)*.04}greyF+=(g-greyF)*(g?.012:.04);if(greyF<.003)greyF=0;if(invF<.003)invF=0}
+function invertBg(){if(ripR>=0&&boss){ctx.save();ctx.beginPath();ctx.arc(boss.x,boss.y,ripR,0,6.2832);ctx.clip();ctx.globalCompositeOperation='difference';ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.restore();return}if(invF<=0)return;ctx.save();ctx.globalCompositeOperation='difference';ctx.fillStyle='rgba(255,255,255,'+invF.toFixed(3)+')';ctx.fillRect(0,0,W,H);ctx.restore()}
+function greyPass(){if(ripR>=0&&boss){ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.arc(boss.x,boss.y,ripR,0,6.2832,true);ctx.clip('evenodd');ctx.globalCompositeOperation='saturation';ctx.fillStyle='rgb(128,128,128)';ctx.fillRect(0,0,W,H);ctx.restore();
+    ctx.save();ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(boss.x,boss.y,ripR,0,6.2832);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=8;ctx.beginPath();ctx.arc(boss.x,boss.y,Math.max(0,ripR-10),0,6.2832);ctx.stroke();ctx.restore()}
+  const partial=ripR>=0&&boss;if(!partial&&(greyF<=0||(boss&&boss.d.grey&&ripR!==-1)))return;if(!partial){ctx.save();ctx.globalCompositeOperation='saturation';ctx.fillStyle='rgba(128,128,128,'+Math.min(1,greyF).toFixed(3)+')';ctx.fillRect(0,0,W,H);ctx.restore()}
+  if(boss&&boss.d.grey&&boss.hp>0)sprite(boss.fid||boss.d.id,boss.x,boss.y,ROW.down,boss.age,boss.sc,{alpha:boss.alpha,flash:boss.flash>0});
   if(P&&!P.dead&&!(P.inv>0&&frame%6<3))sprite(sid(),P.x,P.y,ROW.up,frame,fitS(sid(),52*(MG()?MG().sc:1),MG()?(MG().stand?1.7:1.4):1),{col:P.s.col,rainbow:!!(MG()&&MG().stand)})}
 function rollBossKey(){const list=BIOMES[dir.biome].bosses,area=dir.loop*SLOTS.length+dir.slot+1,lg=LEGENDS.filter(k=>LEGEND_AREAS[k].includes(BIOMES[dir.biome].id)),
     ms=MASTERS.filter(k=>MASTER_AREAS[k]==='*'||MASTER_AREAS[k].includes(BIOMES[dir.biome].id));return (area>15&&ms.length&&Math.random()<.25?ms[Math.floor(Math.random()*ms.length)]:area>10&&lg.length&&Math.random()<.3?lg[Math.floor(Math.random()*lg.length)]:list[Math.floor(Math.random()*list.length)]);}
@@ -2879,6 +3654,20 @@ const PAT={
  frostwing(add,c){const{up,rk,v}=c,n=5+(rk>=1?1:0)+(rk>=3?2:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.14,10,1,{k:'shard',r:3.5,pierce:rk>=2?1:0});if(v%3===0)add(P.x,P.y-14,up,6,2.4,{k:'flake',r:6,pierce:3,hs:1})},
  thunderwing(add,c){const{up,rk,v}=c;for(const s of[-1,1])add(P.x+s*10,P.y-10,up+s*.1,12,1.1,{k:'spark',r:3.5,chain:2+(rk>=2?1:0)});if(v%2===0)for(let i=0;i<3+(rk>=3?2:0);i++)add(P.x,P.y-10,up+(i-1)*.35,11,.8,{k:'spark',r:3})},
  firewing(add,c){const{up,rk,v}=c;for(let k=0;k<2+(rk>=2?1:0);k++)add(P.x,P.y-12,up,8,1.3,{k:'flame',r:5,wave:{x0:P.x,amp:24,f:.2,ph:v*.4+k*3.14},life:55,life0:55,pierce:1});if(v%3===0)for(const s of[-1,1])add(P.x+s*14,P.y-6,up+s*.45,8,1.1,{k:'flame',r:4})},
+ prismlaser(add,c){const{up,rk,v}=c,PC=['#ff6a6a','#ffd04a','#7bff7b','#5ab4ff','#c07bff'];if(v%2===0)add(P.x,P.y-14,up,14,1.5,{k:'beam',r:3.5,pierce:3,pal:'gold',t:'psychic'});if(v%3===0){const n=3+(rk>=2?2:0);for(let i=0;i<n;i++)add(P.x,P.y-12,up+(i-(n-1)/2)*.14,11,1,{k:'diamond',r:4,col:PC[i%5],t:'psychic'})}if(rk>=4&&v%9===0)add(P.x,P.y-16,up,9,3,{k:'aura',r:12,pierce:6,hs:1,pal:'gold',t:'psychic'})},
+ m_ultra(add,c){const{up,v}=c;PAT.prismlaser(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)for(const s of[-1,1])add(P.x+s*26,P.y-4,up+s*.06,14,1.3,{k:'beam',r:3.5,pierce:3,pal:'gold',t:'dragon'});if(v%5===0)for(const s of[-1,1])add(P.x+s*16,P.y-8,up+s*.5,7,1.6,{k:'star',r:5,home:.1,pal:'gold',t:'psychic'})},
+ m_whitek(add,c){const{up,v}=c;PAT.glaciate(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1){const sw=Math.sin(v*.25)*.35;for(const s of[-1,1])add(P.x+s*12,P.y-8,up+s*sw,11,1.3,{k:'flame',r:5,pal:'flying',t:'fire'})}if(v%7===0)add(P.x,P.y-16,up,8,4,{k:'aura',r:15,pierce:8,hs:1,pal:'flying',t:'fire'})},
+ m_blackk(add,c){const{up,v}=c;PAT.glaciate(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)for(const s of[-1,1])add(P.x+s*22,P.y-6,up,14,1.3,{k:'beam',r:3.5,pierce:3,t:'electric'});if(v%5===0)for(let i=0;i<3;i++)add(P.x,P.y-12,up+(i-1)*.3,10,1.4,{k:'spark',r:5,chain:1,t:'electric'})},
+ glaciate(add,c){const{up,rk,v}=c,n=3+(rk>=2?2:0);if(v%2===0)for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.15,12,1.1,{k:'shard',r:4.5,pierce:1,pal:'flying',t:'ice'});if(v%4===0)for(const s of[-1,1])add(P.x+s*18,P.y-4,up+s*.25,9,1.4,{k:'star',r:5,t:'dragon'});if(rk>=4&&v%8===0)add(P.x,P.y-14,up,9,3,{k:'flake',r:11,pierce:6,hs:1,t:'ice'})},
+ judgment(add,c){const{up,rk,v}=c,TT=['normal','fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'],t=TT[(v/30|0)%TT.length],o=Object.assign({t},SEC[t]),n=4+(rk>=2?1:0);if(v%2===0)for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.17,11,1.1,o);if(v%5===0)for(const s of[-1,1])add(P.x+s*20,P.y-4,up+s*.3,8,1.4,Object.assign({home:.08},o));if(rk>=4&&v%10===0)add(P.x,P.y-16,up,9,3,{k:'ring',rad:6,rmax:36,grow:1,pierce:5,hs:1,t})},
+ victorystar(add,c){const{up,rk,v}=c,n=2+(rk>=2?1:0);if(v%2===0)for(let i=1;i<=n;i++)for(const s of[-1,1])add(P.x+s*i*5,P.y-8+i*3,up+s*i*.09,11,1,{k:'flame',r:4.5,t:'fire'});if(v%4===0)add(P.x,P.y-12,up,8,1.6,{k:'star',r:5,home:.1,pal:'gold',t:'psychic'});if(rk>=4&&v%9===0)for(const s of[-1,1])add(P.x+s*12,P.y-10,up+s*.12,12,2.6,{k:'flame',r:8,pierce:4,hs:1,t:'fire'})},
+ dmaxcannon(add,c){const{up,rk,v}=c;if(v%2===0)add(P.x,P.y-14,up,14,1.6,{k:'beam',r:3.5,pierce:3,pal:'fairy',t:'dragon'});if(v%3===0)for(const s of[-1,1])add(P.x+s*14,P.y-6,up+s*.18,10,1,{k:'bubble',r:5,pop:16,t:'poison'});if(rk>=4&&v%8===0)add(P.x,P.y-18,up,10,3.5,{k:'aura',r:13,pierce:8,hs:1,pal:'fairy',t:'dragon'})},
+ m_eternamax(add,c){const{up,v}=c;PAT.dmaxcannon(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)for(const s of[-1,1])add(P.x+s*34,P.y,up,13,1.4,{k:'beam',r:4,pierce:3,pal:'poison',t:'dragon'});if(v%5===0)RH.ring(add,8,7,1.2,{k:'star',r:5,pal:'poison',t:'poison'},v*.3);if(v%9===0)add(P.x,P.y-20,up,9,5,{k:'aura',r:18,pierce:12,hs:1,pal:'fairy',t:'dragon'})},
+ precipice(add,c){const{up,rk,v}=c,n=3+(rk>=2?1:0);if(v%2===0)for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.16,11,1.15,{k:'needle',r:5,pierce:2,pal:'rock',t:'ground'});if(v%5===0)for(const s of[-1,1])add(P.x+s*18,P.y-4,up+s*.3,8,1.6,{k:'rock',r:6,pierce:1,t:'ground'});if(rk>=4&&v%9===0)add(P.x,P.y-14,up,9,3,{k:'shard',r:10,pierce:4,hs:1,pal:'rock'})},
+ m_pgroudon(add,c){const{up,v}=c;PAT.precipice(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%3===0)RH.fan(add,4,.35,10,1.2,{k:'flame',r:5,t:'fire'});if(v%8===0)for(const s of[-1,1])add(P.x+s*30,P.y-8,up,7,3.2,{k:'needle',r:9,pierce:5,hs:1,pal:'fire',t:'fire'})},
+ originpulse(add,c){const{up,rk,v}=c,a=Math.sin(v*.2)*(.3+(rk>=2?.1:0));if(v%2===0){add(P.x-8,P.y-10,up+a,11,1.1,{k:'bubble',r:5,pierce:1});add(P.x+8,P.y-10,up-a,11,1.1,{k:'bubble',r:5,pierce:1})}if(v%6===0)add(P.x,P.y-12,up,7,2,{k:'ring',rad:6,rmax:34+(rk>=3?10:0),grow:.9,pierce:4,hs:1,t:'water'})},
+ m_pkyogre(add,c){const{up,v}=c;PAT.originpulse(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)RH.fan(add,5,.12,12,1,{k:'beam',r:3.5,t:'water'});if(v%7===0)RH.rise(add,6,2,{k:'bubble',r:8,pierce:2,t:'water'})},
+ m_origin(add,c){const{up,v}=c;PAT.distortion(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%3===0)for(const s of[-1,1])add(P.x+s*22,P.y-6,up+s*.25,7,1.3,{k:'wisp',r:5,home:.1,pal:'ghost'});if(v%6===0)add(P.x,P.y-16,up,10,3,{k:'crescent',r:9,pierce:4,hs:1,pal:'ghost'})},
  distortion(add,c){const{up,rk,v}=c,s=v%2?1:-1;for(let k=0;k<2+(rk>=2?1:0);k++)add(P.x+s*10,P.y-10,up-s*(.35+k*.15),9,1.3,{k:'wisp',r:4.5,cv:s*.018,pierce:2,hs:1});if(rk>=4&&v%3===0)add(P.x,P.y-14,up,12,2,{k:'needle',r:4,pierce:9,hs:1})},
  nightmare(add,c){const{up,rk,v}=c;if(v%2)return;const n=2+(rk>=1?1:0)+(rk>=3?1:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.8,4.5,2.1,{k:'aura',r:6,home:.12})},
  pins(add,c){const{st,up,rk,v,foc}=c,n=[3,4,5][st]+(rk>=1?1:0)+(rk>=3?2:0),cone=foc?.06:.22;for(let i=0;i<n;i++)add(P.x+rnd(-5,5),P.y-10,up+rnd(-cone,cone),rnd(9,11),.6,{k:'needle',r:2.5})},
@@ -3042,6 +3831,8 @@ const RK={
  jirachi:[(a,v)=>{if(v%3===0)RH.side(a,7,1.3,{k:'star',r:5,home:.1,pal:'gold'})},(a,v)=>{if(v%5===0)RH.ring(a,8,6,1.4,{k:'star',r:5,home:.08,pal:'gold'},v*.2)},(a,v)=>{if(v%9===0)RH.rain(a,4,4,{k:'star',r:10,pierce:3,pal:'psychic'})}],
  aerodactyl:[(a,v)=>{if(v%3===0)RH.side(a,12,1.2,{k:'shard',r:5,pal:'rock'})},(a,v)=>{if(v%4===0)RH.fan(a,3,.12,13,2,{k:'rock',r:6,pierce:3,hs:1})},(a,v)=>{if(v%7===0)RH.rain(a,4,3,{k:'rock',r:9,pierce:3})}],
  gallade:[(a,v)=>{if(v%3===0)RH.side(a,11,1.2,{k:'crescent',r:5,pal:'psychic',cv:.02})},(a,v)=>{if(v%5===0)RH.big(a,12,5,{k:'beam',r:10,pierce:6,hs:1,pal:'fighting'})},(a,v)=>{if(v%6===0)RH.ring(a,8,7,1.4,{k:'diamond',r:5,home:.1,pal:'psychic'},v*.3)}],
+ groudon:[(a,v)=>{if(v%3===0)RH.side(a,9,1.3,{k:'rock',r:5,t:'ground'},.3,24)},(a,v)=>{if(v%4===0)RH.fan(a,3,.2,10,1.6,{k:'flame',r:6,pierce:2,t:'fire'})},(a,v)=>{if(v%7===0)RH.rise(a,7,2.6,{k:'needle',r:8,pierce:4,hs:1,pal:'rock'})}],
+ kyogre:[(a,v)=>{if(v%3===0)RH.side(a,8,1.3,{k:'bubble',r:6,home:.06})},(a,v)=>{if(v%4===0)RH.fan(a,4,.14,13,1.3,{k:'beam',r:4,pierce:2,t:'water'})},(a,v)=>{if(v%6===0)RH.rise(a,6,2.6,{k:'bubble',r:9,pierce:3})}],
  diancie:[(a,v)=>{if(v%3===0)RH.side(a,8,1.3,{k:'heart',r:5,home:.08,pal:'fairy'})},(a,v)=>{if(v%4===0)RH.fan(a,5,.15,12,1.4,{k:'diamond',r:5,pierce:2,pal:'gold'})},(a,v)=>{if(v%8===0)RH.rain(a,5,3,{k:'diamond',r:9,pierce:3,pal:'fairy'})}],
  lunala:[(a,v)=>{if(v%2===0)RH.fan(a,4,.25,13,1,{k:'needle',r:4,pal:'ghost'})},(a,v)=>{if(v%3===0)RH.side(a,5,1.8,{k:'aura',r:7,home:.12,pal:'ghost'})},(a,v)=>{if(v%5===0)RH.big(a,18,6,{k:'beam',r:13,hs:1,pal:'ghost'})}]};
 const SEC={fairy:{k:'heart',r:4.5},ghost:{k:'wisp',r:4.5},dark:{k:'shard',r:4},ice:{k:'flake',r:4.5},poison:{k:'bubble',r:4.5,pop:20},ground:{k:'rock',r:4.5},flying:{k:'crescent',r:4},bug:{k:'needle',r:3.5},rock:{k:'rock',r:5},steel:{k:'gear',r:4.5},psychic:{k:'diamond',r:4,home:.05},dragon:{k:'star',r:4.5},fighting:{k:'knuckle',r:4.5},fire:{k:'flame',r:4.5},water:{k:'drop',r:3.5},grass:{k:'leaf'},electric:{k:'spark',r:3.5,chain:1},normal:{k:'orb',r:4}};
@@ -3068,6 +3859,8 @@ function burst(x,y,col,n=14,sp=3){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(.5
 function pop(x,y,text,col='#fff',life=50,size=8){pops.push({x,y,text,col,life,max:life,size})}
 
 function kill(e){
+  if(e.boss)for(const k in MASTERU){if(e.d===BOSSES[MASTERU[k]]&&!SAVE.owned[k]){SAVE.owned[k]=1;saveGame();const nm=ROSTER.find(r=>r.key===k).names[0];load(ROSTER.find(r=>r.key===k).ids[0]);setTimeout0(90,()=>{pop(W/2,H*.22,'★ MASTER ★','#ffffff',220,10);pop(W/2,H*.22+20,nm+' joined your team!','#ffe8a0',220,10);sfx('item')})}}
+  if(e.boss)for(const k in FORMU){const F=FORMU[k];if(e.d===BOSSES[F.boss]&&owns(ROSTER.find(r=>r.key===k))&&!SAVE.forms[k]){SAVE.forms[k]=1;addForm(k);saveGame();const nm=ROSTER.find(r=>r.key===k).names[0];setTimeout0(60,()=>{pop(W/2,H*.22,F.full+' unlocked!','#ffe8a0',200,12);pop(W/2,H*.22+20,nm+' can now use '+F.full+' at Lv '+(F.lv||70),'#d8d8ff',200,7);sfx('item')})}}
   if(e.boss&&e.d.cards)cardEnd(e);
   megaCharge(e.boss?25:3);
   sfx(e.boss?'bossdie':'die');
@@ -3089,7 +3882,7 @@ function kill(e){
 function addXP(n){
   P.xp+=n*(1+.15*U('xp'));
   while(P.xp>=need(P.lv)){
-    P.xp-=need(P.lv);sfx('coin');if(MEGA[P.s.key]&&P.lv+1===megaLv(P.s)&&P.stage===lastStage()){load(MEGA[P.s.key].id);pop(P.x,P.y-56,'Mega Evolution unlocked!','#ffd27a',90,8)}{const o=maxHP(),r0=rank();P.lv++;P.hp+=maxHP()-o;if(rank()>r0)pop(P.x,P.y-44,'Moves powered up! Rank '+rank(),'#7bffb0',70,8)}pop(P.x,P.y-28,'Lv '+P.lv+'!','#ffe27a',45,8);
+    P.xp-=need(P.lv);sfx('coin');if(MEGA[P.s.key]&&P.lv+1===megaLv(P.s)&&P.stage===lastStage()){load(MEGA[P.s.key].id);pop(P.x,P.y-56,(FORMU[P.s.key]?FORMU[P.s.key].full:P.s.key==='eternatus'?'Eternamax':P.s.key==='kyurem'?MEGA.kyurem.name:'Mega Evolution')+' unlocked!','#ffd27a',90,8)}{const o=maxHP(),r0=rank();P.lv++;P.hp+=maxHP()-o;if(rank()>r0)pop(P.x,P.y-44,'Moves powered up! Rank '+rank(),'#7bffb0',70,8)}pop(P.x,P.y-28,'Lv '+P.lv+'!','#ffe27a',45,8);
     if(P.stage<lastStage()&&P.lv>=P.s.evo[P.stage]&&!evo){evo={t:0,from:sid(),to:P.s.ids[P.stage+1],name:pname(),toName:P.s.names[P.stage+1]};state='evolve';clearBullets()}
   }
 }
@@ -3195,6 +3988,15 @@ function bomb(){
    case 'g_aquajet':f.dur=70;clearBullets();for(let i=0;i<8;i++){const x=W*(i+.5)/8;setTimeout0(i*3,()=>ps({k:'beam',x,y:H+10,vx:0,vy:-16,d:4.5*m,r:10,pierce:99,hitSet:new Set()}))}for(let i=0;i<14;i++){const a=i/14*6.2832;ps({k:'crescent',x:P.x,y:P.y,vx:Math.cos(a)*6,vy:Math.sin(a)*6,d:1.8*m,r:6,t:'dark',pal:'dark'})}break;
    case 'g_sacredsword':f.dur=80;clearBullets();shake=14;for(let i=0;i<3;i++)ps({k:'beam',x:P.x+(i-1)*44,y:P.y,vx:0,vy:-14,d:8*m,r:14,pierce:99,hitSet:new Set(),pal:'fighting'});for(let i=0;i<20;i++){const a=i/20*6.2832;ps({k:'crescent',x:P.x,y:P.y,vx:Math.cos(a)*5.5,vy:Math.sin(a)*5.5,d:2*m,r:7,pierce:2,pal:'psychic'})}break;
    case 'g_drillrun':f.dur=70;clearBullets();shake=16;ps({k:'gear',x:P.x,y:P.y-20,vx:0,vy:-8,d:14*m,r:22,pierce:99,hitSet:new Set(),pal:'steel'});for(let i=0;i<16;i++)ps({k:'rock',x:rnd(10,W-10),y:H+10,vx:rnd(-.5,.5),vy:-rnd(8,12),d:2.2*m,r:7,pierce:1});break;
+   case 'g_photon':f.k='beam';f.dur=110;f.w=MG()?60:42;clearBullets();shake=18;for(let i=0;i<(MG()?24:14);i++){const a=i/(MG()?24:14)*6.2832;ps({k:'diamond',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.8*m,r:6,pierce:2,pal:'gold',t:'psychic'})}break;
+   case 'g_fusionflare':f.dur=100;clearBullets();shake=16;for(let i=0;i<5;i++)ps({k:'aura',x:W*(i+.5)/5,y:H+20,vx:0,vy:-7,d:4*m,r:22,pierce:99,hitSet:new Set(),pal:'flying',t:'fire'});for(let i=0;i<20;i++){const a=i/20*6.2832;ps({k:'flame',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.8*m,r:7,pierce:2,t:'fire'})}break;
+   case 'g_fusionbolt':f.k='beam';f.dur=100;f.w=52;clearBullets();shake=18;for(let i=0;i<18;i++){const a=i/18*6.2832;ps({k:'spark',x:P.x,y:P.y,vx:Math.cos(a)*6,vy:Math.sin(a)*6,d:1.8*m,r:6,pierce:2,chain:1,t:'electric'})}break;
+   case 'g_glaciate':f.dur=100;clearBullets();iceF=0;for(let i=0;i<12;i++){const x=W*(i+.5)/12;setTimeout0(i*2,()=>{for(let k=0;k<3;k++)ps({k:'shard',x:x+rnd(-6,6),y:H+10+k*22,vx:0,vy:-11,d:2.8*m,r:9,pierce:99,hitSet:new Set(),t:'ice'})})}for(let i=0;i<16;i++){const a=i/16*6.2832;ps({k:'flake',x:P.x,y:P.y,vx:Math.cos(a)*4.5,vy:Math.sin(a)*4.5,d:1.8*m,r:7,pierce:2,t:'ice'})}break;
+   case 'g_judgment':f.dur=100;clearBullets();{const TT=['fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy','normal'];for(let i=0;i<18;i++){const t=TT[i],x=W*(i+.5)/18;setTimeout0(i*3,()=>ps(Object.assign({x,y:-10,vx:0,vy:10,d:3.2*m,pierce:99,hitSet:new Set(),t},SEC[t],{r:9})))}for(let i=0;i<24;i++){const a=i/24*6.2832;ps({k:'ring',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.8*m,rad:5,rmax:20,grow:.4,pierce:3,t:'normal'})}}break;
+   case 'g_vcreate':f.dur=80;clearBullets();shake=16;for(let i=0;i<14;i++)for(const s of[-1,1])setTimeout0(i*2,()=>ps({k:'flame',x:P.x+s*i*16,y:P.y-10-i*6,vx:0,vy:-12,d:3.2*m,r:10,pierce:99,hitSet:new Set(),t:'fire'}));for(let i=0;i<10;i++)ps({k:'star',x:P.x,y:P.y,vx:Math.cos(i*.628)*6,vy:Math.sin(i*.628)*6,d:2*m,r:7,home:.1,pierce:2,pal:'gold',t:'psychic'});break;
+   case 'g_eternabeam':f.k='beam';f.dur=120;f.w=MG()?64:46;clearBullets();shake=24;for(let i=0;i<16;i++){const a=i/16*6.2832;ps({k:'star',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.8*m,r:6,pierce:2,pal:'poison',t:'poison'})}break;
+   case 'g_precipice':f.dur=80;clearBullets();shake=22;for(let i=0;i<8;i++){const x=W*(i+.5)/8;setTimeout0(i*4,()=>{for(let k=0;k<3;k++)ps({k:'needle',x:x+rnd(-8,8),y:H+10+k*24,vx:0,vy:-11,d:3*m,r:11,pierce:99,hitSet:new Set(),pal:k%2?'fire':'rock',t:'ground'})})}if(MG())for(let i=0;i<16;i++)setTimeout0(20+i*2,()=>ps({k:'flame',x:rnd(10,W-10),y:H+10,vx:rnd(-.6,.6),vy:-rnd(7,10),d:2*m,r:7,pierce:2,t:'fire'}));break;
+   case 'g_originpulse':f.dur=80;clearBullets();for(let w=0;w<3;w++)setTimeout0(w*14,()=>ps({k:'ring',x:P.x,y:P.y,vx:0,vy:0,d:3*m,rad:10,rmax:280,grow:6,hitSet:new Set(),pierce:99,life:44,t:'water'}));for(let i=0;i<12;i++){const x=W*(i+.5)/12;setTimeout0(10+i*2,()=>ps({k:'bubble',x,y:H+10,vx:0,vy:-8,d:2.4*m,r:9,pierce:3,t:'water'}))}break;
    case 'g_diamondstorm':f.dur=90;clearBullets();for(let i=0;i<36;i++){const a=i/36*6.2832;ps({k:'diamond',x:P.x,y:P.y,vx:Math.cos(a)*4.5,vy:Math.sin(a)*4.5,d:2*m,r:6,cv:.02,pal:i%2?'fairy':'gold'})}for(let i=0;i<10;i++)ps({k:'heart',x:W*(i+.5)/10,y:H+10,vx:0,vy:-9,d:2.5*m,r:7,home:.05,pal:'fairy'});break;
    case 'g_moongeist':f.dur=80;clearBullets();for(let i=0;i<6;i++){const x=W*(i+.5)/6;ps({k:'beam',x,y:H+10,vx:0,vy:-14,d:5*m,r:11,pierce:99,hitSet:new Set(),pal:'ghost'})}for(let i=0;i<10;i++){const a=i/10*6.2832;ps({k:'aura',x:P.x,y:P.y,vx:Math.cos(a)*3,vy:Math.sin(a)*3,d:2.4*m,r:7,home:.1,pal:'ghost'})}break;
    // ----- wave 4 bombs -----
@@ -3457,7 +4259,7 @@ function damage(e,d,t,silent){
   const H0=e.link||e;
   if(immune(e)){if(!silent&&frame%3===0)parts.push({x:e.x+rnd(-e.r,e.r),y:e.y+e.r*.6,vx:rnd(-1,1),vy:rnd(-1.5,-.3),life:10,max:10,col:'#dff4ff',r:2});return}
   if(!silent)sfx('dmg');
-  if(isFocus())d*=FOCUS_DMG;if(P&&P.adrT>0)d*=2.5;const m=eff(t,e.d.types),dd=Math.min(d*m,Math.max(0,H0.hp));H0.hp-=d*m;e.flash=3;dpsBuf[frame%DPSN]+=dd;if(H0.boss)megaCharge(dd/H0.max*45);
+  if(isFocus())d*=FOCUS_DMG;if(P&&P.adrT>0)d*=2.5;d*=1-(H0.dr??H0.d.dr??0);const m=eff(t,e.d.types),dd=Math.min(d*m,Math.max(0,H0.hp));H0.hp-=d*m;e.flash=3;dpsBuf[frame%DPSN]+=dd;if(H0.boss)megaCharge(dd/H0.max*45);
   if(!silent&&!e.told&&m!==1){e.told=1;pop(e.x,e.y-e.r-6,m>1?'Super effective!':'Not very effective...',m>1?'#ffe27a':'#9aa0b8',40,7)}
 }
 function stepFx(){
@@ -3941,8 +4743,8 @@ function drawHUD(){
   if(canMega()){const mg=P.mega>0,fr=mg?P.mega/megaDur():P.mm/100,g=ctx.createLinearGradient(L+106,0,L+176,0);
     ['#ff6b6b','#ffd27a','#7bffb0','#7bc8ff','#c07bff'].forEach((c,i)=>g.addColorStop(i/4,c));
     dsBar(L+106,T+37,70,5,fr,g);
-    txt(mg?'MEGA '+Math.ceil(P.mega/60)+'s':P.mm>=100?'MEGA READY':'Mega',L+180,T+40,5.5,P.mm>=100||mg?'#ffd27a':'#a4a4b0','left')}
-  else txt(P.stage<lastStage()?'Evolves Lv '+P.s.evo[P.stage]:MEGA[P.s.key]?'Mega at Lv '+megaLv(P.s):P.s.ids.length>1?'Fully evolved':'Does not evolve',L+106,T+40,6,'#a4a4b0','left');
+    txt(mg?MW(P.s).toUpperCase()+' '+Math.ceil(P.mega/60)+'s':P.mm>=100?MW(P.s).toUpperCase()+' READY':MW(P.s),L+180,T+40,5.5,P.mm>=100||mg?'#ffd27a':'#a4a4b0','left')}
+  else txt(P.stage<lastStage()?'Evolves Lv '+P.s.evo[P.stage]:MEGA[P.s.key]?MW(P.s)+' at Lv '+megaLv(P.s):P.s.ids.length>1?'Fully evolved':'Does not evolve',L+106,T+40,6,'#a4a4b0','left');
   const mx=maxHP(),f=P.hp/mx,bw=92;
   hpTag(Rr-bw-16,T+23,'HP');dsBar(Rr-bw,T+23,bw,6,f,f>.5?'#58d868':f>.2?'#f8d030':'#f05838');
   {const a=P.adrT>0?P.adrT/240:P.adr;dsBar(Rr-bw,T+31,bw,2,a,P.adrT>0?'#ffffff':P.adr>=1?'#7bffb0':'#3ac890',P.adrCD>0?'#4a1a1a':'#1a3a32');if(P.adr>=1||P.adrT>0)txt('ADR',Rr-bw-4,T+33,5,'#7bffb0','right')}
@@ -3959,10 +4761,13 @@ function drawHUDCached(){
     const hc=hud.getContext('2d');hc.setTransform(1,0,0,1,0,0);hc.clearRect(0,0,hud.width,hud.height);hc.setTransform(SCX,0,0,SCY,0,0);
     const keep=ctx;ctx=hc;drawHUD();ctx=keep}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(hud,0,0);ctx.restore();
-  if(boss&&boss.d.master){const T=ST,bw=(W-60)*Math.max(0,boss.hp/boss.max),g=ctx.createLinearGradient(30,0,W-30,0);for(let k=0;k<=8;k++)g.addColorStop(k/8,'hsl('+((k*45-frame*4)%360+360)%360+','+(boss.d.grey?0:100)+'%,'+(boss.d.grey?42+20*Math.sin(k+frame*.08):62)+'%)');ctx.fillStyle=g;ctx.fillRect(30,T+54,bw,7);ctx.fillStyle='rgba(255,255,255,'+(.25+.15*Math.sin(frame*.2)).toFixed(3)+')';ctx.fillRect(30,T+54,bw,2);ctx.fillStyle='#fff';for(const q of[.75,.5,.25])ctx.fillRect(30+(W-60)*q-1,T+52,2,11)}
+  if(boss&&boss.d.master){const T=ST,bw=(W-60)*Math.max(0,boss.hp/boss.max),g=ctx.createLinearGradient(30,0,W-30,0);for(let k=0;k<=8;k++)g.addColorStop(k/8,'hsl('+MH(((k*45-frame*4)%360+360)%360)+','+SATM()+'%,'+(boss.d.grey?42+20*Math.sin(k+frame*.08):UTB()?70+16*Math.sin(k+frame*.08):62)+'%)');ctx.fillStyle=g;ctx.fillRect(30,T+54,bw,7);ctx.fillStyle='rgba(255,255,255,'+(.25+.15*Math.sin(frame*.2)).toFixed(3)+')';ctx.fillRect(30,T+54,bw,2);ctx.fillStyle='#fff';for(const q of[.75,.5,.25])ctx.fillRect(30+(W-60)*q-1,T+52,2,11)}
 }
 // ---- master battle atmosphere: darker arena, light around the boss, rainbow vignette ----
 let mDark=0;const vgC=document.createElement('canvas');vgC.width=40;vgC.height=60;const vgX=vgC.getContext('2d');
+const SATM=()=>boss&&boss.d.grey?0:(typeof UTB==='function'&&UTB())?Math.round(40+45*Math.abs(Math.sin(frame*.04))):100;
+// Eternamax boss: the Master rainbow is squeezed into a red-purple band
+const ETB=()=>(boss&&boss.d===BOSSES.eternatus)||(P&&MG()&&P.s.key==='eternatus'),UTB=()=>!ETB()&&((boss&&(boss.d===BOSSES.necrozma||boss.d===BOSSES.arceus))||(P&&MG()&&P.s.key==='necrozma')),MH=h=>ETB()?(295+(((+h)%360+360)%360)/360*70)%360:UTB()?38+(((+h)%360+360)%360)/360*22:h;
 function masterBgFx(){
   const on=boss&&boss.d.master&&boss.hp>0;mDark+=((on?1:0)-mDark)*.03;if(mDark<.01)return;
   const ph=on?(boss.lp||0):0;
@@ -3970,17 +4775,17 @@ function masterBgFx(){
   if(!on)return;
   // the boss lights up the dark around it, cycling through the rainbow
   const hue=(frame*3)%360,R=boss.r*3.2+30+Math.sin(frame*.08)*8,g=ctx.createRadialGradient(boss.x,boss.y,boss.r*.4,boss.x,boss.y,R);
-  g.addColorStop(0,'hsla('+hue+',100%,75%,'+(.42*mDark).toFixed(3)+')');g.addColorStop(.45,'hsla('+((hue+60)%360)+',100%,60%,'+(.18*mDark).toFixed(3)+')');g.addColorStop(1,'hsla('+((hue+120)%360)+',100%,50%,0)');
+  g.addColorStop(0,'hsla('+MH(hue)+','+SATM()+'%,75%,'+(.42*mDark).toFixed(3)+')');g.addColorStop(.45,'hsla('+MH(((hue+60)%360))+','+SATM()+'%,60%,'+(.18*mDark).toFixed(3)+')');g.addColorStop(1,'hsla('+MH(((hue+120)%360))+','+SATM()+'%,50%,0)');
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(boss.x-R,boss.y-R,R*2,R*2);
   // light rays
-  ctx.globalAlpha=.10*mDark;for(let k=0;k<6;k++){const a=frame*.01+k*1.047;ctx.fillStyle='hsl('+((hue+k*60)%360)+',100%,65%)';ctx.beginPath();ctx.moveTo(boss.x,boss.y);ctx.arc(boss.x,boss.y,R*1.6,a-.09,a+.09);ctx.fill()}
+  ctx.globalAlpha=.10*mDark;for(let k=0;k<6;k++){const a=frame*.01+k*1.047;ctx.fillStyle='hsl('+MH(((hue+k*60)%360))+','+SATM()+'%,65%)';ctx.beginPath();ctx.moveTo(boss.x,boss.y);ctx.arc(boss.x,boss.y,R*1.6,a-.09,a+.09);ctx.fill()}
   ctx.restore();
 }
 function masterVignette(){
   if(mDark<.01)return;
   const w=vgC.width,h=vgC.height,cx=w/2,cy=h/2;vgX.globalCompositeOperation='source-over';vgX.clearRect(0,0,w,h);
-  let g;if(vgX.createConicGradient){g=vgX.createConicGradient(frame*.03,cx,cy);for(let k=0;k<=6;k++)g.addColorStop(k/6,'hsl('+(k*60)+',100%,60%)')}
-  else{g=vgX.createLinearGradient(0,0,w,h);for(let k=0;k<=6;k++)g.addColorStop(k/6,'hsl('+((k*60+frame*3)%360)+',100%,60%)')}
+  let g;if(vgX.createConicGradient){g=vgX.createConicGradient(frame*.03,cx,cy);for(let k=0;k<=6;k++)g.addColorStop(k/6,'hsl('+MH((k*60))+','+SATM()+'%,60%)')}
+  else{g=vgX.createLinearGradient(0,0,w,h);for(let k=0;k<=6;k++)g.addColorStop(k/6,'hsl('+MH(((k*60+frame*3)%360))+','+SATM()+'%,60%)')}
   vgX.fillStyle=g;vgX.fillRect(0,0,w,h);
   // cut out the middle so only the edges glow
   vgX.globalCompositeOperation='destination-out';const m=vgX.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(cx,cy));
@@ -3992,13 +4797,13 @@ let gDim=0;
 function dimFx(){const b=boss&&boss.hp>0&&!boss.d.master?(boss.d.legend?.4:.24):0,f=Math.max(0,(1-tScale)/(1-FOCUS_SLOW))*.26,a=P&&P.adrT>0?.3:0;
   gDim+=(Math.max(b,f,a)-gDim)*.05;if(gDim>.01){ctx.fillStyle='rgba(4,4,8,'+gDim.toFixed(3)+')';ctx.fillRect(0,0,W,H)}}
 function drawPlay(){
-  eerieTick();drawBg();invertBg();masterBgFx();dimFx();
+  drawBg();invertBg();masterBgFx();dimFx();
   // a soft dark halo under the player so nearby bullets stand out against the background
   if(P&&!P.dead){const R=36,g=ctx.createRadialGradient(P.x,P.y,0,P.x,P.y,R);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.25,'rgba(0,0,0,.48)');g.addColorStop(.5,'rgba(0,0,0,.3)');g.addColorStop(.75,'rgba(0,0,0,.11)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(P.x-R,P.y-R,R*2,R*2)}if(P&&P.adrT>0){ctx.fillStyle='rgba(60,255,170,'+(.05+.03*Math.sin(frame*.3)).toFixed(3)+')';ctx.fillRect(0,0,W,H)}if(tScale<.97){ctx.fillStyle='rgba(60,90,255,'+((1-tScale)*.22).toFixed(3)+')';ctx.fillRect(0,0,W,H)}drawGems();
   for(const e of enemies){if(e.d.thread){ctx.strokeStyle='rgba(230,230,240,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(e.x,0);ctx.lineTo(e.x,e.y-8);ctx.stroke()}}
   for(const e of enemies){sprite(e.fid||e.d.id,e.x,e.y,ROW.down,e.age,e.sc,{alpha:e.alpha,flash:e.flash>0});if(e.shiny)for(let k=0;k<3;k++){const tw=Math.sin(frame*.15+k*2.1);if(tw>0)star(e.x+Math.cos(k*2.1+frame*.02)*(e.r+6),e.y+Math.sin(k*2.1+frame*.02)*(e.r+6),1+tw*3,'#ffe27a')}}
   if(masterFlash>0){ctx.fillStyle='rgba(255,58,106,'+(masterFlash/60*.35).toFixed(3)+')';ctx.fillRect(0,0,W,H);masterFlash--}
-  if(boss&&boss.d.master){for(let k=0;k<3;k++){ctx.strokeStyle='hsla('+((frame*4+k*120)%360)+',90%,65%,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+14+k*5+Math.sin(frame*.15+k)*2,frame*.05*(k%2?1:-1),frame*.05*(k%2?1:-1)+4.5);ctx.stroke()}}
+  if(boss&&boss.d.master){for(let k=0;k<3;k++){ctx.strokeStyle='hsla('+MH(((frame*4+k*120)%360))+','+(SATM()*.9)+'%,65%,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+14+k*5+Math.sin(frame*.15+k)*2,frame*.05*(k%2?1:-1),frame*.05*(k%2?1:-1)+4.5);ctx.stroke()}}
   else if(boss&&boss.d.legend){ctx.strokeStyle='rgba(255,208,74,'+(.35+.25*Math.sin(frame*.15))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+10+Math.sin(frame*.2)*3,0,6.2832);ctx.stroke()}
   if(boss&&boss.rage){ctx.strokeStyle='rgba(255,70,70,'+(.3+.2*Math.sin(frame*.25))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+8+Math.sin(frame*.3)*2,0,6.2832);ctx.stroke()}
   if(boss&&immune(boss)&&!boss.under){ctx.strokeStyle='rgba(200,235,255,'+(.45+.3*Math.sin(frame*.4))+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+12+Math.sin(frame*.2)*2,0,6.2832);ctx.stroke();
@@ -4066,7 +4871,7 @@ function dsBar(x,y,w,h,f,col,track='#383050'){
 function hpTag(x,y,label){ctx.fillStyle='#0c0c0e';ctx.fillRect(x-1,y-1,15,9);ctx.fillStyle='#202024';ctx.fillRect(x,y,13,7);txt(label,x+6.5,y+3.8,4.5,'#f8b030')}
 function drawSelect(){
   drawBg();ctx.fillStyle='rgba(10,10,12,.35)';ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.translate((W-320)/2,(H-480)/2);
+  ctx.save();boxT();
   plate(0,6,152,26,1);plate(232,6,88,26,-1);txt('Starter Storm',12,19,12,'#ff6b5b','left');btn(160,8,64,24,'Debug','#484852');coin(250,20,6);txt(String(SAVE.coins),262,20,9,'#ffe08a','left');
   // detail panel
   const s=ROSTER[sel],own=owns(s),rc=RAR[s.rar].col;
@@ -4079,11 +4884,12 @@ function drawSelect(){
   if(own){
     txt(SHOTNAME[s.pat]+' · '+s.bombName[0],100,79,5.5,'#fff','left',204);
     txt(s.blurb,100,90,5.5,'#a4a4b0','left',204);
-    txt((s.ids.length>1?'Evolves Lv '+s.evo.join(' · '):'No evolution')+(MEGA[s.key]?' · Mega Lv '+megaLv(s):''),100,101,5.5,MEGA[s.key]?'#ffd27a':'#d4d4dc','left',204);
+    txt((s.ids.length>1?'Evolves Lv '+s.evo.join(' · '):'No evolution')+(MEGA[s.key]?' · '+MW(s)+' Lv '+megaLv(s):FORMU[s.key]?' · '+FORMU[s.key].w+': ???':''),100,101,5.5,MEGA[s.key]?'#ffd27a':'#d4d4dc','left',204);
     s.ids.slice(1).forEach((id,k)=>sprite(skin(s,id),112+k*28,121,ROW.down,frame,fitS(id,24,.8)));
     const tot=UPG.reduce((a,u)=>a+upOf(s.key,u.k),0);
     btn(222,110,82,22,'Upgrade'+(tot?' ('+tot+')':''),'#3d7fd6');
-  }else{txt('Find it in the Gacha!',100,86,7,'#d4d4dc','left',204)}
+    if(s.key==='kyurem'){const b=SAVE.kyF==='b';btn(130,110,86,22,(b?'Black':'White')+' ⇄',b?'#3a3a6a':'#8aa8c8');sprite(b?'0646/0001':'0646/0002',117,121,ROW.down,frame,fitS(b?'0646/0001':'0646/0002',22,.6))}
+  }else{txt(s.rar==='master'?'Defeat the Master '+(s.key==='eternatus'?'Eternatus':s.names[0])+' to unlock!':'Find it in the Gacha!',100,86,s.rar==='master'?6:7,'#d4d4dc','left',204)}
   // page bar
   const pages=Math.ceil(ROSTER.length/PER),got=ROSTER.filter(owns).length;
   btn(6,140,54,18,'<','#484852');btn(260,140,54,18,'>','#484852');txt('Page '+(page+1)+'/'+pages+'  ·  Owned '+got+'/'+ROSTER.length,160,149,6,'#d4d4dc');
@@ -4102,7 +4908,7 @@ function drawSelect(){
 }
 function drawUpg(){
   drawBg();ctx.fillStyle='rgba(10,10,12,.6)';ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.translate((W-320)/2,(H-480)/2);
+  ctx.save();boxT();
   const e=ROSTER[sel];
   plate(0,8,200,40,1);plate(232,8,88,26,-1);
   sprite(e.ids[0],28,30,ROW.down,frame,fitS(e.ids[0],34,1));
@@ -4150,7 +4956,7 @@ function drawMachine(cx,cy,col='#3d7fd6'){
 }
 function drawGacha(){
   drawBg();ctx.fillStyle='rgba(10,10,12,.55)';ctx.fillRect(0,0,W,H);
-  ctx.save();ctx.translate((W-320)/2,(H-480)/2);
+  ctx.save();boxT();
   plate(0,6,214,26,1);txt('Gacha',14,19,12,'#ffffff','left');
   plate(226,6,94,26,-1);coin(252,19,6);txt(String(SAVE.coins),262,19,9,'#ffe08a','left');
   if(!gres){
