@@ -149,7 +149,7 @@ const GACHA=[
  G('togepi','rare',['Togepi', 'Togetic', 'Togekiss'],['0175', '0176', '0468'],[16, 32],[35, 55, 85],[['fairy'], ['fairy', 'flying'], ['fairy', 'flying']],'fairy','spread','#fff0c0',['Charm', 'Fairy Wind', 'Aura Sphere'],'Lucky bouncing stars'),
  G('snorunt','common',['Snorunt', 'Glalie'],['0361', '0362'],[42],[50, 80],[['ice'], ['ice']],'ice','stream','#bfe8ff',['Powder Snow', 'Freeze-Dry'],'Shattering ice shards',{tier:[0,2],pow:[1,1.6]}),
  G('spheal','common',['Spheal', 'Sealeo', 'Walrein'],['0363', '0364', '0365'],[32, 44],[70, 90, 110],[['ice', 'water'], ['ice', 'water'], ['ice', 'water']],'ice','stream','#8fd3ff',['Rollout', 'Aurora Beam', 'Sheer Cold'],'Tanky rolling snowballs',{speed:2.6}),
- G('nidoran','common',['Nidoran', 'Nidorino', 'Nidoking'],['0032', '0033', '0034'],[16, 36],[46, 61, 81],[['poison'], ['poison'], ['poison', 'ground']],'poison','spread','#b06bff',['Poison Sting', 'Sludge Bomb', 'Earth Power'],'Toxic needles that splash'),
+ G('nidoran','common',['Nidoran', 'Nidorino', 'Nidoking'],['0032', '0033', '0034'],[16, 36],[46, 61, 81],[['poison'], ['poison'], ['poison', 'ground']],'poison','spread','#b06bff',['Poison Sting', 'Sludge Bomb', 'Earth Power'],'Sheer Force: raw power',{}),
  G('gible','epic',['Gible', 'Gabite', 'Garchomp'],['0443', '0444', '0445'],[24, 48],[58, 68, 108],[['dragon', 'ground'], ['dragon', 'ground'], ['dragon', 'ground']],'ground','stream','#7b8cff',['Sand Attack', 'Dig', 'Earthquake'],'Sand-shark drill',{speed:3.3}),
  G('sandshrew','common',['Sandshrew', 'Sandslash'],['0027', '0028'],[22],[50, 75],[['ground'], ['ground']],'ground','spread','#e0c070',['Rapid Spin', 'Spike Cannon'],'Spinning spike rolls',{tier:[0,2],pow:[1,1.5]}),
  G('scyther','rare',['Scyther', 'Scizor'],['0123', '0212'],[30],[70, 70],[['bug', 'flying'], ['bug', 'steel']],'bug','spread','#9cc030',['X-Scissor', 'Bullet Punch'],'Twin crossing scythes',{tier:[0,2],pow:[1,1.55]}),
@@ -165,14 +165,14 @@ const GACHA=[
  G('rowlet','rare',['Rowlet', 'Dartrix', 'Decidueye'],['0722', '0723', '0724'],[17, 34],[68, 78, 78],[['grass', 'flying'], ['grass', 'flying'], ['grass', 'ghost']],'grass','stream','#a8c870',['Leafage', 'Razor Leaf', 'Spirit Shackle'],'Sniping leaf arrows'),
  G('litten','rare',['Litten', 'Torracat', 'Incineroar'],['0725', '0726', '0727'],[17, 34],[45, 65, 95],[['fire'], ['fire'], ['fire', 'dark']],'fire','spread','#ff4a3a',['Ember', 'Fire Fang', 'Darkest Lariat'],'Brawling fire claws'),
  G('popplio','rare',['Popplio', 'Brionne', 'Primarina'],['0728', '0729', '0730'],[17, 34],[50, 60, 80],[['water'], ['water'], ['water', 'fairy']],'water','homing','#6ac8ff',['Bubble', 'Disarming Voice', 'Sparkling Aria'],'Singing bubble balloons'),
- G('grookey','rare',['Grookey', 'Thwackey', 'Rillaboom'],['0810', '0811', '0812'],[16, 35],[50, 70, 100],[['grass'], ['grass'], ['grass']],'grass','spread','#6ad05a',['Branch Poke', 'Drum Beating', 'Drum Solo'],'Drumbeat shockwaves',{speed:2.8}),
+ G('grookey','rare',['Grookey', 'Thwackey', 'Rillaboom'],['0810', '0811', '0812'],[16, 35],[50, 70, 130],[['grass'], ['grass'], ['grass']],'grass','spread','#6ad05a',['Branch Poke', 'Drum Beating', 'Drum Solo'],'Thick Bark: tanky drummer',{speed:2.8,bulk:.25}),
  G('scorbunny','rare',['Scorbunny', 'Raboot', 'Cinderace'],['0813', '0814', '0815'],[16, 35],[50, 65, 80],[['fire'], ['fire'], ['fire']],'fire','stream','#ff6a3a',['Ember', 'Flame Charge', 'Pyro Ball'],'Kicked fireballs',{speed:3.5}),
  G('sobble','rare',['Sobble', 'Drizzile', 'Inteleon'],['0816', '0817', '0818'],[16, 35],[50, 65, 70],[['water'], ['water'], ['water']],'water','stream','#4ab0ff',['Water Gun', 'Water Pulse', 'Snipe Shot'],'Long-range sniper'),
  G('sprigatito','rare',['Sprigatito', 'Floragato', 'Meowscarada'],['0906', '0907', '0908'],[16, 36],[40, 61, 76],[['grass'], ['grass'], ['grass', 'dark']],'grass','homing','#7be07b',['Leafage', 'Magical Leaf', 'Flower Trick'],'Trick flower bombs',{speed:3.4}),
  G('fuecoco','rare',['Fuecoco', 'Crocalor', 'Skeledirge'],['0909', '0910', '0911'],[16, 36],[67, 81, 104],[['fire'], ['fire'], ['fire', 'ghost']],'fire','spread','#ff5a3a',['Ember', 'Incinerate', 'Torch Song'],'Singing fire notes',{speed:2.7}),
  G('quaxly','rare',['Quaxly', 'Quaxwell', 'Quaquaval'],['0912', '0913', '0914'],[16, 36],[55, 70, 85],[['water'], ['water'], ['water', 'fighting']],'water','spread','#5ac0ff',['Water Gun', 'Aqua Cutter', 'Aqua Step'],'Dancing water steps'),
  G('geodude','common',['Geodude', 'Graveler', 'Golem'],['0074', '0075', '0076'],[25, 40],[40, 55, 80],[['rock', 'ground'], ['rock', 'ground'], ['rock', 'ground']],'rock','spread','#a8885a',['Rock Throw', 'Rollout', 'Explosion'],'Rolling boulders',{speed:2.6}),
- G('magnemite','common',['Magnemite', 'Magneton', 'Magnezone'],['0081', '0082', '0462'],[30, 45],[25, 50, 70],[['electric', 'steel'], ['electric', 'steel'], ['electric', 'steel']],'electric','stream','#c8ccd8',['Thunder Shock', 'Tri Attack', 'Zap Cannon'],'Magnetic spark trios'),
+ G('magnemite','common',['Magnemite', 'Magneton', 'Magnezone'],['0081', '0082', '0462'],[30, 45],[25, 50, 100],[['electric', 'steel'], ['electric', 'steel'], ['electric', 'steel']],'electric','stream','#c8ccd8',['Thunder Shock', 'Tri Attack', 'Zap Cannon'],'Sturdy: tough steel body',{bulk:.25}),
  G('mareep','common',['Mareep', 'Flaaffy', 'Ampharos'],['0179', '0180', '0181'],[15, 30],[55, 70, 90],[['electric'], ['electric'], ['electric']],'electric','homing','#ffe14d',['Cotton Spore', 'Thunder Punch', 'Thunder'],'Popping cotton bolts'),
  G('shinx','rare',['Shinx', 'Luxio', 'Luxray'],['0403', '0404', '0405'],[15, 30],[45, 60, 80],[['electric'], ['electric'], ['electric']],'electric','stream','#5ab4ff',['Spark', 'Crunch', 'Wild Charge'],'Piercing spark fangs',{speed:3.3}),
  G('aron','rare',['Aron', 'Lairon', 'Aggron'],['0304', '0305', '0306'],[32, 42],[50, 60, 70],[['steel', 'rock'], ['steel', 'rock'], ['steel', 'rock']],'steel','stream','#a8b0c0',['Metal Claw', 'Iron Head', 'Heavy Slam'],'Heavy iron rams',{speed:2.5}),
@@ -193,15 +193,15 @@ const GACHA=[
  G('heracross','epic',['Heracross'],['0214'],[],[80],[['bug', 'fighting']],'bug','stream','#5a7ad8',['Close Combat'],'Piercing Megahorn',{tier:[2],pow:[1.35]}),
  G('mimikyu','epic',['Mimikyu'],['0778'],[],[55],[['ghost', 'fairy']],'ghost','homing','#e8d870',['Disguise'],'Shadow claws behind a disguise',{tier:[2],pow:[1.35]}),
  G('axew','epic',['Axew', 'Fraxure', 'Haxorus'],['0610', '0611', '0612'],[38, 48],[46, 66, 76],[['dragon'], ['dragon'], ['dragon']],'dragon','spread','#8ab870',['Dragon Rage', 'Dual Chop', 'Outrage'],'Crossing axe chops'),
- G('pawniard','rare',['Pawniard', 'Bisharp', 'Kingambit'],['0624', '0625', '0983'],[30, 50],[45, 65, 100],[['dark', 'steel'], ['dark', 'steel'], ['dark', 'steel']],'dark','spread','#c84a4a',['Metal Claw', 'Iron Head', 'Kowtow Cleave'],'Fans of iron blades'),
+ G('pawniard','rare',['Pawniard', 'Bisharp', 'Kingambit'],['0624', '0625', '0983'],[30, 50],[45, 65, 100],[['dark', 'steel'], ['dark', 'steel'], ['dark', 'steel']],'dark','spread','#c84a4a',['Metal Claw', 'Iron Head', 'Kowtow Cleave'],'Supreme Overlord: stronger after every boss'),
  G('rookidee','rare',['Rookidee', 'Corvisquire', 'Corviknight'],['0821', '0822', '0823'],[18, 38],[38, 68, 98],[['flying'], ['flying'], ['flying', 'steel']],'flying','spread','#4a5a8a',['Peck', 'Drill Peck', 'Brave Bird'],'Armored wing blades',{speed:3.1}),
  G('dreepy','epic',['Dreepy', 'Drakloak', 'Dragapult'],['0885', '0886', '0887'],[26, 50],[28, 68, 88],[['dragon', 'ghost'], ['dragon', 'ghost'], ['dragon', 'ghost']],'dragon','homing','#5ab0a0',['Infestation', 'Dragon Darts', 'Phantom Force'],'Homing Dragon Darts',{speed:3.5}),
- G('fletchling','common',['Fletchling', 'Fletchinder', 'Talonflame'],['0661', '0662', '0663'],[17, 35],[45, 62, 78],[['normal', 'flying'], ['fire', 'flying'], ['fire', 'flying']],'flying','spread','#ff6a4a',['Peck', 'Flame Charge', 'Brave Bird'],'Blazing wing dives',{speed:3.5}),
+ G('fletchling','common',['Fletchling', 'Fletchinder', 'Talonflame'],['0661', '0662', '0663'],[17, 35],[45, 62, 78],[['normal', 'flying'], ['fire', 'flying'], ['fire', 'flying']],'flying','spread','#ff6a4a',['Peck', 'Flame Charge', 'Brave Bird'],'Gale Wings: +60% damage at full HP',{speed:3.5,galeW:1}),
  G('pancham','common',['Pancham', 'Pangoro'],['0674', '0675'],[32],[67, 95],[['fighting'], ['fighting', 'dark']],'fighting','spread','#5a5a5a',['Arm Thrust', 'Hammer Arm'],'Heavy punch fans',{speed:2.7,tier:[0,2],pow:[1,1.6]}),
  G('solgaleo','legendary',['Solgaleo'],['0791'],[],[137],[['psychic', 'steel']],'steel','stream','#ffd27a',['Sunsteel Strike'],'Blazing sun beam',{tier:[2],pow:[1.6],speed:2.9}),
  G('zubat','common',['Zubat','Golbat','Crobat'],['0041','0042','0169'],[22,38],[45,75,90],[['poison','flying'],['poison','flying'],['poison','flying']],'poison','spread','#9b6bd8',['Supersonic','Wing Attack','Cross Poison'],'Crossing poison wings',{speed:3.7}),
- G('swablu','rare',['Swablu','Altaria'],['0333','0334'],[35],[45,90],[['normal','flying'],['dragon','flying']],'flying','spread','#8fd3ff',['Round','Dragon Pulse'],'Star songs and cotton puffs',{tier:[0,2],pow:[1,1.55]}),
- G('sneasel','rare',['Sneasel','Weavile'],['0215','0461'],[36],[55,90],[['dark','ice'],['dark','ice']],'dark','spread','#4a5ad8',['Icy Wind','Night Slash'],'Icy claw slashes',{tier:[0,2],pow:[1,1.55],speed:3.6}),
+ G('swablu','rare',['Swablu','Altaria'],['0333','0334'],[35],[45,90],[['normal','flying'],['dragon','flying']],'flying','spread','#8fd3ff',['Round','Dragon Pulse'],'Natural Cure: slowly heals',{tier:[0,2],pow:[1,1.55]}),
+ G('sneasel','rare',['Sneasel','Weavile'],['0215','0461'],[36],[55,90],[['dark','ice'],['dark','ice']],'dark','spread','#4a5ad8',['Icy Wind','Night Slash'],'Razor Claws: 30% critical hits',{tier:[0,2],pow:[1,1.55],speed:3.6,critC:.3}),
  G('sandile','rare',['Sandile','Krokorok','Krookodile'],['0551','0552','0553'],[29,40],[40,60,85],[['ground','dark'],['ground','dark'],['ground','dark']],'ground','stream','#c8905a',['Sand Tomb','Crunch','Earthquake'],'Crunching sand jaws'),
  G('tinkatink','epic',['Tinkatink','Tinkatuff','Tinkaton'],['0957','0958','0959'],[24,38],[40,55,78],[['fairy','steel'],['fairy','steel'],['fairy','steel']],'fairy','spread','#ff9ac8',['Fairy Wind','Play Rough','Gigaton Hammer'],'Giant hammer smashes',{speed:2.9}),
  G('frigibax','epic',['Frigibax','Arctibax','Baxcalibur'],['0996','0997','0998'],[35,54],[45,65,100],[['dragon','ice'],['dragon','ice'],['dragon','ice']],'ice','stream','#8fe0ff',['Ice Fang','Dragon Claw','Glaive Rush'],'Piercing ice glaives'),
@@ -209,11 +209,11 @@ const GACHA=[
  G('jirachi','legendary',['Jirachi'],['0385'],[],[110],[['steel','psychic']],'steel','homing','#ffe94a',['Doom Desire'],'Homing wishing stars',{tier:[2],pow:[1.6],speed:3.1}),
  G('hawlucha','rare',['Hawlucha'],['0701'],[],[92],[['fighting','flying']],'fighting','spread','#5ab05a',['Flying Press'],'Diving luchador kicks',{tier:[2],pow:[1.4],speed:3.6}),
  G('mawile','rare',['Mawile'],['0303'],[],[85],[['steel','fairy']],'steel','stream','#e8c8a0',['Play Rough'],'Huge piercing jaw bites',{tier:[2],pow:[1.4],speed:2.9}),
- G('buneary','rare',['Buneary','Lopunny'],['0427','0428'],[32],[55,90],[['normal'],['normal']],'normal','spread','#c8a078',['Pound','High Jump Kick'],'Rapid hopping kicks',{tier:[0,2],pow:[1,1.55],speed:3.5}),
+ G('buneary','rare',['Buneary','Lopunny'],['0427','0428'],[32],[55,90],[['normal'],['normal']],'normal','spread','#c8a078',['Pound','High Jump Kick'],'Limber: kicks hit harder up close',{tier:[0,2],pow:[1,1.55],speed:3.5}),
  G('aerodactyl','epic',['Aerodactyl'],['0142'],[],[105],[['rock','flying']],'rock','spread','#b0a0c8',['Sky Attack'],'Ancient rock shard volleys',{tier:[2],pow:[1.45],speed:3.7}),
  G('carvanha','common',['Carvanha','Sharpedo'],['0318','0319'],[30],[50,90],[['water','dark'],['water','dark']],'water','stream','#3a6ad8',['Bite','Aqua Jet'],'Ravenous water fangs',{tier:[0,2],pow:[1,1.55],speed:3.7}),
  G('gallade','epic',['Gallade'],['0475'],[],[100],[['psychic','fighting']],'psychic','spread','#5ab08a',['Sacred Sword'],'Psychic blade slashes',{tier:[2],pow:[1.45],speed:3.2}),
- G('drilbur','common',['Drilbur','Excadrill'],['0529','0530'],[31],[55,95],[['ground'],['ground','steel']],'ground','stream','#8a7a70',['Mud-Slap','Drill Run'],'Spinning piercing drills',{tier:[0,2],pow:[1,1.55],speed:3}),
+ G('drilbur','common',['Drilbur','Excadrill'],['0529','0530'],[31],[55,95],[['ground'],['ground','steel']],'ground','stream','#8a7a70',['Mud-Slap','Drill Run'],'Mold Breaker: ignores resistances',{tier:[0,2],pow:[1,1.55],speed:3,mold:1}),
  G('diancie','legendary',['Diancie'],['0719'],[],[120],[['rock','fairy']],'rock','spread','#ff9ad0',['Diamond Storm'],'Glittering diamond storms',{tier:[2],pow:[1.6],speed:3.1}),
  G('groudon','legendary',['Groudon'],['0383'],[],[130],[['ground']],'ground','spread','#e0603a',['Precipice Blades'],'Erupting earth blades',{tier:[2],pow:[1.6],speed:2.8}),
  G('kyogre','legendary',['Kyogre'],['0382'],[],[130],[['water']],'water','stream','#3a7ae0',['Origin Pulse'],'Crashing tidal pulses',{tier:[2],pow:[1.6],speed:2.9}),
@@ -222,8 +222,45 @@ const GACHA=[
  G('eternatus','master',['Eternatus'],['0890'],[],[150],[['poison','dragon']],'dragon','stream','#e0407a',['Eternabeam'],'Dynamax Cannon beams',{tier:[2],pow:[1.75],speed:2.6}),
  G('necrozma','legendary',['Necrozma'],['0800'],[],[125],[['psychic']],'psychic','stream','#f0d870',['Photon Geyser'],'Prism beams that split into light',{tier:[2],pow:[1.6],speed:2.9}),
  G('kyurem','master',['Kyurem'],['0646'],[],[135],[['dragon','ice']],'ice','stream','#a8d8f0',['Glaciate'],'Freezing dragon shards',{tier:[2],pow:[1.75],speed:2.9}),
+ G('grimer','common',['Grimer', 'Muk'],['0088', '0089'],[38],[60, 105],[['poison'], ['poison']],'poison','spread','#a070c8',['Sludge', 'Gunk Shot'],'Heavy sludge blobs',{tier:[0, 2],pow:[1, 1.5]}),
+ G('ekans','common',['Ekans', 'Arbok'],['0023', '0024'],[22],[45, 75],[['poison'], ['poison']],'poison','stream','#c08ae0',['Poison Fang', 'Gunk Shot'],'Snaking poison fangs',{tier:[0, 2],pow:[1, 1.5]}),
+ G('mareanie','epic',['Mareanie', 'Toxapex'],['0747', '0748'],[38],[60, 130],[['poison', 'water'], ['poison', 'water']],'poison','spread','#5ab4d8',['Toxic Spikes', 'Baneful Bunker'],'A spiky super-tank',{tier:[0, 2],pow:[1, 1.4],speed:2.6}),
+ G('toxel','rare',['Toxel', 'Toxtricity'],['0848', '0849'],[30],[40, 75],[['electric', 'poison'], ['electric', 'poison']],'poison','spread','#a070ff',['Shock Wave', 'Overdrive'],'Punk-rock sound waves',{tier:[0, 2],pow:[1, 1.55]}),
+ G('nihilego','legendary',['Nihilego'],['0793'],[],[125],[['rock', 'poison']],'poison','homing','#d0e8ff',['Acid Spray'],'Parasitic jellies that home in',{tier:[2],pow:[1.6],speed:2.8}),
+ G('clefairy','rare',['Cleffa', 'Clefairy', 'Clefable'],['0173', '0035', '0036'],[16, 36],[40, 60, 95],[['fairy'], ['fairy'], ['fairy']],'fairy','homing','#ffb0d0',['Charm', 'Moonblast', 'Moonlight'],'Moonlit fairy stars',{}),
+ G('hatenna','epic',['Hatenna', 'Hattrem', 'Hatterene'],['0856', '0857', '0858'],[32, 42],[42, 57, 85],[['psychic'], ['psychic'], ['psychic', 'fairy']],'fairy','stream','#ff8ac4',['Confusion', 'Psychic', 'Magical Power'],'Long-range psychic beams',{}),
+ G('cutiefly','common',['Cutiefly', 'Ribombee'],['0742', '0743'],[25],[40, 60],[['bug', 'fairy'], ['bug', 'fairy']],'fairy','homing','#ffe08a',['Fairy Wind', 'Pollen Puff'],'Buzzing pollen that homes in',{tier:[0, 2],pow:[1, 1.5],speed:3.6}),
+ G('snubbull','common',['Snubbull', 'Granbull'],['0209', '0210'],[23],[60, 90],[['fairy'], ['fairy']],'fairy','spread','#ffb0d8',['Bite', 'Play Rough'],'Big close-range fairy bites',{tier:[0, 2],pow:[1, 1.55]}),
+ G('xerneas','legendary',['Xerneas'],['0716'],[],[126],[['fairy']],'fairy','spread','#7ab8ff',['Geomancy'],'Rainbow antler beams',{tier:[2],pow:[1.6],speed:2.9}),
+ G('joltik','rare',['Joltik', 'Galvantula'],['0595', '0596'],[36],[50, 70],[['bug', 'electric'], ['bug', 'electric']],'bug','spread','#ffe14d',['Electroweb', 'Sticky Web'],'Electric web sparks',{tier:[0, 2],pow:[1, 1.55],speed:3.4}),
+ G('venipede','rare',['Venipede', 'Whirlipede', 'Scolipede'],['0543', '0544', '0545'],[22, 30],[40, 55, 80],[['bug', 'poison'], ['bug', 'poison'], ['bug', 'poison']],'bug','stream','#c84a7a',['Poison Tail', 'Steamroller', 'Megahorn'],'Rolling poison spikes',{}),
+ G('grubbin','rare',['Grubbin', 'Charjabug', 'Vikavolt'],['0736', '0737', '0738'],[20, 35],[47, 57, 77],[['bug'], ['bug', 'electric'], ['bug', 'electric']],'bug','stream','#5ab4ff',['Bug Bite', 'Discharge', 'Zap Cannon'],'A bug railgun',{}),
+ G('wimpod','epic',['Wimpod', 'Golisopod'],['0767', '0768'],[30],[25, 90],[['bug', 'water'], ['bug', 'water']],'bug','spread','#c8c8d8',['Struggle Bug', 'First Impression'],'Claw slashes, strongest up close',{tier:[0, 2],pow:[1, 1.6]}),
+ G('pinsir','rare',['Pinsir'],['0127'],[],[80],[['bug']],'bug','spread','#c8a878',['X-Scissor'],'Crossing pincer slashes',{tier:[1],pow:[1.3]}),
+ G('buzzwole','legendary',['Buzzwole'],['0794'],[],[127],[['bug', 'fighting']],'bug','spread','#ff5a5a',['Lunge'],'Mighty fist barrage',{tier:[2],pow:[1.6],speed:2.8}),
+ G('rockruff','rare',['Rockruff', 'Lycanroc'],['0744', '0745'],[25],[45, 75],[['rock'], ['rock']],'rock','stream','#d8a860',['Rock Throw', 'Accelerock'],'Fast stone fangs',{tier:[0, 2],pow:[1, 1.55],speed:3.6}),
+ G('tyrunt','epic',['Tyrunt', 'Tyrantrum'],['0696', '0697'],[39],[58, 82],[['rock', 'dragon'], ['rock', 'dragon']],'rock','spread','#c87a5a',['Bite', 'Head Smash'],'Dino jaws, deadly up close',{tier:[0, 2],pow:[1, 1.6],speed:2.7}),
+ G('roggenrola','common',['Roggenrola', 'Boldore', 'Gigalith'],['0524', '0525', '0526'],[25, 40],[55, 70, 85],[['rock'], ['rock'], ['rock']],'rock','spread','#8aa0c8',['Rock Blast', 'Power Gem', 'Explosion'],'Crystal blasts',{}),
+ G('carbink','rare',['Carbink'],['0703'],[],[90],[['rock', 'fairy']],'rock','homing','#ff9ad0',['Diamond Storm'],'Orbiting crystal shields',{tier:[1],pow:[1.3],speed:2.6}),
+ G('terrakion','legendary',['Terrakion'],['0639'],[],[125],[['rock', 'fighting']],'rock','spread','#a0a0a8',['Sacred Sword'],'Charging stone edges',{tier:[2],pow:[1.6],speed:3.1}),
+ G('timburr','rare',['Timburr', 'Gurdurr', 'Conkeldurr'],['0532', '0533', '0534'],[25, 40],[75, 85, 105],[['fighting'], ['fighting'], ['fighting']],'fighting','spread','#c8a080',['Low Kick', 'Hammer Arm', 'Superpower'],'Swinging concrete pillars',{speed:2.6}),
+ G('mienfoo','rare',['Mienfoo', 'Mienshao'],['0619', '0620'],[50],[45, 65],[['fighting'], ['fighting']],'fighting','stream','#e0c06a',['Fake Out', 'High Jump Kick'],'Lightning-fast kick flurries',{tier:[0, 2],pow:[1, 1.55],speed:3.7}),
+ G('makuhita','common',['Makuhita', 'Hariyama'],['0296', '0297'],[24],[72, 144],[['fighting'], ['fighting']],'fighting','spread','#e0a060',['Arm Thrust', 'Heavy Slam'],'Tanky palm strikes',{tier:[0, 2],pow:[1, 1.45],speed:2.6}),
+ G('marshadow','legendary',['Marshadow'],['0802'],[],[115],[['fighting', 'ghost']],'fighting','homing','#6a6a8a',['Spectral Thief'],'Shadow punches that hunt',{tier:[2],pow:[1.6],speed:3.6}),
+ G('pidgey','common',['Pidgey', 'Pidgeotto', 'Pidgeot'],['0016', '0017', '0018'],[18, 36],[40, 63, 83],[['normal', 'flying'], ['normal', 'flying'], ['normal', 'flying']],'flying','spread','#e8c890',['Gust', 'Wing Attack', 'Hurricane'],'Gusting wing blades',{speed:3.4}),
+ G('rufflet','rare',['Rufflet', 'Braviary'],['0627', '0628'],[54],[70, 100],[['normal', 'flying'], ['normal', 'flying']],'flying','stream','#5a7ad8',['Wing Attack', 'Brave Bird'],'Diving eagle talons',{tier:[0, 2],pow:[1, 1.6]}),
+ G('noibat','epic',['Noibat', 'Noivern'],['0714', '0715'],[48],[40, 85],[['flying', 'dragon'], ['flying', 'dragon']],'flying','spread','#8a5ad8',['Supersonic', 'Boomburst'],'Sound-wave rings',{tier:[0, 2],pow:[1, 1.6],speed:3.5}),
+ G('tornadus','legendary',['Tornadus'],['0641'],[],[110],[['flying']],'flying','spread','#7bd06b',['Hurricane'],'Swirling storm winds',{tier:[2],pow:[1.6],speed:3.4}),
+ G('snover','common',['Snover', 'Abomasnow'],['0459', '0460'],[40],[60, 90],[['grass', 'ice'], ['grass', 'ice']],'ice','spread','#d8f0ff',['Ice Shard', 'Blizzard'],'Snowstorm leaves',{tier:[0, 2],pow:[1, 1.5],speed:2.7}),
+ G('tynamo','rare',['Tynamo', 'Eelektrik', 'Eelektross'],['0602', '0603', '0604'],[39, 50],[35, 65, 85],[['electric'], ['electric'], ['electric']],'electric','homing','#5ab4ff',['Spark', 'Discharge', 'Wild Charge'],'Homing eel sparks',{}),
+ G('hippopotas','rare',['Hippopotas', 'Hippowdon'],['0449', '0450'],[34],[68, 108],[['ground'], ['ground']],'ground','spread','#c8a060',['Sand Tomb', 'Earthquake'],'Sand blasts, very tanky',{tier:[0, 2],pow:[1, 1.45],speed:2.5}),
+ G('honedge','epic',['Honedge', 'Doublade', 'Aegislash'],['0679', '0680', '0681'],[35, 45],[45, 59, 60],[['steel', 'ghost'], ['steel', 'ghost'], ['steel', 'ghost']],'steel','spread','#c8ccd8',['Shadow Sneak', 'Sacred Sword', 'King’s Shield'],'Boomerang sword slashes',{}),
+ G('sableye','rare',['Sableye'],['0302'],[],[70],[['dark', 'ghost']],'dark','homing','#8a6ad8',['Shadow Claw'],'Gem-eyed shadow claws',{tier:[1],pow:[1.3]}),
+ G('hoopa','master',['Hoopa'],['0720'],[],[110],[['psychic','ghost']],'psychic','homing','#d8a0ff',['Hyperspace Fury'],'Portal fists and rings; Unbound at Lv 50',{tier:[2],pow:[1.75],speed:3.2}),
+ G('regigigas','master',['Regigigas'],['0486'],[],[170],[['normal']],'normal','spread','#e8e0c8',['Crush Grip'],'Slow Start: feeble until Lv 50, then colossal',{tier:[2],pow:[1.75],speed:2.7}),
  G('lunala','legendary',['Lunala'],['0792'],[],[137],[['psychic', 'ghost']],'ghost','homing','#8a5ad8',['Moongeist Beam'],'Homing moon spirits',{tier:[2],pow:[1.6],speed:3.1}),
 ];
+Object.assign(DIM,{'0088':[32,32],'0089':[48,40],'0023':[40,48],'0024':[40,56],'0747':[32,32],'0748':[40,56],'0848':[24,32],'0849':[32,72],'0793':[32,48],'0173':[32,32],'0035':[24,40],'0036':[32,48],'0856':[32,40],'0857':[40,48],'0858':[56,64],'0742':[24,56],'0743':[24,48],'0209':[24,32],'0210':[24,40],'0716':[64,120],'0595':[24,16],'0596':[40,40],'0543':[32,24],'0544':[40,40],'0545':[64,72],'0736':[32,24],'0737':[40,32],'0738':[48,64],'0127':[32,48],'0794':[56,72],'0744':[40,40],'0745':[48,56],'0696':[32,40],'0697':[56,72],'0524':[24,32],'0525':[40,32],'0526':[40,48],'0639':[40,40],'0532':[32,40],'0533':[48,48],'0534':[48,48],'0619':[24,40],'0620':[40,48],'0296':[32,40],'0297':[40,48],'0802':[24,40],'0016':[32,32],'0017':[32,40],'0018':[32,40],'0627':[32,48],'0628':[32,48],'0714':[32,72],'0715':[40,64],'0641':[48,72],'0459':[32,40],'0460':[32,48],'0602':[32,40],'0603':[48,64],'0604':[48,56],'0449':[32,32],'0450':[40,40],'0681':[32,56],'0302':[24,40],'0302/0001':[32,56]});
 const ROSTER=STARTERS.concat(GACHA);
 const PB={tepig:['fan','pillar'],bulba:['homing','ring'],mudkip:['stream','wave'],
  pikachu:['chain','thunder'],eevee:['stars','starstorm'],magikarp:['karp',['splash','beam']],psyduck:['bubble','reflect'],growlithe:['crossfire','roar'],oddish:['drain','freeze'],
@@ -235,11 +272,21 @@ const PB={tepig:['fan','pillar'],bulba:['homing','ring'],mudkip:['stream','wave'
 Object.assign(PB,{zubat:['crosswing','g_crosspoison'],swablu:['cottonsong','g_cotton'],sneasel:['iceclaw','g_iceshard'],sandile:['sandjaws','g_quake2'],tinkatink:['tinkhammer','g_gigaton'],frigibax:['glaive','g_glaive'],zeraora:['plasma','g_plasma'],jirachi:['wishstar','g_doom']});
 Object.assign(PB,{necrozma:['prismlaser','g_photon']});DIM['0800']=DIM['0800']||[72,96];
 Object.assign(PB,{kyurem:['glaciate','g_glaciate'],arceus:['judgment','g_judgment'],victini:['victorystar','g_vcreate'],eternatus:['dmaxcannon','g_eternabeam']});
+Object.assign(PB,{'grimer': ['x_grimer', 'g_crosspoison'], 'ekans': ['x_ekans', 'g_crosspoison'], 'mareanie': ['x_mareanie', 'g_spiky'], 'toxel': ['x_toxel', 'g_zapcannon'], 'nihilego': ['x_nihilego', 'g_crosspoison'], 'clefairy': ['x_clefairy', 'g_moon'], 'hatenna': ['x_hatenna', 'g_photon'], 'cutiefly': ['x_cutiefly', 'g_cotton'], 'snubbull': ['x_snubbull', 'g_playrough'], 'xerneas': ['x_xerneas', 'g_photon'], 'joltik': ['x_joltik', 'g_charge'], 'venipede': ['x_venipede', 'g_crosspoison'], 'grubbin': ['x_grubbin', 'g_zapcannon'], 'wimpod': ['x_wimpod', 'g_aquajet'], 'pinsir': ['x_pinsir', 'g_sacredsword'], 'buzzwole': ['x_buzzwole', 'g_flyingpress'], 'rockruff': ['x_rockruff', 'spikes'], 'tyrunt': ['x_tyrunt', 'g_quake2'], 'roggenrola': ['x_roggenrola', 'g_explosion'], 'carbink': ['x_carbink', 'g_diamondstorm'], 'terrakion': ['x_terrakion', 'g_precipice'], 'timburr': ['x_timburr', 'g_gigaton'], 'mienfoo': ['x_mienfoo', 'g_highjump'], 'makuhita': ['x_makuhita', 'g_flyingpress'], 'marshadow': ['x_marshadow', 'g_curse'], 'pidgey': ['x_pidgey', 'g_bravebird'], 'rufflet': ['x_rufflet', 'g_bravebird'], 'noibat': ['x_noibat', 'g_skyattack'], 'tornadus': ['x_tornadus', 'tornado'], 'snover': ['x_snover', 'g_blizzard'], 'tynamo': ['x_tynamo', 'g_charge'], 'hippopotas': ['x_hippopotas', 'g_dig'], 'honedge': ['x_honedge', 'g_sacredsword'], 'sableye': ['x_sableye', 'g_daze']});
+Object.assign(PB,{hoopa:['x_hoopa','g_hfury'],regigigas:['x_regigigas','g_crushgrip']});
 Object.assign(PB,{groudon:['precipice','g_precipice'],kyogre:['originpulse','g_originpulse']});
 Object.assign(PB,{hawlucha:['flyingpress','g_flyingpress'],mawile:['bigjaw','g_playrough'],buneary:['jumpkick','g_highjump'],aerodactyl:['ancient','g_skyattack'],carvanha:['jaws','g_aquajet'],gallade:['blades','g_sacredsword'],drilbur:['drill','g_drillrun'],diancie:['diamondstorm','g_diamondstorm']});
 ROSTER.forEach(e=>{const v=PB[e.key];e.pat=v[0];e.bmb=v[1]});
+// Balance pass (from an automated DPS test): dk scales shot damage, rangeK stretches short-range shots
+const BAL={abra:{dk:1.57},absol:{dk:2.18,rk:1.8},aerodactyl:{dk:1.28},arceus:{dk:2.68},aron:{dk:1.66},axew:{dk:2.67,rk:1.8},bagon:{dk:2.92,rk:1.8},beldum:{dk:0.75},bulba:{dk:0.74},buneary:{dk:1.75},carvanha:{dk:1.38},charmander:{dk:1.79,rk:1.8},chespin:{dk:1.07},chimchar:{dk:1.88,rk:1.8},cubone:{dk:2.79,rk:1.8},cyndaquil:{dk:4.32,rk:1.8},dialga:{dk:2.67},diancie:{dk:1.67},dratini:{dk:1.2,rk:1.8},duskull:{dk:4.16,rk:1.8},eternatus:{dk:2.21},fennekin:{dk:0.69},fletchling:{dk:1.66},frigibax:{dk:1.52,rk:1.8},froakie:{dk:0.49},fuecoco:{dk:1.68,rk:1.8},furfrou:{dk:4.29,rk:1.8},gallade:{dk:1.21,rk:1.8},gastly:{dk:1.88,rk:1.8},gible:{dk:1.3},giratina:{dk:1.83},grookey:{dk:2.4},groudon:{dk:2.55,rk:1.8},hawlucha:{dk:1.08},heracross:{dk:2.02},hooh:{dk:1.13},horsea:{dk:1.37},houndour:{dk:2.04,rk:1.8},kyogre:{dk:2.1},kyurem:{dk:2.74,rk:1.8},lapras:{dk:2.4},larvitar:{dk:1.79},latios:{dk:1.74},litten:{dk:3.49,rk:1.8},litwick:{dk:0.95},lugia:{dk:1.61,rk:1.8},machop:{dk:2.45,rk:1.8},magikarp:{rk:1.8},magnemite:{dk:1.15},mareep:{dk:0.8},mawile:{dk:2.08},mimikyu:{dk:1.6},moltres:{dk:1.95,rk:1.8},mudkip:{dk:0.94,rk:1.8},munchlax:{dk:2.02},necrozma:{dk:1.75},nidoran:{dk:1.62},oddish:{dk:0.41},oshawott:{dk:3.91,rk:1.8},palkia:{},pancham:{dk:3.08,rk:1.8},pikachu:{dk:2.53,rk:1.8},popplio:{dk:0.72},psyduck:{dk:2.55,rk:1.8},quaxly:{dk:1.14,rk:1.8},ralts:{dk:1.11,rk:1.8},rattata:{dk:3.37,rk:1.8},riolu:{dk:1.03},rookidee:{dk:1.87,rk:1.8},rowlet:{rk:1.8},scorbunny:{dk:1.16,rk:1.8},scyther:{dk:1.95,rk:1.8},shinx:{dk:1.35,rk:1.8},sneasel:{dk:1},snivy:{dk:3.39,rk:1.8},snorunt:{dk:1.18,rk:1.8},sobble:{dk:1.31,rk:1.8},solgaleo:{dk:1.59},sprigatito:{dk:0.91},squirtle:{dk:1.02,rk:1.8},suicune:{dk:1.71,rk:1.8},swablu:{dk:1.35},tepig:{dk:1.17,rk:1.8},totodile:{dk:4.47,rk:1.8},treecko:{dk:1.35,rk:1.8},turtwig:{rk:1.8},victini:{dk:1.93},zapdos:{dk:2.47},zeraora:{dk:3.58},growlithe:{dk:1.03},chikorita:{dk:1.48},rayquaza:{dk:1.46},skarmory:{dk:1.42},zorua:{dk:1.6},articuno:{dk:1.3},pawniard:{dk:1.51},tinkatink:{dk:1.6},grimer:{dk:1.84},ekans:{dk:1.86},mareanie:{dk:4.36},toxel:{dk:4.13},nihilego:{dk:0.49},clefairy:{dk:0.51},hatenna:{dk:0.64},cutiefly:{dk:0.57},snubbull:{dk:3.5,rk:1.8},xerneas:{dk:1.5},joltik:{dk:2.93},venipede:{dk:1.16},grubbin:{dk:0.9},wimpod:{dk:2.88},pinsir:{dk:2.71},buzzwole:{dk:1.8},rockruff:{dk:1.53},tyrunt:{dk:2.37},roggenrola:{dk:2.66},carbink:{dk:0.82},terrakion:{dk:1.65},timburr:{dk:2.52},mienfoo:{dk:1.64},makuhita:{dk:4.28},marshadow:{dk:0.53},pidgey:{dk:1.24},rufflet:{dk:1.15},noibat:{dk:4.89},tornadus:{dk:2.39},snover:{dk:2.78},tynamo:{dk:0.49},hippopotas:{dk:3.77},honedge:{dk:1.43},sableye:{dk:0.68},hoopa:{dk:.62},regigigas:{dk:1.9},drilbur:{dk:1.2}};
+ROSTER.forEach(e=>{const b=BAL[e.key];if(b){if(b.dk)e.dk=b.dk;if(b.rk)e.rangeK=b.rk}});
+// close-range fighters: a point-blank bonus (x1.5 damage on hits right after firing) rewards the risk of getting in close
+['totodile','machop','duskull','scorbunny','turtwig','rattata','cubone','axew','oshawott','chimchar','cyndaquil','bagon','pancham','litten','wimpod','tyrunt','timburr','makuhita','snubbull','buneary','sneasel'].forEach(k=>{const e=ROSTER.find(r=>r.key===k);if(e)e.pbK=1.5});
+// slow or boomeranging shots get a longer point-blank window
+['duskull','oshawott','cubone','scorbunny','turtwig'].forEach(k=>{const e=ROSTER.find(r=>r.key===k);if(e)e.pbF=45});
+ROSTER.find(r=>r.key==='swablu').regen=1;
 
-const SHOTNAME={bonemerang:'Bonemerang',twister:'Twister jets',megahorn:'Megahorn',shadowclaw:'Shadow Claw',dualchop:'Dual Chop',ironblades:'Iron blades',bravewing:'Wing blades',dragondarts:'Dragon Darts',flamecharge:'Flame wings',armthrust:'Arm Thrust',sunsteel:'Sunsteel beam',moongeist:'Moongeist orbs',rollout:'Rollout boulders',magnet:'Magnet sparks',cottonbolt:'Cotton bolts',sparkfang:'Spark fangs',headsmash:'Iron rams',shadowsneak:'Shadow Sneak',meteormash:'Meteor Mash',dragonbreath:'Dragon Breath',threeheads:'Triple bites',heavyslam:'Body Slam boulders',tidebeam:'Tidal beam',sacredfire:'Sacred Fire',aurorawater:'Aurora ribbons',mistball:'Mist Ball',lusterpurge:'Luster Purge',roaroftime:'Roar of Time',spacialrend:'Spacial Rend',hex:'Hex wisps',soulfire:'Soul flames',fangs:'Crunching fangs',illusion:'Illusion claws',nightslash:'Night Slash',dazzle:'Dazzling hearts',lucky:'Lucky stars',icicle:'Icicle shards',snowball:'Rolling snowballs',toxic:'Poison stings',sandshark:'Sand blasts',spikeroll:'Spike rolls',scissor:'Crossing scythes',scales:'Bug Bite & homing fire',gale:'Wind blades',frostwing:'Frost feathers',thunderwing:'Thunder wings',firewing:'Phoenix flames',distortion:'Distortion rifts',nightmare:'Nightmare orbs',pins:'Pin Missile',mystic:'Mystical Fire',arrows:'Leaf arrows',lariat:'Fire claws',aria:'Aria bubbles',drum:'Drum beats',pyroball:'Pyro Ball',snipe:'Snipe Shot',flowertrick:'Flower Trick',torchsong:'Torch Song',aquastep:'Aqua Step',fan:'Ember fan',wheel:'Orbiting Flame Wheel',burst:'Double Kick bursts',wavy:'Wavy Flamethrower',crossfire:'Crossing fire fangs',homing:'Homing Razor Leaf',seeds:'Rapid Bullet Seed',
+const SHOTNAME={bonemerang:'Bonemerang',twister:'Twister jets',megahorn:'Megahorn',shadowclaw:'Shadow Claw',dualchop:'Dual Chop',ironblades:'Iron blades + Kowtow Cleave',bravewing:'Wing blades',dragondarts:'Dragon Darts',flamecharge:'Flame wings',armthrust:'Arm Thrust',sunsteel:'Sunsteel beam',moongeist:'Moongeist orbs',rollout:'Rollout boulders',magnet:'Magnet sparks',cottonbolt:'Cotton bolts',sparkfang:'Spark fangs',headsmash:'Iron rams',shadowsneak:'Shadow Sneak',meteormash:'Meteor Mash',dragonbreath:'Dragon Breath',threeheads:'Triple bites',heavyslam:'Body Slam boulders',tidebeam:'Tidal beam',sacredfire:'Sacred Fire',aurorawater:'Aurora ribbons',mistball:'Mist Ball',lusterpurge:'Luster Purge',roaroftime:'Roar of Time',spacialrend:'Spacial Rend',hex:'Hex wisps',soulfire:'Soul flames',fangs:'Crunching fangs',illusion:'Illusion claws',nightslash:'Night Slash',dazzle:'Dazzling hearts',lucky:'Lucky stars',icicle:'Icicle shards',snowball:'Rolling snowballs',toxic:'Poison stings',sandshark:'Sand blasts',spikeroll:'Spike rolls',scissor:'Crossing scythes',scales:'Bug Bite & homing fire',gale:'Wind blades',frostwing:'Frost feathers',thunderwing:'Thunder wings',firewing:'Phoenix flames',distortion:'Distortion rifts',nightmare:'Nightmare orbs',pins:'Pin Missile',mystic:'Mystical Fire',arrows:'Leaf arrows',lariat:'Fire claws',aria:'Aria bubbles',drum:'Drum beats',pyroball:'Pyro Ball',snipe:'Snipe Shot',flowertrick:'Flower Trick',torchsong:'Torch Song',aquastep:'Aqua Step',fan:'Ember fan',wheel:'Orbiting Flame Wheel',burst:'Double Kick bursts',wavy:'Wavy Flamethrower',crossfire:'Crossing fire fangs',homing:'Homing Razor Leaf',seeds:'Rapid Bullet Seed',
  petals:'Curving petals',drain:'Healing Giga Drain orbs',stream:'Water Gun stream',twin:'Converging twin cannons',bubble:'Popping bubbles',bite:'Close-range Bite',karp:'Splash... then Hydro beams',
  chain:'Chain lightning',stars:'Never-miss Swift stars',helix:'Twister double helix',rings:'Piercing psywave rings',boulder:'Splitting boulders',jab:'Jabs + Aura Spheres',
  psystrike:'Psystrike bursts',rebound:'Bouncing orbs',aeroblast:'Piercing Aeroblast',dragonstream:'Sweeping dragon fire',
@@ -248,6 +295,8 @@ const SHOTNAME={bonemerang:'Bonemerang',twister:'Twister jets',megahorn:'Megahor
 Object.assign(SHOTNAME,{prismlaser:'Prismatic Laser shards'});
 Object.assign(SHOTNAME,{glaciate:'Ice shards + dragon stars'});
 Object.assign(SHOTNAME,{judgment:'Judgment (shifts type)',victorystar:'V-flames + Victory Stars',dmaxcannon:'Dynamax Cannon beams'});
+Object.assign(SHOTNAME,{'x_grimer': 'Heavy sludge blobs', 'x_ekans': 'Snaking poison fangs', 'x_mareanie': 'A spiky super-tank', 'x_toxel': 'Punk-rock sound waves', 'x_nihilego': 'Parasitic jellies that home in', 'x_clefairy': 'Moonlit fairy stars', 'x_hatenna': 'Long-range psychic beams', 'x_cutiefly': 'Buzzing pollen that homes in', 'x_snubbull': 'Big close-range fairy bites', 'x_xerneas': 'Rainbow antler beams', 'x_joltik': 'Electric web sparks', 'x_venipede': 'Rolling poison spikes', 'x_grubbin': 'A bug railgun', 'x_wimpod': 'Claw slashes, strongest up close', 'x_pinsir': 'Crossing pincer slashes', 'x_buzzwole': 'Mighty fist barrage', 'x_rockruff': 'Fast stone fangs', 'x_tyrunt': 'Dino jaws, deadly up close', 'x_roggenrola': 'Crystal blasts', 'x_carbink': 'Orbiting crystal shields', 'x_terrakion': 'Charging stone edges', 'x_timburr': 'Swinging concrete pillars', 'x_mienfoo': 'Lightning-fast kick flurries', 'x_makuhita': 'Tanky palm strikes', 'x_marshadow': 'Shadow punches that hunt', 'x_pidgey': 'Gusting wing blades', 'x_rufflet': 'Diving eagle talons', 'x_noibat': 'Sound-wave rings', 'x_tornadus': 'Swirling storm winds', 'x_snover': 'Snowstorm leaves', 'x_tynamo': 'Homing eel sparks', 'x_hippopotas': 'Sand blasts, very tanky', 'x_honedge': 'Boomerang sword slashes', 'x_sableye': 'Gem-eyed shadow claws'});
+Object.assign(SHOTNAME,{x_hoopa:'Portal fists + psychic rings',x_regigigas:'Colossal punches'});
 Object.assign(SHOTNAME,{precipice:'Rising stone blades',originpulse:'Rippling pulse waves'});
 Object.assign(SHOTNAME,{flyingpress:'Diving luchador kicks',bigjaw:'Huge piercing jaw bites',jumpkick:'Rapid hopping kicks',ancient:'Ancient rock shards',jaws:'Ravenous water fangs',blades:'Psychic blade slashes',drill:'Spinning drills',diamondstorm:'Glittering diamond storm'});
 Object.assign(SHOTNAME,{crosswing:'Crossing poison wings',cottonsong:'Star songs + cotton puffs',iceclaw:'Icy claw slashes',sandjaws:'Crunching sand jaws',tinkhammer:'Gigaton hammer smashes',glaive:'Piercing ice glaives',plasma:'Plasma fist barrage',wishstar:'Homing wish stars'});
@@ -295,7 +344,8 @@ const lvHard=()=>1+Math.max(0,P.lv-40)/40,lvTank=()=>1+Math.max(0,P.lv-60)*.012;
 const rank=()=>RANK_LV.filter(l=>P.lv>=l).length;
 const isKarp=()=>P&&P.s.key==='magikarp'&&P.stage===0;
 const tierOf=()=>(P.s.tier||[0,1,2])[P.stage];
-const powOf=()=>(P.s.pow||[1,1.35,1.8])[P.stage]*RAR[P.s.rar].m*(1+.08*U('pow'))*(1+.06*U('pow2'));
+const SSL=()=>P&&P.s.key==='regigigas'&&P.lv<50;
+const powOf=()=>(P.s.pow||[1,1.35,1.8])[P.stage]*RAR[P.s.rar].m*(1+.08*U('pow'))*(1+.06*U('pow2'))*(SSL()?.5:1);
 const lastStage=()=>P.s.ids.length-1;
 // Mega Evolution: only these have Mega sprites. Unlocks 15 levels after the final evolution, never before Lv 42
 const MEGA={
@@ -314,10 +364,12 @@ const MEGA={
  absol:{sc:1.3,dr:0.15,id:'0359/0001',name:'Mega Absol',def:['dark'],pat:'m_absol',bmb:'m_doom',shot:'Disaster slashes',bname:'Doom Desire'},
  snorunt:{sc:1.35,dr:0.25,id:'0362/0001',name:'Mega Glalie',def:['ice'],pat:'m_glalie',bmb:'m_glacier',shot:'Freeze-Dry jaws',bname:'Glacial Crush'},
  houndour:{sc:1.3,dr:0.15,id:'0229/0001',name:'Mega Houndoom',def:['dark','fire'],pat:'m_houndoom',bmb:'m_hellfire',shot:'Hellfire fangs',bname:'Hellfire'}};
-const megaLv=s=>s.key==='eternatus'?100:s.key==='kyurem'?60:FORMU[s.key]?(FORMU[s.key].lv||70):Math.max(42,(s.evo.length?s.evo[s.evo.length-1]:5)+15);
+const megaLv=s=>s.key==='hoopa'?50:s.key==='eternatus'?100:s.key==='kyurem'?60:FORMU[s.key]?(FORMU[s.key].lv||70):Math.max(42,(s.evo.length?s.evo[s.evo.length-1]:5)+15);
 const MEGA_BASE=600,megaDur=()=>MEGA_BASE+120*U('mega');
 const MG=()=>P&&P.mega>0?MEGA[P.s.key]:null;
-const MASTERU={arceus:'arceus',victini:'victini',eternatus:'eternatus',kyurem:'kyurem'};
+// Supreme Overlord bonus: +10% per boss for the first 6, then +5% each, up to +100%
+const SOV=b=>Math.min(1,b<=6?.1*b:.6+.05*(b-6));
+const MASTERU={arceus:'arceus',victini:'victini',eternatus:'eternatus',kyurem:'kyurem',hoopa:'hoopa',regigigas:'regigigasM'};
 const FORMU={
  giratina:{boss:'ogiratina',w:'Origin',full:'Origin Forme',m:{sc:1.2,dr:.2,id:'0487/0001',name:'Origin Giratina',def:['ghost','dragon'],pat:'m_origin',bmb:'g_rift',shot:'Distortion rifts + shadow claws',bname:'Shadow Force'}},
  groudon:{boss:'pgroudon',w:'Primal',full:'Primal Reversion',m:{sc:1.25,dr:.25,id:'0383/0001',name:'Primal Groudon',def:['ground','fire'],pat:'m_pgroudon',bmb:'g_precipice',shot:'Precipice Blades + magma',bname:'Desolate Land'}},
@@ -329,10 +381,11 @@ if(!SAVE.forms)SAVE.forms={};if(SAVE.giraO)SAVE.forms.giratina=1;
 function addForm(k){MEGA[k]=FORMU[k].m}
 load('0646/0001');load('0646/0002');
 for(const k in SAVE.forms)if(FORMU[k])addForm(k);
-const MW=s=>s&&FORMU[s.key]?FORMU[s.key].w:s&&s.key==='eternatus'?'Eternamax':s&&s.key==='kyurem'?'Fusion':'Mega';
+const MW=s=>s&&s.key==='hoopa'?'Unbound':s&&FORMU[s.key]?FORMU[s.key].w:s&&s.key==='eternatus'?'Eternamax':s&&s.key==='kyurem'?'Fusion':'Mega';
 const KYW={sc:1.35,dr:.25,id:'0646/0002',name:'White Kyurem',def:['dragon','ice'],pat:'m_whitek',bmb:'g_fusionflare',shot:'Ice Burn + Fusion Flare',bname:'Fusion Flare'},
       KYB={sc:1.35,dr:.25,id:'0646/0001',name:'Black Kyurem',def:['dragon','ice'],pat:'m_blackk',bmb:'g_fusionbolt',shot:'Freeze Shock + Fusion Bolt',bname:'Fusion Bolt'};
 Object.defineProperty(MEGA,'kyurem',{get(){return SAVE.kyF==='b'?KYB:KYW},enumerable:true,configurable:true});
+MEGA.hoopa={sc:1.6,dr:.25,id:'0720/0001',name:'Hoopa Unbound',def:['psychic','dark'],pat:'m_hoopa',bmb:'g_hfury',shot:'Unbound portal barrage',bname:'Hyperspace Fury'};
 MEGA.eternatus={sc:4.8,dr:.8,id:'0890/0001',name:'Eternamax Eternatus',def:['poison','dragon'],pat:'m_eternamax',bmb:'g_eternabeam',shot:'Eternamax beams + poison stars',bname:'Eternabeam'};NO_SHINY_MEGA.add('0890/0001');
 const canMega=()=>P&&MEGA[P.s.key]&&P.stage===lastStage()&&P.lv>=megaLv(P.s);
 Object.assign(MEGA,{hawlucha:{sc:1.3,dr:.15,id:'0701/0001',name:'Mega Hawlucha',def:['fighting','flying'],pat:'m_hawlucha',bmb:'g_flyingpress',shot:'Mega Flying Press',bname:'Mega Flying Press'},
@@ -347,8 +400,8 @@ Object.assign(MEGA,{hawlucha:{sc:1.3,dr:.15,id:'0701/0001',name:'Mega Hawlucha',
 // They keep their own shot (plus a Mega rainbow layer) and their final bomb, powered up like every Mega.
 {const SI={tepig:['Mega Emboar'],bulba:['Mega Venusaur'],mudkip:['Mega Swampert'],squirtle:['Mega Blastoise'],torchic:['Mega Blaziken'],chikorita:['Mega Meganium',['grass','fairy']],totodile:['Mega Feraligatr',['water','dragon']],
   chespin:['Mega Chesnaught'],fennekin:['Mega Delphox'],froakie:['Mega Greninja'],dratini:['Mega Dragonite'],magikarp:['Mega Gyarados',['water','dark']],pikachu:['Mega Raichu'],scyther:['Mega Scizor'],heracross:['Mega Heracross'],
-  gible:['Mega Garchomp'],beldum:['Mega Metagross'],bagon:['Mega Salamence'],aron:['Mega Aggron',['steel']],mareep:['Mega Ampharos',['electric','dragon']],litwick:['Mega Chandelure'],starly:['Mega Staraptor'],frigibax:['Mega Baxcalibur']};
- const R2={swablu:['0334/0001','Mega Altaria',['dragon','fairy']],zeraora:['0807/0001','Mega Zeraora',['electric']],darkrai:['0491/0002','Mega Darkrai',['dark']]};
+  gible:['Mega Garchomp'],beldum:['Mega Metagross'],bagon:['Mega Salamence'],aron:['Mega Aggron',['steel']],mareep:['Mega Ampharos',['electric','dragon']],litwick:['Mega Chandelure'],starly:['Mega Staraptor'],frigibax:['Mega Baxcalibur'],pidgey:['Mega Pidgeot'],pinsir:['Mega Pinsir',['bug','flying']],snover:['Mega Abomasnow']};
+ const R2={swablu:['0334/0001','Mega Altaria',['dragon','fairy']],zeraora:['0807/0001','Mega Zeraora',['electric']],darkrai:['0491/0002','Mega Darkrai',['dark']],sableye:['0302/0001','Mega Sableye',['dark','ghost']]};NO_SHINY_MEGA.add('0302/0001');
  Object.assign(DIM,{'0334/0001':[64,104],'0807/0001':[48,48],'0491/0002':[96,96]});['0334/0001','0807/0001','0491/0002'].forEach(i=>NO_SHINY_MEGA.add(i));
  const mk=(e,id,name,def,stand)=>{const last=e.ids.length-1,bm=Array.isArray(e.bmb)?e.bmb[e.bmb.length-1]:e.bmb;
    MEGA[e.key]={sc:stand?1.4:1.3,dr:.15,id,name,def:def||e.def[last],pat:e.pat,bmb:bm,shot:'Mega '+(SHOTNAME[e.pat]||'shots'),bname:'Mega '+e.bombName[e.bombName.length-1],own:1,stand}};
@@ -606,7 +659,7 @@ function applyDrag(now){
   if(!drag||!P||drag.bx===undefined)return;
   if(now-drag.lt>34){drag.vx*=.55;drag.vy*=.55}
   const tx=clamp(drag.bx+drag.vx*LEAD,8,W-8),ty=clamp(drag.by+drag.vy*LEAD,ST+56,H-24);
-  if(typeof iceF!=='undefined'&&iceF>0){P.x+=(tx-P.x)*.09;P.y+=(ty-P.y)*.09}else{P.x=tx;P.y=ty}
+  if(typeof iceF!=='undefined'&&iceF>0){P.x+=(tx-P.x)*.09;P.y+=(ty-P.y)*.09}else if(SSL()){const dx=tx-P.x,dy=ty-P.y,l=Math.hypot(dx,dy),mx=3.2;if(l>mx){P.x+=dx/l*mx;P.y+=dy/l*mx}else{P.x=tx;P.y=ty}}else{P.x=tx;P.y=ty}
 }
 const up=id=>{if(drag&&drag.id===id)drag=null;if(sdrag&&sdrag.id===id)sdrag=null};
 // pause-menu volume sliders
@@ -658,13 +711,15 @@ page=pageOf(sel);
 const canSkip=e=>{const h=HS(e.key);return !!(h&&h.area>=10)},canSkip2=e=>{const h=HS(e.key);return !!(h&&h.area>=15)};
 const skipLv=(e,n)=>{const h=HS(e.key),l=h?h.lv:0;return n===2?Math.max(36,Math.min(90,Math.floor(l*.6))):Math.max(20,Math.min(60,Math.floor(l*.5)))};
 let lastSkip=false;
+// Random: start a run with a random Pokémon you own
+function randomStart(){const own=ROSTER.map((e,i)=>i).filter(i=>owns(ROSTER[i]));const i=own[Math.floor(Math.random()*own.length)];sel=i;sfx('ok');start(i);const s=ROSTER[i];setTimeout0(20,()=>pop(W/2,H*.3,'Random pick: '+s.names[0]+'!','#d8a0ff',120,9))}
 function start(i,skip){
   lastSkip=skip||0;
   const s=ROSTER[i];SAVE.sel=i;saveGame();
   P={s,stage:0,lv:5,xp:0,x:W/2,y:H-90,bombs:3,inv:120,hp:0,bossK:0,earned:0,fire:0,vol:0,bombT:0,dead:0,mm:0,mega:0,adr:0,adrT:0,shiny:hasShiny(s)&&!!SAVE.useShiny[s.key]};
   enemies=[];shots=[];ebul=[];warns=[];lasers=[];windF=null;darkF=0;rainF=0;pullF=null;iceF=0;sandF=0;trickF=0;liftF=null;heatF=0;zones=[];webs=[];DECOY=null;gems=[];parts=[];pops=[];boss=null;bombFx=null;shake=0;
   dir={t:0,next:60,bossAt:Math.round(rnd(15,35)*60),warn:0,biome:0,slot:0,loop:0};dir.biome=pickSlot(0);fadeT=0;makeBg();score=0;graze=0;evo=null;
-  P.lv=Math.max(5+2*U('start'),DBG.lv);P.bombs=3+U('bomb');if(DBG.loop>1)dir.loop=DBG.loop-1;
+  P.lv=Math.max(5+2*U('start'),DBG.lv);P.bombs=3+U('bomb');if(s.key==='regigigas'&&P.lv<50)setTimeout0(30,()=>pop(W/2,H*.32,'Slow Start... (weak until Lv 50)','#c8c0a8',150,8));if(DBG.loop>1)dir.loop=DBG.loop-1;
   if(skip===2&&!canSkip2(s))skip=1;if(skip&&canSkip(s)){dir.loop=skip;dir.biome=pickSlot(0);makeBg();P.lv=Math.max(P.lv,skipLv(s,skip));P.skipK=skip===2?10:5}
   while(P.stage<lastStage()&&P.lv>=P.s.evo[P.stage])P.stage++;
   P.hp=maxHP();P.lx=P.x;P.ly=P.y;
@@ -691,6 +746,7 @@ function onKey(k){
     if(k==='k'&&owns(ROSTER[sel])&&canSkip(ROSTER[sel]))start(sel,1);if(k==='l'&&owns(ROSTER[sel])&&canSkip2(ROSTER[sel]))start(sel,2);
     if(k==='g')state='gacha';
     if(k==='u'&&owns(ROSTER[sel]))state='upg';
+    if(k==='r'){randomStart();return}
     if(k==='f'&&owns(ROSTER[sel])&&ROSTER[sel].key==='kyurem'){SAVE.kyF=SAVE.kyF==='b'?'w':'b';saveGame();sfx('cursor')}
     if(k==='m')state='debug';
   }else if(state==='debug'){
@@ -734,7 +790,8 @@ function onTap(p){
     if(inR(q,256,138,60,22)){page=(page+1)%pages;return}
     if(owns(ROSTER[sel])&&canSkip(ROSTER[sel])){const two=canSkip2(ROSTER[sel]),bw=two?47:70;if(inR(q,10,442,bw,34)){start(sel);return}if(inR(q,12+bw,442,bw,34)){start(sel,1);return}if(two&&inR(q,14+bw*2,442,bw,34)){start(sel,2);return}}
     else if(inR(q,10,442,145,34)){if(owns(ROSTER[sel]))start(sel);return}
-    if(inR(q,165,442,145,34)){state='gacha';return}
+    if(inR(q,165,442,96,34)){state='gacha';return}
+    if(inR(q,265,442,45,34)){randomStart();return}
     if(owns(ROSTER[sel])&&inR(q,222,110,82,22)){state='upg';return}
     if(owns(ROSTER[sel])&&ROSTER[sel].key==='kyurem'&&inR(q,130,110,86,22)){SAVE.kyF=SAVE.kyF==='b'?'w':'b';saveGame();sfx('cursor');return}
     if(owns(ROSTER[sel])&&hasShiny(ROSTER[sel])&&inR(q,244,40,60,20)){const k=ROSTER[sel].key;SAVE.useShiny[k]=!SAVE.useShiny[k];saveGame();sfx('cursor');return}
@@ -1873,6 +1930,56 @@ for(const[k,fb,hv]of[['croagunk','charger'],['skrelp','sniper'],['stunky','dropp
 for(const[k,fb,hv]of[['hoppip','sine'],['pidove','swoop'],['noibat','sniper'],['emolga','blink'],['cottonee','drift',1],['flabebe','hover'],['vullaby','dropper']])FORM.push({b:['sky'],w:2,min:0,heavy:hv,kinds:[k],f(){FB[fb](k)}});
 {const share=(ks,b)=>FORM.forEach(f=>{if(f.kinds.some(k=>ks.includes(k))&&!f.b.includes(b))f.b.push(b)});
  share(['grimer','koffing','tentacool','paras','corphish'],'swamp');share(['swablu','wingull','natu','starly','drifloon','rufflet'],'sky');}
+// ================= New wild Pokémon: more types per zone, using the newer bullet mechanics =================
+Object.assign(DIM,{'0058':[32,40],'0059':[32,48],'0054':[24,40],'0055':[32,40],'0025':[32,40],'0026':[40,48],'0568':[32,48],'0569':[48,48],'0137':[32,40],'0233':[32,48],'0479':[40,56],'0679':[32,56],'0680':[40,48],'0574':[24,40],'0575':[32,48],'0086':[32,40],'0087':[40,48],'0238':[24,32],'0124':[32,40],'0447':[24,40],'0448':[32,48],'0636':[32,40],'0637':[48,48],'0757':[40,40],'0758':[48,40],'0667':[32,40],'0843':[48,48],'0844':[56,56],'0703':[24,32],'0095':[88,112],'0208':[72,112],'0436':[24,40],'0437':[24,56],'0337':[24,48],'0338':[32,48],'0767':[40,32],'0768':[40,56],'0672':[32,48],'0673':[40,64]});
+Object.assign(ARCH,{
+ // drops mines that hang in the air, then burst
+ miner(e,a,d,bs,p){e.vy=a>420?1.2:(e.ty-e.y)*.05;if(a>50&&a<420&&a%(p.int||95)===40)for(const s of[-1,1])eShot(e.x,e.y,aim(e)+s*.5,1.6*bs,{acc:.97,mine:{stop:40,t:72,n:p.n||6,sp:1.3*bs,col:p.col},col:p.col,r:5,shp:p.shp})},
+ // throws boomerangs that fly out and come back
+ boomer(e,a,d,bs,p){e.vy=a>400?1.2:(e.ty-e.y)*.05;if(a>50&&a<400&&a%(p.int||90)===45){const a0=aim(e);for(let i=0;i<(p.n||2);i++)eShot(e.x,e.y,a0+(i-((p.n||2)-1)/2)*.35,2.6*bs,{boom:34,col:p.col,r:4.5,shp:p.shp||['crescent','dir']})}},
+ // drifts down, firing rings that bounce off the walls once
+ bouncer(e,a,d,bs,p){e.vy=a<50?1.3:.4;e.x=e.x0+Math.sin(a*.02)*24;if(a>50&&a%(p.int||80)===0)ring(e,p.n||8,1.4*bs,a*.1,{bnc:1,life:300,col:p.col,r:4.5,shp:p.shp})},
+ // grows a shield of orbs, then launches them at you one by one
+ orbiter(e,a,d,bs,p){e.vy=a>440?1.2:(e.ty-e.y)*.05;if(a===50||a===260)for(let i=0;i<(p.n||5);i++)eShot(e.x,e.y,0,0,{orb:{a:i/(p.n||5)*TAU,r:0,host:e},w:40+i*10,wv:'aim',wsp:2.2*bs,col:p.col,r:4.5,shp:p.shp})},
+ // shots fan out, stop, then turn toward you
+ refract(e,a,d,bs,p){e.vy=a>400?1.2:(e.ty-e.y)*.05;if(a>50&&a<400&&a%(p.int||100)===50)snap(e,p.n||6,p.col,p.shp||['diamond','spin'],d.bt,2.4*bs)},
+ // slow orb that bursts into a ring
+ splitter(e,a,d,bs,p){e.vy=a>400?1.2:(e.ty-e.y)*.05;if(a>50&&a<400&&a%(p.int||100)===50)eShot(e.x,e.y,aim(e),1.3*bs,{r:7,col:p.col,split:{t:50,n:p.n||8,sp:1.4*bs,r:3,col:p.col2||p.col}})},
+ // tunnels underground (faded) toward you, then surfaces in a burst
+ burrower(e,a,d,bs,p){const c=a%150;if(a>560){e.vy=1.6;e.alpha=1;return}if(c<100){e.alpha=.3;e.vy=0;e.x+=(P.x-e.x)*.02;e.y+=((e.y0>0?e.y0:140)-e.y)*.05}else{e.alpha=1;if(c===100){shake=Math.max(shake,4);ring(e,p.n||10,1.5*bs,rnd(0,1),{col:p.col,r:4.5,shp:['rock','spin']})}}},
+ // warns a column under you, then sparks rain down it
+ zapper(e,a,d,bs,p){e.vy=a>420?1.2:(e.ty-e.y)*.05;if(a>50&&a<420&&a%(p.int||110)===50){const x=clamp(P.x,10,W-10);warn(x,-5,Math.PI/2,40,()=>{for(let k=0;k<4;k++)eShot(x+rnd(-4,4),-8,Math.PI/2,0,{w:1+k*5,wv:[0,4*bs],col:p.col,r:3.5,shp:['spark','spin2']})})}}
+});
+Object.assign(FB,{miner:k=>FB.turret(k),boomer:k=>FB.turret(k),orbiter:k=>FB.hover(k),refract:k=>FB.turret(k),splitter:k=>FB.turret(k),zapper:k=>FB.hover(k),bouncer:k=>FB.drift(k),burrower:k=>{spawn(k,rnd(60,W-60),-40)}});
+Object.assign(ENEMY,{
+ growlithe:{id:'0058',name:'Growlithe',types:['fire'],hp:10,xp:3,bt:'fire',ai:'charger',p:{col:'#ff9f43',burst:1}},
+ psyduck:{id:'0054',name:'Psyduck',types:['water'],hp:11,xp:3,bt:'water',ai:'splitter',p:{col:'#5ab4ff',col2:'#ffe08a',n:8}},
+ pikachu:{id:'0025',name:'Pikachu',types:['electric'],hp:8,xp:3,bt:'electric',ai:'zapper',p:{col:'#fff27a'}},
+ trubbish:{id:'0568',name:'Trubbish',types:['poison'],hp:13,xp:3,bt:'poison',ai:'miner',p:{col:'#7bd06b',n:6,pool:'poison',shp:['bubble','none']}},
+ porygon:{id:'0137',name:'Porygon',types:['normal'],hp:12,xp:3,bt:'normal',ai:'refract',p:{col:'#ff8ac4',n:7}},
+ rotom:{id:'0479',name:'Rotom',types:['electric','ghost'],hp:10,xp:4,bt:'electric',ai:'blink',p:{col:'#ff9f43'}},
+ honedge:{id:'0679',name:'Honedge',types:['steel','ghost'],hp:12,xp:3,bt:'steel',ai:'boomer',p:{col:'#c8ccd8',n:2,shp:['crescent','dir']}},
+ gothita:{id:'0574',name:'Gothita',types:['psychic'],hp:10,xp:3,bt:'psychic',ai:'orbiter',p:{col:'#c07bff',n:5,shp:['star','spin']}},
+ seel:{id:'0086',name:'Seel',types:['water'],hp:13,xp:3,bt:'water',ai:'bouncer',p:{col:'#bfe8ff',n:8}},
+ smoochum:{id:'0238',name:'Smoochum',types:['ice','psychic'],hp:9,xp:3,bt:'ice',ai:'refract',p:{col:'#ff9ad0',n:6,shp:['heart','none']}},
+ riolu:{id:'0447',name:'Riolu',types:['fighting'],hp:10,xp:3,bt:'fighting',ai:'refract',p:{col:'#5a8ad8',n:5,shp:['star','spin']}},
+ larvesta:{id:'0636',name:'Larvesta',types:['bug','fire'],hp:13,xp:4,bt:'fire',ai:'hover',p:{n:8,int:90,col:'#ff9f43',pool:'lava'}},
+ salandit:{id:'0757',name:'Salandit',types:['poison','fire'],hp:10,xp:3,bt:'poison',ai:'splitter',p:{col:'#c07bff',col2:'#ff7a2a',n:8,pool:'poison'}},
+ litleo:{id:'0667',name:'Litleo',types:['fire','normal'],hp:11,xp:3,bt:'fire',ai:'boomer',p:{col:'#ff7a2a',n:3,shp:['flame','dirf']}},
+ silicobra:{id:'0843',name:'Silicobra',types:['ground'],hp:13,xp:3,bt:'ground',ai:'miner',p:{col:'#e0c070',n:6,shp:['rock','spin']}},
+ carbink:{id:'0703',name:'Carbink',types:['rock','fairy'],hp:14,xp:4,bt:'rock',ai:'orbiter',p:{col:'#ff9ad0',n:6,shp:['diamond','spin']}},
+ onix:{id:'0095',name:'Onix',types:['rock','ground'],hp:22,xp:5,bt:'rock',ai:'burrower',p:{col:'#a8a8b8',n:12}},
+ bronzor:{id:'0436',name:'Bronzor',types:['steel','psychic'],hp:14,xp:3,bt:'steel',ai:'orbiter',p:{col:'#5a8a9a',n:6,shp:['gear','spin']}},
+ lunatone:{id:'0337',name:'Lunatone',types:['rock','psychic'],hp:14,xp:3,bt:'rock',ai:'bouncer',p:{col:'#fff3c0',n:8,shp:['star','spin']}},
+ solrock:{id:'0338',name:'Solrock',types:['rock','psychic'],hp:14,xp:3,bt:'rock',ai:'bouncer',p:{col:'#ffb04a',n:8,shp:['flame','dirf']}},
+ wimpod:{id:'0767',name:'Wimpod',types:['bug','water'],hp:9,xp:3,bt:'water',ai:'boomer',p:{col:'#8fd3ff',n:2,shp:['shard','dir']}},
+ skiddo:{id:'0672',name:'Skiddo',types:['grass'],hp:12,xp:3,bt:'grass',ai:'boomer',p:{col:'#7bd06b',n:3,shp:['leaf','dir']}}
+});
+Object.assign(EVO,{growlithe:['0059','Arcanine'],psyduck:['0055','Golduck'],pikachu:['0026','Raichu'],trubbish:['0569','Garbodor'],porygon:['0233','Porygon2'],honedge:['0680','Doublade'],gothita:['0575','Gothorita'],seel:['0087','Dewgong',['water','ice']],smoochum:['0124','Jynx'],riolu:['0448','Lucario',['fighting','steel']],larvesta:['0637','Volcarona'],salandit:['0758','Salazzle'],silicobra:['0844','Sandaconda'],onix:['0208','Steelix',['steel','ground']],bronzor:['0437','Bronzong'],wimpod:['0768','Golisopod'],skiddo:['0673','Gogoat']});
+for(const[k,bs]of[['growlithe',['town']],['psyduck',['town']],['pikachu',['town','forest']],['trubbish',['town','plant','swamp']],['porygon',['plant']],['rotom',['plant','tower']],['honedge',['tower','temple']],['gothita',['tower','temple']],['seel',['glacier']],['smoochum',['glacier']],['riolu',['glacier','mountain']],['larvesta',['volcano','jungle']],['salandit',['volcano','jungle']],['litleo',['volcano']],['silicobra',['desert']],['carbink',['cave']],['onix',['cave','mountain']],['bronzor',['sky','cave']],['lunatone',['sky','desert']],['solrock',['sky','desert']],['wimpod',['jungle','sea']],['skiddo',['mountain','forest']]]){const ai=ENEMY[k].ai;FORM.push({b:bs.slice(),w:2,min:0,kinds:[k],f(){FB[ai](k)}})}
+// borrow a few existing Pokémon into zones that lacked their types
+{const share=(ks,b)=>FORM.forEach(f=>{if(f.kinds.some(k=>ks.includes(k))&&!f.b.includes(b))f.b.push(b)});
+ share(['grimer'],'plant');share(['sableye','zubat'],'tower');share(['lotad','zorua'],'forest');share(['dedenne'],'jungle');share(['geodude','snover'],'mountain');share(['helioptile','yamask'],'desert');share(['noibat'],'cave');share(['baltoy','mienfoo'],'temple');share(['tynamo','wooper','chinchou'],'swamp');share(['houndour'],'glacier');share(['growlithe','wimpod'],'plant');share(['riolu','wimpod'],'volcano');share(['yamask','psyduck'],'swamp');}
 Object.assign(LEGEND_AREAS,{nihilego:['swamp','jungle'],llugia:['sky','sea']});LEGEND_AREAS.kyogre.push('swamp');LEGEND_AREAS.rayquazab.push('sky');LEGEND_AREAS.maerodactyl.push('sky');
 const SW=['#b06bff','#c07bff','#7a3aa8','#d8a0ff'];
 Object.assign(BOSSES,{
@@ -2162,7 +2269,7 @@ function drawCard(){if(!boss||!boss.cardName||!(boss.cardShow>0))return;const k=
 // environment effects some bosses use
 let windF=null,darkF=0,iceF=0,sandF=0,trickF=0,liftF=null,heatF=0;
 function envTick(){
-  eerieTick();
+  eerieTick();portalTick();
   if(windF&&windF.warm>0){windF.warm--;if(!boss)windF=null}
   else if(windF){if(--windF.t<=0||!boss)windF=null;else{const v=windF.vx*.5*(isFocus()?.6:1);P.x=clamp(P.x+v,8,W-8);if(drag&&drag.bx!==undefined)drag.bx=clamp(drag.bx+v,8,W-8);
 }}
@@ -2186,7 +2293,7 @@ function drawUltraHue(){const on=(P&&MG()&&P.s.key==='necrozma')||(boss&&(boss.d
   ctx.globalCompositeOperation='screen';const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,225,150,'+(.38*k)+')');g.addColorStop(.45,'rgba(255,245,215,'+(.12*k)+')');g.addColorStop(1,'rgba(255,205,110,'+(.2*k)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.07*k;ctx.fillStyle='#fff0b0';for(let i=0;i<5;i++){const a=frame*.004+i*1.2566,cx=W/2,cy=-40;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*H*2,cy+Math.abs(Math.sin(a))*H*2);ctx.lineTo(cx+Math.cos(a+.12)*H*2,cy+Math.abs(Math.sin(a+.12))*H*2);ctx.fill()}
   ctx.globalAlpha=.35*k;for(let i=0;i<20;i++){const x=(i*151)%W,y=((i*97)+frame*(.4+(i%3)*.2))%H;ctx.fillRect(x,y,2,2)}ctx.restore()}
-function drawWind(){drawEternaHue();drawUltraHue();if(heatF>0){const k=Math.min(1,heatF/30);ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,170,60,'+(.32*k)+')');g.addColorStop(.6,'rgba(255,110,30,'+(.1*k)+')');g.addColorStop(1,'rgba(255,90,20,'+(.16*k)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.18*k;ctx.strokeStyle='#ffe0a0';ctx.lineWidth=1;for(let i=0;i<10;i++){const y=((i*71+frame*.8)%H);ctx.beginPath();for(let x=0;x<=W;x+=12)ctx.lineTo(x,y+Math.sin(x*.05+frame*.1+i)*3);ctx.stroke()}ctx.restore()}
+function drawWind(){drawEternaHue();drawPortals();drawUltraHue();if(heatF>0){const k=Math.min(1,heatF/30);ctx.save();const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,170,60,'+(.32*k)+')');g.addColorStop(.6,'rgba(255,110,30,'+(.1*k)+')');g.addColorStop(1,'rgba(255,90,20,'+(.16*k)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.globalAlpha=.18*k;ctx.strokeStyle='#ffe0a0';ctx.lineWidth=1;for(let i=0;i<10;i++){const y=((i*71+frame*.8)%H);ctx.beginPath();for(let x=0;x<=W;x+=12)ctx.lineTo(x,y+Math.sin(x*.05+frame*.1+i)*3);ctx.stroke()}ctx.restore()}
   if(liftF){const d=liftF.vy<0?-1:1;ctx.save();if(liftF.warm>0){ctx.globalAlpha=.35+.3*Math.sin(frame*.4);ctx.fillStyle='#e8f6ff';for(let i=0;i<4;i++){const x=W*(i+.5)/4,y=d<0?H-30:ST+90;ctx.beginPath();ctx.moveTo(x,y+d*14);ctx.lineTo(x-9,y-d*2);ctx.lineTo(x+9,y-d*2);ctx.fill()}ctx.globalAlpha=1;txt(d<0?'↑ UPDRAFT':'↓ DOWNDRAFT',W/2,ST+108,9,'#e8f6ff')}else{ctx.globalAlpha=.3*Math.min(1,liftF.t/20);ctx.strokeStyle='#e8f6ff';ctx.lineWidth=1.2;for(let i=0;i<14;i++){const x=(i*61)%W+10,len=30+(i*13)%50,sp=8+(i%4)*3,y=(((frame*sp*d+i*173)%(H+len*2))+H+len*2)%(H+len*2)-len;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-d*len);ctx.stroke()}}ctx.restore()}
   if(trickF>0){const k=Math.min(1,trickF/25);ctx.save();ctx.globalAlpha=.16*k;ctx.fillStyle='#c060ff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=.35*k;ctx.strokeStyle='#ffb0f0';ctx.lineWidth=1;const o=(frame*.6)%40;for(let x=-40+o;x<W+40;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+60,H);ctx.stroke()}for(let y=o;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore()}
   if(sandF>0){const k=Math.min(1,sandF/30);ctx.save();ctx.globalAlpha=.2*k;ctx.fillStyle='#c8a060';ctx.fillRect(0,0,W,H);ctx.globalAlpha=.45*k;ctx.fillStyle='#f0d898';for(let i=0;i<40;i++){const y=(i*53)%H,sp=6+(i%5)*2,x=((frame*sp+i*131)%(W+40))-20;ctx.fillRect(x,y,8+(i%3)*4,1.5)}ctx.restore()}
@@ -3571,17 +3678,95 @@ function greyPass(){if(ripR>=0&&boss){ctx.save();ctx.beginPath();ctx.rect(0,0,W,
   if(P&&!P.dead&&!(P.inv>0&&frame%6<3))sprite(sid(),P.x,P.y,ROW.up,frame,fitS(sid(),52*(MG()?MG().sc:1),MG()?(MG().stand?1.7:1.4):1),{col:P.s.col,rainbow:!!(MG()&&MG().stand)})}
 function rollBossKey(){const list=BIOMES[dir.biome].bosses,area=dir.loop*SLOTS.length+dir.slot+1,lg=LEGENDS.filter(k=>LEGEND_AREAS[k].includes(BIOMES[dir.biome].id)),
     ms=MASTERS.filter(k=>MASTER_AREAS[k]==='*'||MASTER_AREAS[k].includes(BIOMES[dir.biome].id));return (area>15&&ms.length&&Math.random()<.25?ms[Math.floor(Math.random()*ms.length)]:area>10&&lg.length&&Math.random()<.3?lg[Math.floor(Math.random()*lg.length)]:list[Math.floor(Math.random()*list.length)]);}
+// ================= MASTER: Hoopa. Starts Confined and playful, then Unbound: everything comes through its portals =================
+MASTER_AREAS.hoopa=['temple','desert','town','sky'];DIM['0720']=[32,48];DIM['0720/0001']=[64,112];
+let PORT=[];
+// a portal opens (golden ring), waits, then fires through cb, then closes
+const portal=(x,y,wait,cb,life=40)=>PORT.push({x:clamp(x,16,W-16),y:clamp(y,ST+40,H-20),t:0,wait,cb,life,done:0});
+function portalTick(){if(!boss){PORT.length=0;return}for(const p of PORT){p.t++;if(!p.done&&p.t>=p.wait){p.done=1;const c=curE;curE=boss;p.cb(p);curE=c}}PORT=PORT.filter(p=>p.t<p.wait+p.life)}
+function drawPortals(){if(!PORT.length)return;ctx.save();for(const p of PORT){const open=Math.min(1,p.t/14),close=p.t>p.wait?Math.max(0,1-(p.t-p.wait)/p.life):1,R=16*open*close+(p.t<p.wait?Math.sin(p.t*.4):0);if(R<=0)continue;
+  const g=ctx.createRadialGradient(p.x,p.y,1,p.x,p.y,R);g.addColorStop(0,'rgba(40,0,60,.9)');g.addColorStop(.7,'rgba(140,60,200,.55)');g.addColorStop(1,'rgba(140,60,200,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,R,0,6.2832);ctx.fill();
+  ctx.strokeStyle='#ffd04a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,R,0,6.2832);ctx.stroke();ctx.strokeStyle='rgba(255,240,180,.7)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,R+3+Math.sin(frame*.3)*1.5,0,6.2832);ctx.stroke()}ctx.restore()}
+const HO={g:'#ffd04a',p:'#a060e0',lp:'#d8a0ff',d:'#5a2a8a',pk:'#ff8ac4',w:'#fff6d8'};
+const fromP=(p,a,sp,o)=>eShot(p.x,p.y,a,sp,o),aimP=p=>Math.atan2(tgt().y-p.y,tgt().x-p.x);
+BOSSES.hoopa={id:'0720',name:'Hoopa',types:['psychic','ghost'],bt:'psychic',legend:1,master:1,sz:1.2,
+ cards:['Ring Toss','Trick','Hyperspace Hole','Dark Pulse','Hyperspace Fury','Phantom Gate','Gate Barrage','Unbound Finale'],
+ forms:['0720','0720/0001','0720/0001','0720/0001'],fnames:['Hoopa Confined','Hoopa Unbound','Hoopa Unbound','Hoopa Unbound'],
+ move(e,a,ph){if(DM(e))return;if(ph===5){const c=a%90;if(c<14)e.alpha=1-c/14;else if(c===14){e.x=rnd(50,W-50);e.y=rnd(70,170)}else if(c<28)e.alpha=(c-14)/14;else e.alpha=1;return}e.alpha=1;
+   if(ph<2)lerpTo(e,W/2+Math.sin(a*.02)*W*.32,104+Math.sin(a*.06)*18,.06);else lerpTo(e,W/2+Math.sin(a*.008)*W*.22,108,.035)},
+ ph:[// Ring Toss (Confined): it tosses its rings, which burst into sparkles
+  (e,t)=>{if(t%42===0)for(let i=-1;i<=1;i++)eShot(e.x,e.y,aim(e)+i*.5,1.6,{r:9,col:HO.g,ty:'psychic',split:{t:44,n:IV(e,8,10),sp:1.6,r:3.5,col:HO.lp,ty:'psychic'}});if(t%21===10)fan(e,3,2.2,.3,{col:HO.pk,r:4,ty:'psychic'})},
+  // Trick (Confined): little portals pop open near you and fire a fan
+  (e,t)=>{if(t%54===1)for(let k=0;k<3;k++){const a=rnd(0,TAU),r=rnd(90,130);portal(tgt().x+Math.cos(a)*r,tgt().y+Math.sin(a)*r,44,p=>{const a0=aimP(p);for(let i=-2;i<=2;i++)fromP(p,a0+i*.22,2.2,{col:HO.lp,r:4,ty:'psychic'})})}},
+  // Hyperspace Hole (Unbound): portals line the edges and fire streams at you one after another
+  (e,t)=>{if(t%80===1)for(let k=0;k<6;k++){const s=k%2?1:-1,y=ST+90+Math.floor(k/2)*((H-ST-160)/2);portal(s<0?18:W-18,y,40+k*10,p=>{const a0=aimP(p);for(let i=0;i<5;i++)fromP(p,a0,3.4-i*.35,{col:HO.p,r:4,ty:'ghost',shp:['wisp','dirf']})})}},
+  // Dark Pulse: dark rings with a gap, and a portal fires from behind you
+  (e,t)=>{if(t%36===0){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<26;i++){const a=i/26*TAU;if(ANG(a,gap)<.36)continue;eShot(e.x,e.y,a,1.6,{col:HO.d,r:4.5,ty:'dark'})}}if(t%72===40)portal(tgt().x+rnd(-60,60),H-30,44,p=>{const a0=aimP(p);for(let i=-1;i<=1;i++)fromP(p,a0+i*.2,2.4,{col:HO.lp,r:4,ty:'psychic'})})},
+  // Hyperspace Fury: a ring of portals surrounds you (one gap), and fists punch out of every one
+  (e,t)=>{if(t%74===1){const T=tgt(),g=rnd(0,TAU),n=IV(e,9,11);for(let i=0;i<n;i++){const a=i/n*TAU;if(ANG(a,g)<.5)continue;portal(T.x+Math.cos(a)*130,T.y+Math.sin(a)*130,46,p=>{const a0=Math.atan2(T.y-p.y,T.x-p.x);fromP(p,a0,2.6,{col:HO.g,r:7,ty:'fighting',shp:['knuckle','none']})})}}if(t%37===18)fan(e,3,2.2,.3,{col:HO.p,r:4})},
+  // Phantom Gate: it vanishes through a portal and reappears elsewhere in a burst
+  (e,t)=>{const c=t%90;if(c===30){ring(e,IV(e,20,24),1.8,rnd(0,1),{col:HO.lp,r:4,ty:'psychic'});ring(e,10,1.1,rnd(0,1),{col:HO.g,r:6,ty:'ghost'})}if(c===60)portal(rnd(40,W-40),rnd(ST+120,H*.5),30,p=>{for(let i=0;i<10;i++)fromP(p,i/10*TAU,1.8,{col:HO.p,r:4,ty:'ghost'})})},
+  // Gate Barrage: a row of portals across the top rains bullets, with a lane that's always safe
+  (e,t)=>{if(t%66===1){const n=8,safe=Math.floor(rnd(0,n));for(let j=0;j<n;j++){if(j===safe||j===(safe+1)%n)continue;const x=W*(j+.5)/n;portal(x,ST+70,40,p=>{for(let k=0;k<4;k++)eShot(p.x,p.y,Math.PI/2,0,{w:1+k*6,wv:[0,3],col:k%2?HO.p:HO.g,r:5,ty:'psychic'})})}}},
+  // Unbound Finale: portals around the screen spin out spirals while it fires dark rings
+  (e,t)=>{if(t%120===1)for(let k=0;k<4;k++){const x=k%2?W*.2:W*.8,y=ST+120+(k>>1)*(H*.35);portal(x,y,40,p=>{},70)}for(const p of PORT)if(p.done&&p.t%6===0)fromP(p,p.t*.18,1.8,{col:HO.lp,r:3.5,ty:'psychic'});if(t%44===22){const gap=aim(e)+rnd(-.5,.5);for(let i=0;i<22;i++){const a=i/22*TAU;if(ANG(a,gap)<.4)continue;eShot(e.x,e.y,a,1.5,{col:HO.d,r:4.5,ty:'dark'})}}}]};
+BOSSES.hoopa.cards&&0;
 const MASTERS=Object.keys(MASTER_AREAS);
 
 // every pattern grows at power ranks 1-4 (Lv 15/25/35/45): more shots, new angles, size/speed trade-offs, side attacks
+// generic shot builder for the newer playables: a main volley, optional side shots, an optional big shot at high ranks
+const MKP=o=>function(add,c){const{st,up,rk,v}=c,s2=Math.min(st,o.n.length-1),X=(q,extra)=>{const r={};for(const k of['k','r','t','pal','home','pierce'])if(q[k]!==undefined)r[k]=q[k];return Object.assign(r,extra||{})};
+ if(o.orbit&&v%4===0&&shots.filter(s=>s.orbit).length<3+(rk>=3?1:0))add(P.x,P.y,0,0,o.d*1.2,X(o,{orbit:{a:v*.9,r:30},hs:1,pierce:3}));
+ if(!o.ev||v%o.ev===0){if(o.ring)add(P.x,P.y-12,up,o.sp,o.d,{k:'ring',rad:6,rmax:36+(rk>=3?10:0),grow:1,pierce:4,hs:1,t:o.t});
+  else if(o.cross){for(const s of[-1,1])add(P.x+s*20,P.y-8,up-s*.22,o.sp,o.d,X(o,{hs:1,pierce:1}))}
+  else{const n=o.n[s2]+(rk>=1?1:0)+(rk>=3?1:0);for(let i=0;i<n;i++){const ex={};if(o.life){ex.life=o.life;ex.life0=o.life}if(o.snake)ex.wob=v*.5+i;if(o.boom){ex.boomer=o.boom;ex.dec=.955;ex.hs=1}add(P.x,P.y-10,up+(i-(n-1)/2)*(o.spr||0),o.sp,o.d,X(o,ex))}}}
+ const S=o.side;if(S&&v%S.ev===0){if(S.ring){for(let i=0;i<S.n;i++)add(P.x,P.y,i/S.n*6.2832+v*.3,S.sp,S.d,X(S))}else for(let i=0;i<S.n;i++){const s=S.n===1?0:(i%2?1:-1);add(P.x+s*16,P.y-6,up+s*(S.ang||0),S.sp,S.d,X(S))}}
+ const B=o.big;if(B&&rk>=2&&(st===2||o.n.length===1||st>=s2)&&v%B.ev===0)add(P.x,P.y-16,up,B.sp,B.d,X(B,{hs:1}))};
 const PAT={
+ x_hoopa:MKP({k:'orb',n:[3,3,3],spr:.35,sp:8,d:1.1,r:4.5,home:.06,t:'psychic',side:{ev:3,k:'knuckle',n:2,d:1.4,sp:9,home:.08,ang:.5,r:6,t:'ghost'},big:{ev:6,k:'aura',d:3,r:11,sp:7,pierce:4,home:.05,pal:'ghost'}}),
+ m_hoopa:MKP({k:'orb',n:[4,4,4],spr:.3,sp:9,d:1.2,r:5,home:.07,t:'psychic',side:{ev:2,k:'knuckle',n:4,d:1.5,sp:9,home:.09,ang:.6,r:7,t:'dark'},big:{ev:4,k:'aura',d:3.5,r:13,sp:7,pierce:5,home:.05,pal:'ghost'}}),
+ x_regigigas:MKP({k:'knuckle',n:[3,3,3],spr:.25,sp:8,d:1.8,r:7,t:'normal',side:{ev:4,k:'rock',n:2,d:1.4,sp:8,ang:.3,r:6,t:'ground'},big:{ev:6,k:'knuckle',d:5,r:14,sp:7,pierce:6}}),
+ x_grimer:MKP({'k': 'bubble', 'n': [2, 3, 4], 'spr': 0.3, 'sp': 7, 'd': 1.3, 'r': 6, 't': 'poison', 'side': {'ev': 4, 'k': 'bubble', 'n': 2, 'd': 1.2, 'sp': 5, 'home': 0.06, 'ang': 0.5, 'r': 6}}),
+ x_ekans:MKP({'k': 'shard', 'n': [2, 3, 3], 'spr': 0.12, 'sp': 10, 'd': 1, 'r': 4, 't': 'poison', 'snake': 1, 'big': {'ev': 6, 'k': 'bubble', 'd': 2.5, 'r': 8, 'sp': 7, 'pierce': 2}}),
+ x_mareanie:MKP({'k': 'needle', 'n': [4, 6, 8], 'spr': 0.35, 'sp': 8, 'd': 0.8, 'r': 3.5, 't': 'poison', 'side': {'ev': 3, 'k': 'bubble', 'n': 2, 'd': 1, 'sp': 6, 'ang': 0.6, 'r': 5, 't': 'water'}}),
+ x_toxel:MKP({'k': 'ring', 'ring': 1, 'n': [1, 1, 1], 'ev': 4, 'd': 1.8, 'sp': 7, 't': 'electric', 'side': {'ev': 2, 'k': 'spark', 'n': 2, 'd': 0.9, 'sp': 11, 'ang': 0.18, 'r': 3.5, 't': 'poison'}}),
+ x_nihilego:MKP({'k': 'bubble', 'n': [3, 3, 3], 'spr': 0.5, 'sp': 6, 'd': 1.4, 'r': 6, 'home': 0.07, 't': 'poison', 'big': {'ev': 7, 'k': 'diamond', 'd': 3, 'r': 9, 'sp': 10, 'pierce': 3, 't': 'rock'}}),
+ x_clefairy:MKP({'k': 'star', 'n': [2, 3, 4], 'spr': 0.4, 'sp': 8, 'd': 1, 'r': 4.5, 'home': 0.05, 't': 'fairy', 'big': {'ev': 6, 'k': 'aura', 'd': 2.8, 'r': 10, 'sp': 6, 'pierce': 3, 'home': 0.04, 'pal': 'gold'}}),
+ x_hatenna:MKP({'k': 'beam', 'n': [1, 1, 2], 'spr': 0.06, 'sp': 15, 'd': 1.5, 'r': 3.5, 'pierce': 2, 't': 'psychic', 'side': {'ev': 3, 'k': 'heart', 'n': 2, 'd': 1, 'sp': 7, 'home': 0.08, 'ang': 0.4, 'r': 5, 't': 'fairy'}}),
+ x_cutiefly:MKP({'k': 'orb', 'n': [2, 3, 4], 'spr': 0.35, 'sp': 8, 'd': 0.9, 'r': 4, 'home': 0.07, 't': 'fairy', 'side': {'ev': 4, 'k': 'bubble', 'n': 1, 'd': 1.6, 'sp': 5, 'home': 0.06, 'ang': 0, 'r': 7, 'pal': 'gold'}}),
+ x_snubbull:MKP({'k': 'heart', 'n': [3, 4, 5], 'spr': 0.22, 'sp': 9, 'd': 1.3, 'r': 5, 'life': 24, 't': 'fairy'}),
+ x_xerneas:MKP({'k': 'diamond', 'n': [5, 5, 5], 'spr': 0.16, 'sp': 10, 'd': 1, 'r': 4, 't': 'fairy', 'side': {'ev': 3, 'k': 'beam', 'n': 2, 'd': 1.4, 'sp': 14, 'ang': 0.05, 'r': 3.5, 'pierce': 2, 'pal': 'fairy'}, 'big': {'ev': 8, 'k': 'aura', 'd': 3.5, 'r': 12, 'sp': 7, 'pierce': 5, 'home': 0.05, 'pal': 'fairy'}}),
+ x_joltik:MKP({'k': 'spark', 'n': [3, 4, 5], 'spr': 0.25, 'sp': 9, 'd': 0.9, 'r': 3.5, 't': 'electric', 'side': {'ev': 5, 'k': 'spark', 'n': 6, 'ring': 1, 'd': 0.8, 'sp': 6, 'r': 3.5, 't': 'bug'}}),
+ x_venipede:MKP({'k': 'needle', 'n': [2, 2, 3], 'spr': 0.1, 'sp': 11, 'd': 1.1, 'r': 4, 't': 'bug', 'big': {'ev': 5, 'k': 'gear', 'd': 2.4, 'r': 8, 'sp': 8, 'pierce': 3, 't': 'poison'}}),
+ x_grubbin:MKP({'k': 'beam', 'n': [1, 1, 1], 'sp': 16, 'd': 1.8, 'r': 4, 'pierce': 3, 't': 'electric', 'side': {'ev': 3, 'k': 'spark', 'n': 2, 'd': 0.8, 'sp': 10, 'ang': 0.15, 'r': 3, 't': 'bug'}, 'big': {'ev': 8, 'k': 'beam', 'd': 4, 'r': 9, 'sp': 16, 'pierce': 8, 't': 'electric'}}),
+ x_wimpod:MKP({'k': 'crescent', 'n': [2, 3, 4], 'spr': 0.3, 'sp': 10, 'd': 1.5, 'r': 5, 'life': 26, 'pierce': 1, 't': 'bug', 'side': {'ev': 3, 'k': 'drop', 'n': 2, 'd': 1, 'sp': 10, 'ang': 0.2, 'r': 4, 't': 'water'}, 'pb': 1}),
+ x_pinsir:MKP({'k': 'crescent', 'n': [2, 2, 2], 'spr': 0.5, 'sp': 10, 'd': 1.4, 'r': 5, 't': 'bug', 'cross': 1, 'big': {'ev': 6, 'k': 'crescent', 'd': 3, 'r': 9, 'sp': 9, 'pierce': 4}}),
+ x_buzzwole:MKP({'k': 'knuckle', 'n': [4, 4, 4], 'spr': 0.2, 'sp': 10, 'd': 1.3, 'r': 5.5, 't': 'fighting', 'side': {'ev': 3, 'k': 'needle', 'n': 2, 'd': 1, 'sp': 11, 'ang': 0.25, 'r': 4, 't': 'bug'}, 'big': {'ev': 6, 'k': 'knuckle', 'd': 4, 'r': 12, 'sp': 8, 'pierce': 5}}),
+ x_rockruff:MKP({'k': 'shard', 'n': [2, 3, 3], 'spr': 0.1, 'sp': 13, 'd': 1.1, 'r': 4, 'pal': 'rock', 't': 'rock'}),
+ x_tyrunt:MKP({'k': 'rock', 'n': [3, 4, 5], 'spr': 0.25, 'sp': 9, 'd': 1.4, 'r': 6, 'life': 28, 't': 'rock', 'big': {'ev': 5, 'k': 'star', 'd': 3, 'r': 9, 'sp': 9, 'pierce': 3, 't': 'dragon'}, 'pb': 1}),
+ x_roggenrola:MKP({'k': 'rock', 'n': [2, 3, 4], 'spr': 0.3, 'sp': 8, 'd': 1.2, 'r': 5, 't': 'rock', 'side': {'ev': 4, 'k': 'diamond', 'n': 2, 'd': 1.2, 'sp': 9, 'ang': 0.3, 'r': 5, 'pal': 'fairy'}}),
+ x_carbink:MKP({'k': 'diamond', 'n': [3, 3, 3], 'spr': 0.4, 'sp': 8, 'd': 1, 'r': 4.5, 'home': 0.05, 'pal': 'fairy', 't': 'fairy', 'orbit': 1}),
+ x_terrakion:MKP({'k': 'needle', 'n': [5, 5, 5], 'spr': 0.15, 'sp': 11, 'd': 1.1, 'r': 5, 'pal': 'rock', 't': 'rock', 'big': {'ev': 6, 'k': 'crescent', 'd': 3.5, 'r': 10, 'sp': 10, 'pierce': 5, 't': 'fighting'}}),
+ x_timburr:MKP({'k': 'rock', 'n': [2, 3, 3], 'spr': 0.3, 'sp': 9, 'd': 1.6, 'r': 6, 'life': 30, 't': 'fighting', 'big': {'ev': 5, 'k': 'knuckle', 'd': 3.5, 'r': 10, 'sp': 8, 'pierce': 3}, 'pb': 1}),
+ x_mienfoo:MKP({'k': 'knuckle', 'n': [2, 2, 3], 'spr': 0.1, 'sp': 12, 'd': 0.9, 'r': 4, 't': 'fighting', 'side': {'ev': 2, 'k': 'crescent', 'n': 2, 'd': 0.8, 'sp': 12, 'ang': 0.12, 'r': 4}}),
+ x_makuhita:MKP({'k': 'knuckle', 'n': [3, 4, 5], 'spr': 0.2, 'sp': 9, 'd': 1.2, 'r': 5, 'life': 26, 't': 'fighting', 'pb': 1}),
+ x_marshadow:MKP({'k': 'knuckle', 'n': [3, 3, 3], 'spr': 0.35, 'sp': 9, 'd': 1.2, 'r': 5, 'home': 0.06, 't': 'fighting', 'side': {'ev': 2, 'k': 'wisp', 'n': 2, 'd': 0.9, 'sp': 7, 'home': 0.08, 'ang': 0.5, 'r': 5, 't': 'ghost'}}),
+ x_pidgey:MKP({'k': 'crescent', 'n': [3, 4, 5], 'spr': 0.16, 'sp': 10, 'd': 0.9, 'r': 4, 't': 'flying', 'side': {'ev': 4, 'k': 'crescent', 'n': 2, 'd': 1.2, 'sp': 8, 'home': 0.05, 'ang': 0.3, 'r': 5}}),
+ x_rufflet:MKP({'k': 'needle', 'n': [2, 3, 3], 'spr': 0.1, 'sp': 12, 'd': 1.2, 'r': 4, 't': 'flying', 'big': {'ev': 6, 'k': 'crescent', 'd': 3.5, 'r': 10, 'sp': 11, 'pierce': 4}}),
+ x_noibat:MKP({'k': 'ring', 'ring': 1, 'n': [1, 1, 1], 'ev': 3, 'd': 1.7, 'sp': 8, 't': 'flying', 'side': {'ev': 2, 'k': 'star', 'n': 2, 'd': 0.9, 'sp': 9, 'ang': 0.3, 'r': 4, 't': 'dragon'}}),
+ x_tornadus:MKP({'k': 'crescent', 'n': [5, 5, 5], 'spr': 0.18, 'sp': 10, 'd': 1, 'r': 4.5, 't': 'flying', 'snake': 1, 'big': {'ev': 7, 'k': 'aura', 'd': 3, 'r': 12, 'sp': 7, 'pierce': 5, 'pal': 'flying'}}),
+ x_snover:MKP({'k': 'flake', 'n': [3, 4, 5], 'spr': 0.25, 'sp': 8, 'd': 1, 'r': 4.5, 't': 'ice', 'side': {'ev': 3, 'k': 'leaf', 'n': 2, 'd': 0.9, 'sp': 9, 'ang': 0.35, 'r': 4, 't': 'grass'}}),
+ x_tynamo:MKP({'k': 'spark', 'n': [2, 3, 4], 'spr': 0.4, 'sp': 8, 'd': 1, 'r': 4, 'home': 0.06, 't': 'electric', 'big': {'ev': 7, 'k': 'aura', 'd': 3, 'r': 10, 'sp': 7, 'pierce': 3, 'home': 0.05, 'pal': 'electric'}}),
+ x_hippopotas:MKP({'k': 'rock', 'n': [3, 4, 5], 'spr': 0.3, 'sp': 8, 'd': 1.2, 'r': 5, 't': 'ground', 'pal': 'rock'}),
+ x_honedge:MKP({'k': 'crescent', 'n': [2, 2, 3], 'spr': 0.3, 'sp': 10, 'd': 1.4, 'r': 5, 'boom': 34, 't': 'steel', 'side': {'ev': 3, 'k': 'wisp', 'n': 2, 'd': 0.9, 'sp': 7, 'home': 0.07, 'ang': 0.4, 'r': 5, 't': 'ghost'}}),
+ x_sableye:MKP({'k': 'diamond', 'n': [3, 3, 3], 'spr': 0.35, 'sp': 8, 'd': 1, 'r': 4.5, 'home': 0.06, 't': 'dark', 'side': {'ev': 3, 'k': 'wisp', 'n': 2, 'd': 1, 'sp': 7, 'home': 0.08, 'ang': 0.5, 'r': 5, 't': 'ghost'}}),
  // ----- wave 5 roster patterns -----
  bonemerang(add,c){const{st,up,rk,v}=c;add(P.x,P.y-10,up,10,.7,{k:'needle',r:3,pal:'normal'});if(v%(rk>=2?2:3)===0){const n=[1,2,2][st]+(rk>=4?1:0);for(let i=0;i<n;i++)add(P.x,P.y-12,up+(i-(n-1)/2)*.5,8.5,1.8+st*.3,{k:'gear',r:rk>=3?6.5:5.5,dec:.955,boomer:38,hs:1,pal:'normal'})}},
  twister(add,c){const{st,up,rk,v}=c,n=[1,2,2][st]+(rk>=2?1:0);for(let i=0;i<n;i++){const s=(i+v)%2?1:-1;add(P.x+s*8,P.y-10,up+s*.25,8,1.1,{k:'drop',r:4,cv:-s*.012})}if(st===2&&v%3===0)add(P.x,P.y-14,up,9,1.4,{k:'star',r:4.5,t:'dragon'})},
  megahorn(add,c){const{up,rk,v}=c;add(P.x,P.y-16,up,14,1.5,{k:'needle',r:5,pierce:3+(rk>=3?2:0),hs:1});if(v%2===0)for(const s of[-1,1])add(P.x+s*12,P.y-8,up+s*.15,10,1.1,{k:'knuckle',r:4.5,t:'fighting'})},
  shadowclaw(add,c){const{up,rk,v}=c;for(const s of[-1,1])add(P.x+s*10,P.y-8,up+s*.18,10,1.15,{k:'shard',r:4,life:30,life0:30,hs:1,pierce:1});if(v%3===0)for(let i=0;i<2+(rk>=2?1:0);i++)add(P.x,P.y-10,up+(i-.5)*.6,6,1.4,{k:'wisp',r:5,home:.08})},
  dualchop(add,c){const{st,up,rk,v}=c,L=rk>=3?28:20;for(const s of[-1,1])add(P.x+s*18,P.y-4,up+s*.35,10,1.5+st*.2,{k:'crescent',r:5+st,life:L,life0:L,hs:1,pierce:2,cv:-s*.03});if(st>0&&v%2===0)add(P.x,P.y-12,up,11,1.2,{k:'star',r:4})},
- ironblades(add,c){const{st,up,rk,v}=c,n=[2,3,4][st]+(rk>=2?1:0)+(rk>=4?1:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.16,10,.95,{k:'shard',r:4,t:i%2&&st>0?'steel':'dark',pierce:rk>=3?1:0})},
+ ironblades(add,c){const{st,up,rk,v}=c,n=[2,3,4][st]+(rk>=2?1:0)+(rk>=4?1:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.16,10,.95,{k:'shard',r:4,t:i%2&&st>0?'steel':'dark',pierce:rk>=3?1:0});if(st===2&&v%5===0)add(P.x,P.y-16,up,9,3.2,{k:'crescent',r:9,pierce:4,hs:1,t:'dark',home:.03})},
  bravewing(add,c){const{st,up,rk,v}=c,n=[2,3,3][st]+(rk>=2?1:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.22,11,1,{k:'crescent',r:4,pierce:rk>=4?1:0})},
  dragondarts(add,c){const{st,up,rk,v}=c,n=[1,2,2][st]+(rk>=2?1:0);for(let i=0;i<n;i++)add(P.x+(i-(n-1)/2)*12,P.y-10,up+(i-(n-1)/2)*.4,11,1.2,{k:'needle',r:4,home:.12+(rk>=3?.04:0),pal:'dragon'})},
  flamecharge(add,c){const{st,up,rk,v}=c,sw=Math.sin(v*.25)*.3,n=[2,3,4][st]+(rk>=2?1:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+sw+(i-(n-1)/2)*.2,11,.95,{k:i%2?'flame':'crescent',r:4,t:i%2&&st>0?'fire':'flying'})},
@@ -3629,11 +3814,11 @@ const PAT={
  sacredfire(add,c){const{up,rk,v}=c,n=5+(rk>=2?2:0),cs=['fire','electric','grass','water','psychic','fairy','dragon'];for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.16,9,1.1,{k:'flame',r:4.5,pal:cs[(i+v)%cs.length]});if(v%3===0)for(const s of[-1,1])add(P.x+s*14,P.y-6,up+s*.6,6,1.6,{k:'flame',r:5.5,home:.08})},
  aurorawater(add,c){const{up,rk,v}=c;for(let k=0;k<3+(rk>=2?1:0);k++)add(P.x,P.y-12,up,9,1.1,{k:'drop',r:4,wave:{x0:P.x,amp:20,f:.18,ph:v*.5+k*2.094},life:60,life0:60,pierce:1});if(v%3===0)add(P.x,P.y-14,up,12,1.6,{k:'diamond',r:4.5,pal:'ice',pierce:2})},
  mistball(add,c){const{up,rk,v}=c;add(P.x,P.y-10,up,11,.8,{k:'diamond',r:3});if(v%2===0){const n=2+(rk>=2?1:0);for(let i=0;i<n;i++)add(P.x,P.y-12,up+(i-(n-1)/2)*.7,5,2.2,{k:'aura',r:7,home:.1,pop:32,pal:'fairy'})}},
- lusterpurge(add,c){const{up,rk,v}=c;add(P.x,P.y-16,up,16,1.6,{k:'beam',r:5,hs:1});if(v%2===0)for(const s of[-1,1])add(P.x+s*14,P.y-10,up+s*.08,15,1.1,{k:'needle',r:3.5,pierce:3,hs:1})},
+ lusterpurge(add,c){const{up,rk,v}=c;add(P.x,P.y-16,up,16,1.6,{k:'beam',r:5,hs:1,pb:20,pbm:1.7});if(v%2===0)for(const s of[-1,1])add(P.x+s*14,P.y-10,up+s*.08,15,1.1,{k:'needle',r:3.5,pierce:3,hs:1,pb:20,pbm:1.7})},
  roaroftime(add,c){const{up,rk,v}=c;add(P.x,P.y-12,up,10,1,{k:'gear',r:4});if(v%(rk>=2?2:3)===0)add(P.x,P.y-14,up,5,2.2,{k:'ring',rad:6,rmax:34+(rk>=3?12:0),grow:1.1,hs:1,pal:'steel'})},
- spacialrend(add,c){const{up,rk,v}=c,s=v%2?1:-1;for(let k=0;k<2+(rk>=2?1:0);k++)add(P.x-s*(20+k*8),P.y-6,up+s*(.35+k*.1),11,1.3,{k:'crescent',r:5,pierce:2,hs:1,pal:'fairy'})},
+ spacialrend(add,c){const{up,rk,v}=c,s=v%2?1:-1;for(let k=0;k<2+(rk>=2?1:0);k++)add(P.x-s*(20+k*8),P.y-6,up+s*(.05+k*.025),11,1.3,{k:'crescent',r:5,pierce:2,hs:1,pal:'fairy',home:.035})},
  m_latias(add,c){const{up,v}=c;for(let i=0;i<3;i++)add(P.x,P.y-12,up+(i-1)*.6,6,2,{k:'aura',r:8,home:.11,pop:40,pal:'fairy'});add(P.x,P.y-10,up,12,1,{k:'diamond',r:3.5})},
- m_latios(add,c){const{up,v}=c;add(P.x,P.y-16,up,17,2,{k:'beam',r:7,hs:1});for(const s of[-1,1])add(P.x+s*16,P.y-10,up+s*.1,16,1.3,{k:'beam',r:4,hs:1})},
+ m_latios(add,c){const{up,v}=c;add(P.x,P.y-16,up,17,2,{k:'beam',r:7,hs:1,pb:20,pbm:1.7});for(const s of[-1,1])add(P.x+s*16,P.y-10,up+s*.1,16,1.3,{k:'beam',r:4,hs:1,pb:20,pbm:1.7})},
  // ----- wave 3 roster patterns -----
  hex(add,c){const{st,up,rk,v}=c,n=[1,2,3][st]+(rk>=2?1:0)+(rk>=4?1:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.28,6.5,1.1,{k:'wisp',r:rk>=3?5:4,hs:1,pierce:9,wob:i*2,life:70})},
  soulfire(add,c){const{st,up,rk,v}=c,n=[1,2,2][st]+(rk>=1?1:0)+(rk>=3?1:0);for(let i=0;i<n;i++){const a=v*.7+i*6.2832/n;add(P.x+Math.cos(a)*20,P.y+Math.sin(a)*16,up,6,1.15,{k:'flame',r:4,home:.05+(rk>=2?.03:0)})}},
@@ -3650,11 +3835,11 @@ const PAT={
  scissor(add,c){const{st,up,rk,v}=c;for(const s of[-1,1])add(P.x+s*22,P.y-4,up+s*.28,10,1.4,{k:'crescent',r:4.5,hs:1,pierce:rk>=2?3:1});if(st>0&&v%2===0)for(const s of[-1,1])add(P.x+s*10,P.y-8,up+s*.12,11,1,{k:'crescent',r:4});if(rk>=4)add(P.x,P.y-12,up,12,1.4,{k:'needle',r:3.5,pierce:2})},
  scales(add,c){const{st,up,rk,v}=c;if(P.stage>=1){if(v%3===0){const n=6+(rk>=3?2:0);for(let i=0;i<n;i++)add(P.x,P.y-8,up+(i-(n-1)/2)*.42,6,1.5,{k:'flame',r:5,t:'fire',home:.09+(rk>=2?.03:0)})}for(const s of[-1,1])add(P.x+s*10,P.y-10,up+s*.08,11,.8,{k:'needle',r:3,t:'bug'});if(rk>=1&&v%2===0)add(P.x,P.y-12,up,11,.8,{k:'needle',r:3,t:'bug'})}
    else{const n=[2,3,3][st]+(rk>=2?1:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.14,9,1,{k:'needle',r:3,t:'bug'});if(v%3===0)for(const s of[-1,1])add(P.x+s*8,P.y-6,up+s*.4,5.5,1.2,{k:'flame',r:4,t:'fire',home:.07})}},
- gale(add,c){const{st,up,rk,v}=c,n=[3,4,5][st]+(rk>=2?1:0),sw=Math.sin(v*.2)*.35;for(let i=0;i<n;i++)add(P.x,P.y-10,up+sw+(i-(n-1)/2)*.18,10,.9,{k:'crescent',r:rk>=3?4.5:3.5,pierce:rk>=4?1:0})},
+ gale(add,c){const{st,up,rk,v}=c,n=[3,4,5][st]+(rk>=2?1:0),sw=Math.sin(v*.2)*.15;for(let i=0;i<n;i++)add(P.x,P.y-10,up+sw+(i-(n-1)/2)*.14,10.5,.9,{k:'crescent',r:rk>=3?4.5:3.5,pierce:rk>=4?1:0});if(rk>=4&&v%2===0)for(const s of[-1,1])add(P.x+s*18,P.y-6,up-s*.04,11,1.1,{k:'crescent',r:4.5,home:.04});if(rk>=6&&v%3===0)add(P.x,P.y-14,up,12,2.2,{k:'crescent',r:7,pierce:3,hs:1})},
  frostwing(add,c){const{up,rk,v}=c,n=5+(rk>=1?1:0)+(rk>=3?2:0);for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.14,10,1,{k:'shard',r:3.5,pierce:rk>=2?1:0});if(v%3===0)add(P.x,P.y-14,up,6,2.4,{k:'flake',r:6,pierce:3,hs:1})},
  thunderwing(add,c){const{up,rk,v}=c;for(const s of[-1,1])add(P.x+s*10,P.y-10,up+s*.1,12,1.1,{k:'spark',r:3.5,chain:2+(rk>=2?1:0)});if(v%2===0)for(let i=0;i<3+(rk>=3?2:0);i++)add(P.x,P.y-10,up+(i-1)*.35,11,.8,{k:'spark',r:3})},
  firewing(add,c){const{up,rk,v}=c;for(let k=0;k<2+(rk>=2?1:0);k++)add(P.x,P.y-12,up,8,1.3,{k:'flame',r:5,wave:{x0:P.x,amp:24,f:.2,ph:v*.4+k*3.14},life:55,life0:55,pierce:1});if(v%3===0)for(const s of[-1,1])add(P.x+s*14,P.y-6,up+s*.45,8,1.1,{k:'flame',r:4})},
- prismlaser(add,c){const{up,rk,v}=c,PC=['#ff6a6a','#ffd04a','#7bff7b','#5ab4ff','#c07bff'];if(v%2===0)add(P.x,P.y-14,up,14,1.5,{k:'beam',r:3.5,pierce:3,pal:'gold',t:'psychic'});if(v%3===0){const n=3+(rk>=2?2:0);for(let i=0;i<n;i++)add(P.x,P.y-12,up+(i-(n-1)/2)*.14,11,1,{k:'diamond',r:4,col:PC[i%5],t:'psychic'})}if(rk>=4&&v%9===0)add(P.x,P.y-16,up,9,3,{k:'aura',r:12,pierce:6,hs:1,pal:'gold',t:'psychic'})},
+ prismlaser(add,c){const{up,rk,v}=c,PC=['#ff6a6a','#ffd04a','#7bff7b','#5ab4ff','#c07bff'];if(v%2===0)add(P.x,P.y-14,up,14,1.5,{k:'beam',r:3.5,pierce:3,pal:'gold',t:'psychic'});if(v%3===0){const n=3+(rk>=2?2:0);for(let i=0;i<n;i++)add(P.x,P.y-12,up+(i-(n-1)/2)*.14,11,1,{k:'diamond',r:4,col:PC[i%5],t:'psychic',home:.05})}if(rk>=4&&v%9===0)add(P.x,P.y-16,up,9,3,{k:'aura',r:12,pierce:6,hs:1,pal:'gold',t:'psychic'})},
  m_ultra(add,c){const{up,v}=c;PAT.prismlaser(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)for(const s of[-1,1])add(P.x+s*26,P.y-4,up+s*.06,14,1.3,{k:'beam',r:3.5,pierce:3,pal:'gold',t:'dragon'});if(v%5===0)for(const s of[-1,1])add(P.x+s*16,P.y-8,up+s*.5,7,1.6,{k:'star',r:5,home:.1,pal:'gold',t:'psychic'})},
  m_whitek(add,c){const{up,v}=c;PAT.glaciate(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1){const sw=Math.sin(v*.25)*.35;for(const s of[-1,1])add(P.x+s*12,P.y-8,up+s*sw,11,1.3,{k:'flame',r:5,pal:'flying',t:'fire'})}if(v%7===0)add(P.x,P.y-16,up,8,4,{k:'aura',r:15,pierce:8,hs:1,pal:'flying',t:'fire'})},
  m_blackk(add,c){const{up,v}=c;PAT.glaciate(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)for(const s of[-1,1])add(P.x+s*22,P.y-6,up,14,1.3,{k:'beam',r:3.5,pierce:3,t:'electric'});if(v%5===0)for(let i=0;i<3;i++)add(P.x,P.y-12,up+(i-1)*.3,10,1.4,{k:'spark',r:5,chain:1,t:'electric'})},
@@ -3665,7 +3850,7 @@ const PAT={
  m_eternamax(add,c){const{up,v}=c;PAT.dmaxcannon(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)for(const s of[-1,1])add(P.x+s*34,P.y,up,13,1.4,{k:'beam',r:4,pierce:3,pal:'poison',t:'dragon'});if(v%5===0)RH.ring(add,8,7,1.2,{k:'star',r:5,pal:'poison',t:'poison'},v*.3);if(v%9===0)add(P.x,P.y-20,up,9,5,{k:'aura',r:18,pierce:12,hs:1,pal:'fairy',t:'dragon'})},
  precipice(add,c){const{up,rk,v}=c,n=3+(rk>=2?1:0);if(v%2===0)for(let i=0;i<n;i++)add(P.x,P.y-10,up+(i-(n-1)/2)*.16,11,1.15,{k:'needle',r:5,pierce:2,pal:'rock',t:'ground'});if(v%5===0)for(const s of[-1,1])add(P.x+s*18,P.y-4,up+s*.3,8,1.6,{k:'rock',r:6,pierce:1,t:'ground'});if(rk>=4&&v%9===0)add(P.x,P.y-14,up,9,3,{k:'shard',r:10,pierce:4,hs:1,pal:'rock'})},
  m_pgroudon(add,c){const{up,v}=c;PAT.precipice(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%3===0)RH.fan(add,4,.35,10,1.2,{k:'flame',r:5,t:'fire'});if(v%8===0)for(const s of[-1,1])add(P.x+s*30,P.y-8,up,7,3.2,{k:'needle',r:9,pierce:5,hs:1,pal:'fire',t:'fire'})},
- originpulse(add,c){const{up,rk,v}=c,a=Math.sin(v*.2)*(.3+(rk>=2?.1:0));if(v%2===0){add(P.x-8,P.y-10,up+a,11,1.1,{k:'bubble',r:5,pierce:1});add(P.x+8,P.y-10,up-a,11,1.1,{k:'bubble',r:5,pierce:1})}if(v%6===0)add(P.x,P.y-12,up,7,2,{k:'ring',rad:6,rmax:34+(rk>=3?10:0),grow:.9,pierce:4,hs:1,t:'water'})},
+ originpulse(add,c){const{up,rk,v}=c,a=Math.sin(v*.2)*(.1+(rk>=2?.04:0));if(v%2===0){add(P.x-8,P.y-10,up+a,12,1.1,{k:'bubble',r:5,pierce:1,home:.04});add(P.x+8,P.y-10,up-a,12,1.1,{k:'bubble',r:5,pierce:1,home:.04})}if(v%6===0)add(P.x,P.y-12,up,7,2,{k:'ring',rad:6,rmax:34+(rk>=3?10:0),grow:.9,pierce:4,hs:1,t:'water'})},
  m_pkyogre(add,c){const{up,v}=c;PAT.originpulse(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%2===1)RH.fan(add,5,.12,12,1,{k:'beam',r:3.5,t:'water'});if(v%7===0)RH.rise(add,6,2,{k:'bubble',r:8,pierce:2,t:'water'})},
  m_origin(add,c){const{up,v}=c;PAT.distortion(add,Object.assign({},c,{rk:Math.max(c.rk,4)}));if(v%3===0)for(const s of[-1,1])add(P.x+s*22,P.y-6,up+s*.25,7,1.3,{k:'wisp',r:5,home:.1,pal:'ghost'});if(v%6===0)add(P.x,P.y-16,up,10,3,{k:'crescent',r:9,pierce:4,hs:1,pal:'ghost'})},
  distortion(add,c){const{up,rk,v}=c,s=v%2?1:-1;for(let k=0;k<2+(rk>=2?1:0);k++)add(P.x+s*10,P.y-10,up-s*(.35+k*.15),9,1.3,{k:'wisp',r:4.5,cv:s*.018,pierce:2,hs:1});if(rk>=4&&v%3===0)add(P.x,P.y-14,up,12,2,{k:'needle',r:4,pierce:9,hs:1})},
@@ -3691,7 +3876,7 @@ const PAT={
  m_seeds(add,c){const{up,v,foc}=c,cone=foc?.04:.12;for(let i=0;i<6;i++)add(P.x+rnd(-6,6),P.y-12,up+rnd(-cone,cone),15,.75,{r:2});if(v%2===0)for(const s of[-1,1])add(P.x+s*16,P.y-6,up+s*.12,10,1.4,{k:'leaf',r:5,pierce:2})},
  m_psy(add,c){const{up,v}=c;for(let i=0;i<4;i++)add(P.x,P.y-10,up+(i-1.5)*.4,8,1.1,{k:'diamond',r:4,home:.12});if(v%2===0)add(P.x,P.y-14,up,13,1.6,{k:'needle',r:3.5,pierce:3})},
  m_rock(add,c){const{up,v}=c;if(v%2===0)for(const s of[-1,0,1])add(P.x+s*12,P.y-12,up+s*.08,9,2.6,{k:'rock',r:6.5,pierce:2});for(let i=0;i<3;i++)add(P.x+rnd(-8,8),P.y-10,up+rnd(-.18,.18),11,.7,{k:'rock',r:2.5})},
- m_aura(add,c){const{up,v}=c;for(const s of[-1,0,1])add(P.x+s*8,P.y-12,up+s*.05,12,1.1,{r:3.5,life:30,life0:30});if(v%3===0)for(const s of[-1,1])add(P.x+s*14,P.y-6,up+s*.3,6,2.6,{k:'aura',r:7,home:.1})},
+ m_aura(add,c){const{up,v}=c;for(const s of[-1,0,1])add(P.x+s*8,P.y-12,up+s*.05,12.5,1.3,{r:3.5,life:55,life0:55});if(v%2===0)for(const s of[-1,0,1])add(P.x+s*14,P.y-6,up+s*.3,7,2.6,{k:'aura',r:7,home:.11});if(v%6===0)add(P.x,P.y-18,up,8,6,{k:'aura',r:13,pierce:5,hs:1,home:.05})},
  m_mewtwo(add,c){const{up,v}=c;for(let i=0;i<6;i++)add(P.x,P.y-12,up+(i-2.5)*.22,10,1.05,{k:'diamond',r:4.5,pierce:1});if(v%2===0)add(P.x,P.y-12,up,7,1.4,{k:'diamond',r:5,home:.1})},
  m_ray(add,c){const{up,v}=c,sw=Math.sin(v*.15)*.5;for(let i=0;i<7;i++)add(P.x,P.y-12,up+sw+(i-3)*.12,13,1.05,{r:4,pierce:2});if(v%2===0)for(const s of[-1,1])add(P.x+s*16,P.y,up-s*sw*.5,12,1,{k:'crescent',r:4.5,pierce:2})},
  m_steel(add,c){const{up,v}=c;for(const s of[-1,1])for(let k=0;k<2;k++)add(P.x+s*(10+k*10),P.y-8,up+s*(.1+k*.2),11,1.2,{k:'crescent',r:4.5,pierce:3,pal:'gold'});add(P.x,P.y-14,up,14,1,{k:'needle',r:3,pierce:2,pal:'gold'});if(v%3===0)add(P.x,P.y-10,up,8,1.6,{k:'gear',r:5,pierce:2,pal:'gold'})},
@@ -3768,7 +3953,7 @@ function boomAt(s){s.done=1;for(const o of enemies)if((o.x-s.x)**2+(o.y-s.y)**2<
 function playerShoot(){
   P.fire-=1+.08*U('rate');if(P.fire>0)return;{const rk=rank();P.fire+=5-.35*Math.min(rk,4)-.11*Math.max(0,rk-4)}P.vol++;sfx('shoot');
   const m=lvPow()*powOf()*(MG()?1.3:1),t=P.s.type;
-  const cr=.04*U('crit'),add=(x,y,a,sp,dmg,o={})=>{if(o.home||o.k==='homing')dmg*=.85;const q=Object.assign({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,d:dmg*m*(cr&&Math.random()<cr?2:1),t,pierce:0,r:3,k:'orb',age:0},o);if(q.hs)q.hitSet=new Set();if(q.wob!==undefined)q.wph=q.wob;shots.push(q)};
+  const cr=.04*U('crit')+(P.s.critC&&P.stage===lastStage()?P.s.critC:0),DK=(P.s.dk||1)*(P.s.galeW&&P.stage===lastStage()&&P.hp>=maxHP()?1.6:1)*(P.s.key==='pawniard'&&P.stage===2?1+SOV(P.bossK||0):1),RK2=P.s.rangeK||1,add=(x,y,a,sp,dmg,o={})=>{if(o.home||o.k==='homing')dmg*=.85;const q=Object.assign({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,d:dmg*m*DK*(cr&&Math.random()<cr?2:1),t,pierce:0,r:3,k:'orb',age:0},o);if(RK2!==1){if(q.life)q.life=Math.round(q.life*RK2);if(q.life0)q.life0=Math.round(q.life0*RK2);if(q.boomer)q.boomer=Math.round(q.boomer*RK2);if(q.boom)q.boom=Math.round(q.boom*RK2);if(q.dec)q.dec=1-(1-q.dec)/RK2;if(q.orbit)q.orbit=Object.assign({},q.orbit,{r:q.orbit.r*RK2})}if(q.pierce&&!q.hs&&q.k!=='bleaf')q.hs=1;if(P.s.pbK&&!q.pb){q.pb=P.s.pbF||20;q.pbm=P.s.pbK}if(q.hs)q.hitSet=new Set();if(q.wob!==undefined)q.wph=q.wob;shots.push(q)};
   const rk=rank(),ex=Math.max(0,rk-4);
   // ranks 5-10 (Lv 70+): every shot grows, pierces more, and wing shots join in
   const addX=ex?(x,y,a,sp,dmg,o={})=>{o=Object.assign({},o);if(o.k!=='ring'&&!o.orbit){o.r=(o.r||3)*(1+.04*ex);o.pierce=(o.pierce||0)+Math.floor(ex/2);if(o.pierce&&!o.hs&&o.k!=='bleaf')o.hs=1}add(x,y,a,sp,dmg*(1+.05*ex),o)}:add;
@@ -3864,6 +4049,7 @@ function kill(e){
   if(e.boss&&e.d.cards)cardEnd(e);
   megaCharge(e.boss?25:3);
   sfx(e.boss?'bossdie':'die');
+  if(!e.boss&&e.d.p&&e.d.p.pool)lavaPool(e.x,e.y,20,30,130,e.d.p.pool==='poison'?1:0);
   if(e.kind==='drifloon'||e.kind==='voltorb'||(e.d.p&&e.d.p.burst)){curE=e;ring(e,10,1.3,rnd(0,1),{col:'#c07bff',r:3.5});curE=null}
   burst(e.x,e.y,'#fff',e.boss?60:14,e.boss?6:3);
   const xp=e.boss?40*(e.d.xpm||1):e.d.xp;score+=xp*100*(e.boss?5:1);
@@ -3875,14 +4061,14 @@ function kill(e){
   else if(r<(tough?.16:.05))gems.push({x:e.x,y:e.y,vx:0,vy:-1.5,bombi:1});
   if(e.boss&&e.d.master){P.masK=(P.masK||0)+1;gems.push({x:e.x+20,y:e.y,vx:.5,vy:-2,candy:1},{x:e.x,y:e.y,vx:0,vy:-2.5,bombi:1});pop(W/2,200,'MASTER defeated! +800 coins','#ff8ab0',140,10)}
   if(e.boss&&e.d.legend){P.legK=(P.legK||0)+1;for(let i=0;i<30;i++)gems.push({x:e.x+rnd(-20,20),y:e.y+rnd(-20,20),vx:rnd(-1.5,1.5),vy:rnd(-3,-.5),v:2});gems.push({x:e.x,y:e.y,vx:0,vy:-2,candy:1},{x:e.x-20,y:e.y,vx:-.5,vy:-2,heal:1,big:1});pop(W/2,180,'+300 bonus coins!','#ffe08a',120,9)}
-  if(e.boss){P.bossK++;dir.bossOnly=false;clearBullets();warns.length=0;webs.length=0;boss=null;shake=20;pop(W/2,150,'Wild '+e.d.name+' fainted!','#fff',120,10);
+  if(e.boss){P.bossK++;dir.bossOnly=false;clearBullets();warns.length=0;webs.length=0;boss=null;shake=20;pop(W/2,150,'Wild '+e.d.name+' fainted!','#fff',120,10);if(P.s.key==='pawniard'&&P.stage===2&&SOV(P.bossK)>SOV(P.bossK-1))pop(P.x,P.y-40,'Supreme Overlord! +'+Math.round(SOV(P.bossK)*100)+'%','#c8a0ff',110,8);
     gems.push({x:e.x,y:e.y,vx:0,vy:-2,v:0,candy:1});
     dir.bossAt=dir.t+Math.round(rnd(15,35)*60);dir.warn=0;dir.next=200;setTimeout0(150,nextArea);}
 }
 function addXP(n){
   P.xp+=n*(1+.15*U('xp'));
   while(P.xp>=need(P.lv)){
-    P.xp-=need(P.lv);sfx('coin');if(MEGA[P.s.key]&&P.lv+1===megaLv(P.s)&&P.stage===lastStage()){load(MEGA[P.s.key].id);pop(P.x,P.y-56,(FORMU[P.s.key]?FORMU[P.s.key].full:P.s.key==='eternatus'?'Eternamax':P.s.key==='kyurem'?MEGA.kyurem.name:'Mega Evolution')+' unlocked!','#ffd27a',90,8)}{const o=maxHP(),r0=rank();P.lv++;P.hp+=maxHP()-o;if(rank()>r0)pop(P.x,P.y-44,'Moves powered up! Rank '+rank(),'#7bffb0',70,8)}pop(P.x,P.y-28,'Lv '+P.lv+'!','#ffe27a',45,8);
+    P.xp-=need(P.lv);sfx('coin');if(P.s.key==='regigigas'&&P.lv+1===50){pop(W/2,H*.3,'Slow Start wore off!','#ffe08a',160,11);pop(W/2,H*.3+22,'Regigigas is at full power!','#ffffff',160,8);shake=16}if(MEGA[P.s.key]&&P.lv+1===megaLv(P.s)&&P.stage===lastStage()){load(MEGA[P.s.key].id);pop(P.x,P.y-56,(FORMU[P.s.key]?FORMU[P.s.key].full:P.s.key==='eternatus'?'Eternamax':P.s.key==='kyurem'?MEGA.kyurem.name:'Mega Evolution')+' unlocked!','#ffd27a',90,8)}{const o=maxHP(),r0=rank();P.lv++;P.hp+=maxHP()-o;if(rank()>r0)pop(P.x,P.y-44,'Moves powered up! Rank '+rank(),'#7bffb0',70,8)}pop(P.x,P.y-28,'Lv '+P.lv+'!','#ffe27a',45,8);
     if(P.stage<lastStage()&&P.lv>=P.s.evo[P.stage]&&!evo){evo={t:0,from:sid(),to:P.s.ids[P.stage+1],name:pname(),toName:P.s.names[P.stage+1]};state='evolve';clearBullets()}
   }
 }
@@ -3891,7 +4077,7 @@ function hurtPlayer(dmg,ty){
   if(boss)boss.cardHit=1;
   if(P.inv>0||P.dead||DBG.god)return;
   if(P.shield>0){P.shield--;P.inv=45;burst(P.x,P.y,'#ffffff',16,3);pop(P.x,P.y-30,P.shield?'Blocked! ('+P.shield+' left)':'Guard broke!','#ffffff',45,8);return}
-  const m=effIn(ty,MG()?MG().def:P.s.def[P.stage]),d=Math.max(1,Math.round(dmg*m*(MG()?1-MG().dr:1)*(1-.04*U('guard'))));
+  const m=effIn(ty,MG()?MG().def:P.s.def[P.stage]),d=Math.max(1,Math.round(dmg*m*(MG()?1-MG().dr:1)*(1-.04*U('guard'))*(SSL()?2:1)*(P.s.bulk&&P.stage===lastStage()?1-P.s.bulk:1)));
   if(P.adrT>0){P.adrT=0;sfx('adrloss');pop(P.x,P.y-44,'Adrenaline broken!','#ff8f8f',50,8)}
   // while charging: first hit drains half the bar; another hit within 30s empties it and locks charging for 5s
   else if(frame-(P.adrHit??-1e9)<1800){if(P.adr>0||!P.adrCD){pop(P.x,P.y-44,'Adrenaline depleted!','#ff8f8f',50,8);if(P.adr>0)sfx('adrloss')}P.adr=0;P.adrCD=300;P.adrHit=frame}
@@ -3992,6 +4178,8 @@ function bomb(){
    case 'g_fusionflare':f.dur=100;clearBullets();shake=16;for(let i=0;i<5;i++)ps({k:'aura',x:W*(i+.5)/5,y:H+20,vx:0,vy:-7,d:4*m,r:22,pierce:99,hitSet:new Set(),pal:'flying',t:'fire'});for(let i=0;i<20;i++){const a=i/20*6.2832;ps({k:'flame',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.8*m,r:7,pierce:2,t:'fire'})}break;
    case 'g_fusionbolt':f.k='beam';f.dur=100;f.w=52;clearBullets();shake=18;for(let i=0;i<18;i++){const a=i/18*6.2832;ps({k:'spark',x:P.x,y:P.y,vx:Math.cos(a)*6,vy:Math.sin(a)*6,d:1.8*m,r:6,pierce:2,chain:1,t:'electric'})}break;
    case 'g_glaciate':f.dur=100;clearBullets();iceF=0;for(let i=0;i<12;i++){const x=W*(i+.5)/12;setTimeout0(i*2,()=>{for(let k=0;k<3;k++)ps({k:'shard',x:x+rnd(-6,6),y:H+10+k*22,vx:0,vy:-11,d:2.8*m,r:9,pierce:99,hitSet:new Set(),t:'ice'})})}for(let i=0;i<16;i++){const a=i/16*6.2832;ps({k:'flake',x:P.x,y:P.y,vx:Math.cos(a)*4.5,vy:Math.sin(a)*4.5,d:1.8*m,r:7,pierce:2,t:'ice'})}break;
+   case 'g_hfury':f.dur=90;clearBullets();for(const e of enemies.filter(e=>e.y>0).slice(0,6)){for(let i=0;i<8;i++){const a=i/8*6.2832,x=e.x+Math.cos(a)*90,y=e.y+Math.sin(a)*90;setTimeout0(i*3,()=>{burst(x,y,'#ffd04a',8,2);ps({k:'knuckle',x,y,vx:-Math.cos(a)*7,vy:-Math.sin(a)*7,d:2.6*m,r:9,pierce:2,hitSet:new Set(),t:'ghost'})})}}for(let i=0;i<12;i++){const a=i/12*6.2832;ps({k:'orb',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.6*m,r:6,home:.1,pierce:1,t:'psychic'})}break;
+   case 'g_crushgrip':f.dur=80;clearBullets();shake=22;for(const e of enemies.filter(e=>e.y>0).slice(0,6))for(const s of[-1,1])ps({k:'knuckle',x:e.x+s*120,y:e.y,vx:-s*8,vy:0,d:4.5*m,r:16,pierce:99,hitSet:new Set(),t:'normal'});for(let i=0;i<14;i++){const a=i/14*6.2832;ps({k:'rock',x:P.x,y:P.y,vx:Math.cos(a)*6,vy:Math.sin(a)*6,d:1.8*m,r:7,pierce:1,t:'ground'})}break;
    case 'g_judgment':f.dur=100;clearBullets();{const TT=['fire','water','electric','grass','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy','normal'];for(let i=0;i<18;i++){const t=TT[i],x=W*(i+.5)/18;setTimeout0(i*3,()=>ps(Object.assign({x,y:-10,vx:0,vy:10,d:3.2*m,pierce:99,hitSet:new Set(),t},SEC[t],{r:9})))}for(let i=0;i<24;i++){const a=i/24*6.2832;ps({k:'ring',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.8*m,rad:5,rmax:20,grow:.4,pierce:3,t:'normal'})}}break;
    case 'g_vcreate':f.dur=80;clearBullets();shake=16;for(let i=0;i<14;i++)for(const s of[-1,1])setTimeout0(i*2,()=>ps({k:'flame',x:P.x+s*i*16,y:P.y-10-i*6,vx:0,vy:-12,d:3.2*m,r:10,pierce:99,hitSet:new Set(),t:'fire'}));for(let i=0;i<10;i++)ps({k:'star',x:P.x,y:P.y,vx:Math.cos(i*.628)*6,vy:Math.sin(i*.628)*6,d:2*m,r:7,home:.1,pierce:2,pal:'gold',t:'psychic'});break;
    case 'g_eternabeam':f.k='beam';f.dur=120;f.w=MG()?64:46;clearBullets();shake=24;for(let i=0;i<16;i++){const a=i/16*6.2832;ps({k:'star',x:P.x,y:P.y,vx:Math.cos(a)*5,vy:Math.sin(a)*5,d:1.8*m,r:6,pierce:2,pal:'poison',t:'poison'})}break;
@@ -4051,15 +4239,16 @@ function bomb(){
    case 'g_trick':f.dur=60;clearBullets();for(const e of enemies.filter(e=>e.y>0).slice(0,10))ps({k:'leaf',x:e.x,y:e.y-1,vx:0,vy:.1,d:3*m,r:6,petal:true,pop:50,life:6});break;
    case 'g_torch':f.dur=90;clearBullets();for(let i=0;i<4;i++)ps({k:'flame',x:P.x,y:P.y,vx:0,vy:-6,d:2.4*m,r:9,wave:{x0:P.x,amp:60+i*25,f:.08,ph:i*1.57},pierce:99,hitSet:new Set(),life:120});break;
    case 'g_dance':f.dur=80;clearBullets();for(let w=0;w<4;w++)setTimeout0(w*10,()=>{const s=w%2?1:-1;for(let i=0;i<12;i++)ps({k:'drop',x:s<0?0:W,y:H*(i+.5)/12,vx:s<0?9:-9,vy:0,d:1.8*m,r:5,pierce:2})});break;
-   case 'decoy':f.dur=300;DECOY={x:P.x,y:P.y};for(let i=ebul.length-1;i>=0;i--)if((ebul[i].x-P.x)**2+(ebul[i].y-P.y)**2<100*100)burnB(i);break;
+   case 'decoy':f.dur=300;DECOY={x:P.x,y:P.y};for(let i=ebul.length-1;i>=0;i--)if((ebul[i].x-P.x)**2+(ebul[i].y-P.y)**2<170*170)burnB(i);f.m=m;break;
   }
   {const rk=Math.min(rank(),6);if(rk){if(f.dur>40)f.dur=Math.round(f.dur*(1+.1*rk));if(f.w)f.w*=1+.1*rk;if(f.R)f.R*=1+.1*rk}}
-  P.bombT=f.dur;bombFx=f;
+  f.bw=Math.max(30,Math.min(120,f.dur));f.bd=150*m*Math.min(1.5,Math.max(.8,P.s.dk||1))/f.bw;P.bombT=f.dur;bombFx=f;
   if(k==='splash')pop(W/2,H/2,'Splash! ...But nothing happened!','#bfe6ff',90,9);else pop(W/2,H/2,name+'!',P.s.col,80,14);
 }
 function burnB(i){const b=ebul[i];score+=10;parts.push({x:b.x,y:b.y,vx:0,vy:-.6,life:18,max:18,col:b.col,r:2});ebul.splice(i,1)}
 function bombStep(){
   const f=bombFx;if(!f)return;f.t++;
+  if(f.bd&&f.t<=f.bw)for(const e of enemies)if((e.boss||e.link)&&e.y>-20){damage(e,f.bd,P.s.type,true);if(f.t%6===0)burst(e.x+rnd(-e.r,e.r),e.y+rnd(-e.r,e.r),P.s.col,3,2)}
   if(webs.length&&f.k!=='splash'&&f.k!=='freeze'){for(const w of webs)burst(w.x,w.y,'#f2f0ff',16,3);webs.length=0}
   const m=lvPow()*powOf()*(MG()?1.8:1)*(1+.15*U('bombpow')),t=P.s.type,hurt=(e,d)=>damage(e,d*m*(e.boss?.5:1),t,true),clr=fn=>{for(let i=ebul.length-1;i>=0;i--)if(fn(ebul[i]))burnB(i)};
   switch(f.k){
@@ -4098,7 +4287,7 @@ function bombStep(){
    case 'quake':if(f.t%16===1){shake=12;for(const e of enemies)if(e.y>0)hurt(e,3);clr(b=>b.y>H*.35);f.pulse=12}if(f.pulse>0)f.pulse--;break;
    case 'vortex':f.r=48+Math.sin(f.t*.1)*8;clr(b=>Math.abs(Math.hypot(b.x-P.x,b.y-P.y)-f.r)<14);for(const e of enemies)if(Math.abs(Math.hypot(e.x-P.x,e.y-P.y)-f.r)<14+e.r)hurt(e,.9);break;
    case 'shells':for(let i=0;i<10;i++){const a=i/10*6.2832+f.t*.15,r=20+f.t*3.2,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;clr(b=>(b.x-x)**2+(b.y-y)**2<196);for(const e of enemies)if(!f.sh[i].has(e)&&(e.x-x)**2+(e.y-y)**2<(14+e.r)**2){f.sh[i].add(e);hurt(e,4)}}break;
-   case 'decoy':if(f.t>=f.dur)DECOY=null;break;
+   case 'decoy':if(f.t>=f.dur)DECOY=null;else if(DECOY&&f.t%7===0){const a=-Math.PI/2+rnd(-.5,.5);shots.push({x:DECOY.x,y:DECOY.y,vx:Math.cos(a)*8,vy:Math.sin(a)*8,d:1.6*(f.m||1),t:P.s.type,pierce:1,r:5,k:'star',home:.12,age:0,hs:1,hitSet:new Set()})}break;
    case 'spikes':f.cols.forEach((cx,j)=>{const fr=H+20-Math.max(0,f.t-j*4)*18;if(f.t-j*4===1){shake=Math.max(shake,5);for(let q=0;q<8;q++)parts.push({x:cx+rnd(-10,10),y:H-4,vx:rnd(-2,2),vy:rnd(-5,-2),life:24,max:24,col:q%2?'#c8a878':'#6a5438',r:3})}clr(b=>Math.abs(b.x-cx)<18&&b.y>fr-10);for(const e of enemies)if(!f.hits[j].has(e)&&Math.abs(e.x-cx)<18+e.r&&e.y>fr-10){f.hits[j].add(e);hurt(e,7);burst(e.x,e.y,'#e0c890',8,3)}});break;
   }
 }
@@ -4117,7 +4306,7 @@ function update(){
   // player
   let dx=(keys.has('arrowright')||keys.has('d'))-(keys.has('arrowleft')||keys.has('a')),dy=(keys.has('arrowdown')||keys.has('s'))-(keys.has('arrowup')||keys.has('w'));
   envTick();
-  {const l=Math.hypot(dx,dy)||1,sp=P.s.speed*kMul()*(isFocus()?.45/FOCUS_SLOW:1),tx=dx/l*sp,ty=dy/l*sp;
+  {const l=Math.hypot(dx,dy)||1,sp=P.s.speed*kMul()*(isFocus()?.45/FOCUS_SLOW:1)*(SSL()?.5:1),tx=dx/l*sp,ty=dy/l*sp;
    if(iceF>0&&!drag){P.ivx=(P.ivx||0)*.95+tx*.05;P.ivy=(P.ivy||0)*.95+ty*.05;P.x=clamp(P.x+P.ivx,8,W-8);P.y=clamp(P.y+P.ivy,ST+56,H-24)}
    else{P.ivx=tx;P.ivy=ty;if(dx||dy){P.x=clamp(P.x+tx,8,W-8);P.y=clamp(P.y+ty,ST+56,H-24)}}}
   if(P.inv>0)P.inv--;
@@ -4166,8 +4355,8 @@ function update(){
       if(e.hit===s||s.skip===e||(s.hitSet&&s.hitSet.has(e)))continue;
       if((e.x-s.x)**2+(e.y-s.y)**2<(e.r+hr)**2){
         if(s.orbit){if(frame-(s.lh||-99)<8)continue;s.lh=frame}
-        damage(e,s.life0?s.d*(.45+.55*s.life/s.life0):s.d,s.t);parts.push({x:s.x,y:s.y,vx:rnd(-1,1),vy:rnd(-1,0),life:10,max:10,col:P.s.col,r:2});
-        if(s.drain&&Math.random()<s.drain&&P.hp<maxHP())P.hp++;
+        damage(e,(s.life0?s.d*(.45+.55*s.life/s.life0):s.d)*(s.pb&&s.age<s.pb?s.pbm:1),s.t);parts.push({x:s.x,y:s.y,vx:rnd(-1,1),vy:rnd(-1,0),life:10,max:10,col:P.s.col,r:2});
+        if(s.drain&&Math.random()<s.drain&&P.hp<maxHP()&&frame-(P.dfr??-99)>=20){P.hp++;P.dfr=frame}
         if(s.chain>0){let tg=null,bd=110*110;for(const o of enemies){if(o===e)continue;const d=(o.x-e.x)**2+(o.y-e.y)**2;if(d<bd){bd=d;tg=o}}
           if(tg){const a=Math.atan2(tg.y-e.y,tg.x-e.x);shots.push({x:e.x,y:e.y,vx:Math.cos(a)*11,vy:Math.sin(a)*11,d:s.d*.85,t:s.t,k:'spark',r:3,chain:s.chain-1,pierce:0,age:0,skip:e})}}
         if(s.split)for(let k=0;k<s.split;k++){const a=k/s.split*6.2832;shots.push({x:e.x,y:e.y,vx:Math.cos(a)*6,vy:Math.sin(a)*6,d:s.d*.3,t:s.t,k:'rock',r:2.5,pierce:0,age:0,skip:e})}
@@ -4259,7 +4448,7 @@ function damage(e,d,t,silent){
   const H0=e.link||e;
   if(immune(e)){if(!silent&&frame%3===0)parts.push({x:e.x+rnd(-e.r,e.r),y:e.y+e.r*.6,vx:rnd(-1,1),vy:rnd(-1.5,-.3),life:10,max:10,col:'#dff4ff',r:2});return}
   if(!silent)sfx('dmg');
-  if(isFocus())d*=FOCUS_DMG;if(P&&P.adrT>0)d*=2.5;d*=1-(H0.dr??H0.d.dr??0);const m=eff(t,e.d.types),dd=Math.min(d*m,Math.max(0,H0.hp));H0.hp-=d*m;e.flash=3;dpsBuf[frame%DPSN]+=dd;if(H0.boss)megaCharge(dd/H0.max*45);
+  if(isFocus())d*=FOCUS_DMG;if(P&&P.adrT>0)d*=2.5;d*=1-(H0.dr??H0.d.dr??0);const m=P&&P.s.mold&&P.stage===lastStage()&&t===P.s.type?Math.max(1,eff(t,e.d.types)):eff(t,e.d.types),dd=Math.min(d*m,Math.max(0,H0.hp));H0.hp-=d*m;e.flash=3;dpsBuf[frame%DPSN]+=dd;if(H0.boss)megaCharge(dd/H0.max*45);
   if(!silent&&!e.told&&m!==1){e.told=1;pop(e.x,e.y-e.r-6,m>1?'Super effective!':'Not very effective...',m>1?'#ffe27a':'#9aa0b8',40,7)}
 }
 function stepFx(){
@@ -4903,7 +5092,7 @@ function drawSelect(){
     txt(o?e.names[0]:'???',x+29,y+46,4.5,o?'#fff':'#84848e','center',54);
   }
   if(own&&canSkip(s)){const two=canSkip2(s),bw=two?47:70;btn(10,442,bw,34,'Play','#e0574a');btn(12+bw,442,bw,34,'Area 6','#c8962a');txt('Lv '+skipLv(s,1),12+bw*1.5,470,4.5,'#fff');if(two){btn(14+bw*2,442,bw,34,'Area 11','#b0303a');txt('Lv '+skipLv(s,2),14+bw*2.5,470,4.5,'#fff')}}else btn(10,442,145,34,'Play',ROSTER[sel]&&own?'#e0574a':'#555',own);
-  btn(165,442,145,34,'Gacha','#3d7fd6');
+  btn(165,442,96,34,'Gacha','#3d7fd6');btn(265,442,45,34,'?','#8a5ad8');txt('Random',287.5,470,4.5,'#fff');
   ctx.restore();
 }
 function drawUpg(){
