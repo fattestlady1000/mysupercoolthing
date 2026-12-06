@@ -82,7 +82,7 @@ addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeo
 addEventListener('gesturestart',e=>e.preventDefault());
 const BASE='https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/sprite/';
 // Walk-Anim frame sizes from each AnimData.xml
-const DIM={'0860':[24,40],'0498':[24,32],'0499':[32,40],'0500':[40,48],'0001':[40,40],'0002':[32,32],'0003':[32,32],'0258':[32,40],'0259':[24,32],'0260':[32,48],'0016':[32,32],'0041':[32,56],'0074':[32,32],'0081':[24,32],'0092':[48,64],'0109':[32,56],'0025':[32,40],'0026':[40,48],'0133':[40,48],'0129':[32,40],'0130':[88,128],'0054':[24,40],'0055':[32,40],'0058':[32,40],'0059':[32,48],'0043':[24,40],'0044':[32,32],'0045':[32,32],'0004':[32,32],'0005':[24,32],'0006':[40,48],'0007':[32,32],'0008':[32,40],'0009':[32,40],'0152':[24,32],'0153':[40,56],'0154':[32,56],'0155':[24,32],'0156':[32,24],'0157':[32,40],'0158':[24,32],'0159':[32,48],'0160':[32,48],'0252':[32,32],'0253':[32,56],'0254':[32,48],'0255':[24,32],'0256':[24,48],'0257':[32,56],'0147':[32,40],'0148':[48,56],'0149':[40,56],'0063':[32,48],'0064':[40,40],'0065':[32,40],'0246':[24,32],'0247':[32,56],'0248':[40,48],'0447':[24,40],'0448':[32,48],'0150':[48,56],'0151':[40,64],'0249':[80,96],'0384':[80,128],'0018':[32,40],'0042':[40,64],'0076':[32,40],'0082':[32,48],'0110':[32,56],'0094':[32,40],'0164':[40,48],'0168':[32,40],'0609':[40,64],'0163':[32,40],'0167':[32,24],'0278':[32,40],'0285':[24,24],'0343':[32,48],'0396':[32,40],'0425':[24,64],'0595':[24,16],'0607':[24,32],'0072':[24,40],'0341':[32,32],'0458':[32,56],'0524':[24,32],'0100':[32,40],'0599':[32,48],'0200':[24,48],'0353':[24,48],'0279':[32,40],'0017':[32,40],'0397':[24,40],'0286':[40,48],'0073':[32,40],'0342':[32,40],'0226':[64,72],'0075':[32,48],'0344':[24,48],'0525':[40,32],'0596':[40,40],'0101':[32,40],'0600':[40,56],'0093':[32,56],'0426':[32,64],'0608':[32,40],'0429':[32,64],'0354':[24,40],'0165':[40,48],'0166':[32,56],'0191':[24,40],'0192':[32,48],'0276':[32,32],'0277':[32,32],'0273':[24,40],'0274':[32,48],'0540':[40,48],'0541':[32,40],'0183':[32,40],'0184':[32,40],'0223':[24,40],'0224':[40,40],'0170':[32,40],'0171':[32,48],'0194':[32,40],'0195':[48,40],'0302':[24,40],'0304':[24,24],'0305':[32,32],'0527':[32,56],'0528':[40,64],'0529':[32,32],'0530':[40,48],'0299':[32,40],'0476':[32,56],'0239':[32,48],'0125':[40,56],'0309':[32,32],'0310':[32,48],'0374':[32,48],'0375':[40,48],'0179':[32,32],'0180':[32,40],'0355':[24,48],'0356':[40,48],'0198':[32,48],'0430':[32,56],'0562':[24,56],'0563':[40,48],'0708':[32,48],'0709':[40,56],'0622':[32,48],'0623':[48,72],'0275':[40,48],'0230':[40,64],'0208':[72,112],'0479':[40,56],'0477':[48,72],'0387':[24,32],'0388':[32,32],'0389':[40,48],'0390':[32,48],'0391':[48,56],'0392':[40,56],'0393':[24,32],'0394':[24,40],'0395':[32,56],'0495':[32,32],'0496':[32,40],'0497':[40,56],'0501':[24,32],'0502':[24,40],'0503':[48,40],'0656':[32,40],'0657':[32,48],'0658':[32,48],'0019':[48,40],'0020':[40,48],'0066':[24,32],'0067':[32,48],'0068':[32,48],'0676':[32,48],'0227':[40,72],'0506':[32,40],'0507':[40,48],'0056':[32,56],'0057':[32,40],'0296':[32,40],'0297':[40,48],'0021':[32,40],'0022':[40,64],'0415':[24,40],'0416':[32,64],'0406':[24,32],'0315':[32,32],'0427':[32,56],'0428':[40,64],'0052':[24,32],'0053':[32,40],'0361':[24,32],'0362':[32,64],'0363':[32,32],'0364':[40,40],'0459':[32,40],'0460':[32,48],'0215':[32,48],'0461':[32,48],'0220':[24,24],'0221':[32,32],'0371':[24,40],'0372':[32,40],'0261':[32,48],'0262':[32,40],'0090':[24,32],'0091':[32,48],'0218':[32,40],'0219':[40,40],'0322':[32,32],'0323':[32,40],'0228':[32,40],'0229':[40,56],'0324':[40,32],'0088':[32,32],'0089':[48,40],'0111':[32,32],'0112':[32,48],'0240':[24,40],'0126':[32,48],'0161':[32,40],'0162':[56,64],'0263':[40,40],'0264':[40,40],'0399':[32,32],'0400':[32,40],'0231':[32,32],'0232':[40,32],'0290':[24,24],'0291':[40,48],'0769':[40,40],'0770':[40,40],'0731':[40,40],'0557':[24,24],'0280':[24,32],'0281':[32,48],'0177':[24,24],'0178':[32,40],'0325':[32,64],'0326':[32,48],'0209':[24,32],'0210':[24,40],'0570':[32,40],'0571':[48,48],'0677':[24,32],'0678':[32,48],'0096':[32,40],'0097':[40,40],'0035':[24,40],'0036':[32,48],'0282':[32,40],'0110/0001':[56,104],'0621':[48,56],'0493':[48,88],'0493/0006':[48,88],'0493/0004':[48,88],'0493/0003':[48,88],'0890/0001':[128,192],'0800/0003':[72,104],'0646':[80,80],'0646/0001':[104,112],'0646/0002':[112,120],'0383/0001':[72,80],'0382/0001':[64,72],'0330':[32,64],'0473':[48,40],'0475':[24,48],'0763':[32,56],'0979':[48,72],'0895':[48,88],'0104':[32,32],'0105':[32,40],'0116':[24,48],'0214':[32,56],'0778':[32,48],'0612':[40,56],'0624':[24,40],'0625':[24,56],'0983':[48,72],'0821':[32,32],'0822':[32,56],'0823':[40,64],'0885':[24,40],'0886':[40,48],'0887':[48,80],'0661':[32,32],'0662':[32,48],'0663':[40,64],'0791':[48,72],'0792':[80,104],'0674':[24,40],'0675':[40,56],'0613':[24,40],'0614':[40,48],'0582':[24,40],'0583':[24,64],'0712':[24,32],'0713':[56,40],'0872':[24,24],'0873':[48,64],'0172':[32,48],'0602':[32,40],'0603':[48,64],'0694':[24,32],'0695':[40,40],'0702':[24,32],'0225':[32,40],'0466':[40,48],'0604':[48,56],'0894':[72,48],'0407':[32,48],'0485':[40,40],'0142':[40,64],'0142/0001':[40,64],'0553':[40,48],'0805':[64,96],'0531':[32,48],'0640':[40,56],'0357':[48,56],'0181':[32,56],'0403':[40,48],'0404':[32,40],'0405':[40,48],'0306':[40,48],'0376':[48,40],'0373':[56,80],'0635':[48,56],'0446':[24,40],'0143':[32,48],'0250':[72,112],'0245':[40,48],'0380':[48,64],'0381':[64,80],'0483':[72,104],'0484':[80,104],'0380/0001':[72,72],'0381/0001':[80,80],'0428/0001':[40,64],'0378':[32,56],'0379':[40,40],'0213':[32,32],'0556':[24,32],'0377':[32,48],'0733':[48,48],'0598':[48,40],'0545':[64,72],'0251':[24,48],'0551':[32,32],'0552':[32,48],'0328':[32,32],'0329':[40,48],'0331':[32,32],'0332':[32,56],'0449':[32,32],'0450':[40,40],'0050':[40,40],'0051':[56,48],'0451':[32,32],'0452':[48,40],'0543':[32,24],'0544':[40,40],'0597':[32,40],'0736':[32,24],'0737':[40,32],'0761':[24,32],'0762':[24,40],'0190':[40,48],'0424':[40,56],'0046':[32,24],'0047':[32,32],'0382':[64,72],'0383':[64,88],'0796':[32,64],'0799':[120,88],'0094/0001':[40,40],'0282/0001':[32,40],'0359/0001':[40,56],'0362/0001':[32,72],'0229/0001':[40,64],'0359':[40,48],'0175':[24,32],'0176':[24,40],'0468':[32,48],'0365':[48,56],'0032':[40,48],'0033':[40,40],'0034':[40,48],'0445':[40,48],'0027':[32,32],'0028':[32,40],'0123':[40,48],'0212':[40,48],'0636':[32,40],'0637':[48,48],'0144':[88,88],'0145':[56,96],'0146':[80,96],'0487':[64,80],'0491':[40,80],'0650':[24,32],'0651':[32,40],'0652':[40,56],'0653':[40,40],'0654':[24,48],'0655':[24,48],'0722':[24,32],'0723':[24,40],'0724':[24,48],'0725':[32,40],'0726':[40,48],'0727':[32,48],'0728':[32,24],'0729':[40,48],'0730':[48,64],'0810':[32,48],'0811':[24,56],'0812':[48,64],'0813':[24,40],'0814':[24,40],'0815':[24,48],'0816':[24,32],'0817':[32,32],'0818':[48,56],'0906':[32,40],'0907':[24,40],'0908':[40,64],'0909':[24,32],'0910':[32,48],'0911':[48,56],'0912':[24,32],'0913':[24,48],'0914':[32,72],'0085':[32,48],'0666':[40,56],'0062':[40,40],'0186':[40,72],'0594':[24,48],'0131':[48,56],'0464':[48,56],'0632':[40,40],'0631':[48,40],'0462':[32,56],'0398':[32,48],'0127':[32,48],'0303':[40,40],'0117':[40,56],'0095':[88,112],'0006/0001':[48,56],'0254/0001':[56,48],'0065/0001':[40,64],'0248/0001':[40,56],'0448/0001':[32,48],'0150/0002':[40,56],'0384/0001':[144,128],'0227/0001':[48,80],'0532':[32,40],'0533':[48,48],'0619':[24,40],'0620':[40,48],'0443':[24,40],'0444':[32,48],'0610':[32,40],'0611':[32,40],'0333':[32,40],'0334':[48,56],'0627':[32,48],'0628':[32,48],'0701':[32,40],'0633':[24,32],'0634':[40,48]};
+const DIM={'0860':[24,40],'0763':[32,56],'0903':[32,56],'0802':[24,40],'0861':[40,56],'0498':[24,32],'0499':[32,40],'0500':[40,48],'0001':[40,40],'0002':[32,32],'0003':[32,32],'0258':[32,40],'0259':[24,32],'0260':[32,48],'0016':[32,32],'0041':[32,56],'0074':[32,32],'0081':[24,32],'0092':[48,64],'0109':[32,56],'0025':[32,40],'0026':[40,48],'0133':[40,48],'0129':[32,40],'0130':[88,128],'0054':[24,40],'0055':[32,40],'0058':[32,40],'0059':[32,48],'0043':[24,40],'0044':[32,32],'0045':[32,32],'0004':[32,32],'0005':[24,32],'0006':[40,48],'0007':[32,32],'0008':[32,40],'0009':[32,40],'0152':[24,32],'0153':[40,56],'0154':[32,56],'0155':[24,32],'0156':[32,24],'0157':[32,40],'0158':[24,32],'0159':[32,48],'0160':[32,48],'0252':[32,32],'0253':[32,56],'0254':[32,48],'0255':[24,32],'0256':[24,48],'0257':[32,56],'0147':[32,40],'0148':[48,56],'0149':[40,56],'0063':[32,48],'0064':[40,40],'0065':[32,40],'0246':[24,32],'0247':[32,56],'0248':[40,48],'0447':[24,40],'0448':[32,48],'0150':[48,56],'0151':[40,64],'0249':[80,96],'0384':[80,128],'0018':[32,40],'0042':[40,64],'0076':[32,40],'0082':[32,48],'0110':[32,56],'0094':[32,40],'0164':[40,48],'0168':[32,40],'0609':[40,64],'0163':[32,40],'0167':[32,24],'0278':[32,40],'0285':[24,24],'0343':[32,48],'0396':[32,40],'0425':[24,64],'0595':[24,16],'0607':[24,32],'0072':[24,40],'0341':[32,32],'0458':[32,56],'0524':[24,32],'0100':[32,40],'0599':[32,48],'0200':[24,48],'0353':[24,48],'0279':[32,40],'0017':[32,40],'0397':[24,40],'0286':[40,48],'0073':[32,40],'0342':[32,40],'0226':[64,72],'0075':[32,48],'0344':[24,48],'0525':[40,32],'0596':[40,40],'0101':[32,40],'0600':[40,56],'0093':[32,56],'0426':[32,64],'0608':[32,40],'0429':[32,64],'0354':[24,40],'0165':[40,48],'0166':[32,56],'0191':[24,40],'0192':[32,48],'0276':[32,32],'0277':[32,32],'0273':[24,40],'0274':[32,48],'0540':[40,48],'0541':[32,40],'0183':[32,40],'0184':[32,40],'0223':[24,40],'0224':[40,40],'0170':[32,40],'0171':[32,48],'0194':[32,40],'0195':[48,40],'0302':[24,40],'0304':[24,24],'0305':[32,32],'0527':[32,56],'0528':[40,64],'0529':[32,32],'0530':[40,48],'0299':[32,40],'0476':[32,56],'0239':[32,48],'0125':[40,56],'0309':[32,32],'0310':[32,48],'0374':[32,48],'0375':[40,48],'0179':[32,32],'0180':[32,40],'0355':[24,48],'0356':[40,48],'0198':[32,48],'0430':[32,56],'0562':[24,56],'0563':[40,48],'0708':[32,48],'0709':[40,56],'0622':[32,48],'0623':[48,72],'0275':[40,48],'0230':[40,64],'0208':[72,112],'0479':[40,56],'0477':[48,72],'0387':[24,32],'0388':[32,32],'0389':[40,48],'0390':[32,48],'0391':[48,56],'0392':[40,56],'0393':[24,32],'0394':[24,40],'0395':[32,56],'0495':[32,32],'0496':[32,40],'0497':[40,56],'0501':[24,32],'0502':[24,40],'0503':[48,40],'0656':[32,40],'0657':[32,48],'0658':[32,48],'0019':[48,40],'0020':[40,48],'0066':[24,32],'0067':[32,48],'0068':[32,48],'0676':[32,48],'0227':[40,72],'0506':[32,40],'0507':[40,48],'0056':[32,56],'0057':[32,40],'0296':[32,40],'0297':[40,48],'0021':[32,40],'0022':[40,64],'0415':[24,40],'0416':[32,64],'0406':[24,32],'0315':[32,32],'0427':[32,56],'0428':[40,64],'0052':[24,32],'0053':[32,40],'0361':[24,32],'0362':[32,64],'0363':[32,32],'0364':[40,40],'0459':[32,40],'0460':[32,48],'0215':[32,48],'0461':[32,48],'0220':[24,24],'0221':[32,32],'0371':[24,40],'0372':[32,40],'0261':[32,48],'0262':[32,40],'0090':[24,32],'0091':[32,48],'0218':[32,40],'0219':[40,40],'0322':[32,32],'0323':[32,40],'0228':[32,40],'0229':[40,56],'0324':[40,32],'0088':[32,32],'0089':[48,40],'0111':[32,32],'0112':[32,48],'0240':[24,40],'0126':[32,48],'0161':[32,40],'0162':[56,64],'0263':[40,40],'0264':[40,40],'0399':[32,32],'0400':[32,40],'0231':[32,32],'0232':[40,32],'0290':[24,24],'0291':[40,48],'0769':[40,40],'0770':[40,40],'0731':[40,40],'0557':[24,24],'0280':[24,32],'0281':[32,48],'0177':[24,24],'0178':[32,40],'0325':[32,64],'0326':[32,48],'0209':[24,32],'0210':[24,40],'0570':[32,40],'0571':[48,48],'0677':[24,32],'0678':[32,48],'0096':[32,40],'0097':[40,40],'0035':[24,40],'0036':[32,48],'0282':[32,40],'0110/0001':[56,104],'0621':[48,56],'0493':[48,88],'0493/0006':[48,88],'0493/0004':[48,88],'0493/0003':[48,88],'0890/0001':[128,192],'0800/0003':[72,104],'0646':[80,80],'0646/0001':[104,112],'0646/0002':[112,120],'0383/0001':[72,80],'0382/0001':[64,72],'0330':[32,64],'0473':[48,40],'0475':[24,48],'0763':[32,56],'0979':[48,72],'0895':[48,88],'0104':[32,32],'0105':[32,40],'0116':[24,48],'0214':[32,56],'0778':[32,48],'0612':[40,56],'0624':[24,40],'0625':[24,56],'0983':[48,72],'0821':[32,32],'0822':[32,56],'0823':[40,64],'0885':[24,40],'0886':[40,48],'0887':[48,80],'0661':[32,32],'0662':[32,48],'0663':[40,64],'0791':[48,72],'0792':[80,104],'0674':[24,40],'0675':[40,56],'0613':[24,40],'0614':[40,48],'0582':[24,40],'0583':[24,64],'0712':[24,32],'0713':[56,40],'0872':[24,24],'0873':[48,64],'0172':[32,48],'0602':[32,40],'0603':[48,64],'0694':[24,32],'0695':[40,40],'0702':[24,32],'0225':[32,40],'0466':[40,48],'0604':[48,56],'0894':[72,48],'0407':[32,48],'0485':[40,40],'0142':[40,64],'0142/0001':[40,64],'0553':[40,48],'0805':[64,96],'0531':[32,48],'0640':[40,56],'0357':[48,56],'0181':[32,56],'0403':[40,48],'0404':[32,40],'0405':[40,48],'0306':[40,48],'0376':[48,40],'0373':[56,80],'0635':[48,56],'0446':[24,40],'0143':[32,48],'0250':[72,112],'0245':[40,48],'0380':[48,64],'0381':[64,80],'0483':[72,104],'0484':[80,104],'0380/0001':[72,72],'0381/0001':[80,80],'0428/0001':[40,64],'0378':[32,56],'0379':[40,40],'0213':[32,32],'0556':[24,32],'0377':[32,48],'0733':[48,48],'0598':[48,40],'0545':[64,72],'0251':[24,48],'0551':[32,32],'0552':[32,48],'0328':[32,32],'0329':[40,48],'0331':[32,32],'0332':[32,56],'0449':[32,32],'0450':[40,40],'0050':[40,40],'0051':[56,48],'0451':[32,32],'0452':[48,40],'0543':[32,24],'0544':[40,40],'0597':[32,40],'0736':[32,24],'0737':[40,32],'0761':[24,32],'0762':[24,40],'0190':[40,48],'0424':[40,56],'0046':[32,24],'0047':[32,32],'0382':[64,72],'0383':[64,88],'0796':[32,64],'0799':[120,88],'0094/0001':[40,40],'0282/0001':[32,40],'0359/0001':[40,56],'0362/0001':[32,72],'0229/0001':[40,64],'0359':[40,48],'0175':[24,32],'0176':[24,40],'0468':[32,48],'0365':[48,56],'0032':[40,48],'0033':[40,40],'0034':[40,48],'0445':[40,48],'0027':[32,32],'0028':[32,40],'0123':[40,48],'0212':[40,48],'0636':[32,40],'0637':[48,48],'0144':[88,88],'0145':[56,96],'0146':[80,96],'0487':[64,80],'0491':[40,80],'0650':[24,32],'0651':[32,40],'0652':[40,56],'0653':[40,40],'0654':[24,48],'0655':[24,48],'0722':[24,32],'0723':[24,40],'0724':[24,48],'0725':[32,40],'0726':[40,48],'0727':[32,48],'0728':[32,24],'0729':[40,48],'0730':[48,64],'0810':[32,48],'0811':[24,56],'0812':[48,64],'0813':[24,40],'0814':[24,40],'0815':[24,48],'0816':[24,32],'0817':[32,32],'0818':[48,56],'0906':[32,40],'0907':[24,40],'0908':[40,64],'0909':[24,32],'0910':[32,48],'0911':[48,56],'0912':[24,32],'0913':[24,48],'0914':[32,72],'0085':[32,48],'0666':[40,56],'0062':[40,40],'0186':[40,72],'0594':[24,48],'0131':[48,56],'0464':[48,56],'0632':[40,40],'0631':[48,40],'0462':[32,56],'0398':[32,48],'0127':[32,48],'0303':[40,40],'0117':[40,56],'0095':[88,112],'0006/0001':[48,56],'0254/0001':[56,48],'0065/0001':[40,64],'0248/0001':[40,56],'0448/0001':[32,48],'0150/0002':[40,56],'0384/0001':[144,128],'0227/0001':[48,80],'0532':[32,40],'0533':[48,48],'0619':[24,40],'0620':[40,48],'0443':[24,40],'0444':[32,48],'0610':[32,40],'0611':[32,40],'0333':[32,40],'0334':[48,56],'0627':[32,48],'0628':[32,48],'0701':[32,40],'0633':[24,32],'0634':[40,48]};
 const ROW={down:0,up:4};
 const IMG={};
 // shiny sprites live in a sub-folder and share the normal sheet's frame size
@@ -604,7 +604,7 @@ function musicTick(){
   if(!actx)return;
   // boss tracks while a boss is up; otherwise the area's own track if it has one
   const live=(state==='play'||state==='evolve')&&P&&!P.dead,bid=live&&dir?BIOMES[dir.biome].id:null;
-  const want=!live||(dir&&dir.eerie&&!boss)?null:state==='evolve'?'evolve':boss?(boss.d.shadow?'shadow':boss.d.master?(boss.d.mus||'master'):boss.d.legend?'legend':boss.evolved||dir.loop>=1?'boss2':'boss'):MUS_FILES[bid]?bid:areaTrack();
+  const want=!live||(dir&&dir.eerie&&!boss)?null:state==='evolve'?'evolve':boss?(boss.d.shadow||(typeof STORY!=='undefined'&&STORY&&boss.d!==BOSSES.morgrem)?'shadow':boss.d.master?(boss.d.mus||'master'):boss.d.legend?'legend':boss.evolved||dir.loop>=1?'boss2':'boss'):MUS_FILES[bid]?bid:areaTrack();
   const vol=!sfxOn?0:MUS_VOL*vMus*(paused?.4:1)*(MUS_GAIN[want]||1),now=actx.currentTime;
   // each boss phase speeds the track up and raises its pitch
   const rate=want&&boss&&want!=='evolve'?boss.d.gigas?.8:1+(boss.d.master?(boss.lp||0)*.06:boss.d.legend?(boss.lp||0)*.08:(boss.ph||0)*.06):1;
@@ -777,7 +777,7 @@ function onKey(k){
     if(k==='c'||k==='m')megaReq=true;
     if(k==='v')adrReq=true;
   }else if(state==='over'&&overT>40){
-    if(k==='z'||k==='enter'){if(lastStoryCh)storyRun(lastStoryCh);else start(sel,lastSkip)}
+    if(k==='z'||k==='enter'){if(lastStoryCh)storyRun(Math.abs(lastStoryCh),lastStoryCh<0);else start(sel,lastSkip)}
     if(k==='x'||k==='escape')state='select';
     if(k==='g')state='gacha';
   }
@@ -816,7 +816,7 @@ function onTap(p){
   }else if(state==='sclear'){
     sclearTap(toBox(p));
   }else if(state==='story'){
-    storyTap();
+    storyTap(p);
   }else if(state==='quiz'){
     quizTap(toBox(p));
   }else if(state==='upg'){
@@ -833,7 +833,7 @@ function onTap(p){
     else if(inR(q,100,362,120,38))state='select';
   }else if(state==='play'&&paused){if(inR(p,W/2-55,ENDY(),110,26)){if(endArm>0)endRun();else endArm=150;return}if(!sliderHit(p)){paused=false;endArm=0}}
   else if(state==='over'&&overT>40){
-    if(Math.abs(p.y-H*.62)<20){if(lastStoryCh)storyRun(lastStoryCh);else start(sel,lastSkip)}
+    if(Math.abs(p.y-H*.62)<20){if(lastStoryCh)storyRun(Math.abs(lastStoryCh),lastStoryCh<0);else start(sel,lastSkip)}
     else if(Math.abs(p.y-H*.72)<20)state='select';
     else if(Math.abs(p.y-H*.82)<20)state='gacha';
   }
@@ -945,12 +945,322 @@ function quizKey(k){if(!QZ)return;const pr=(x,y)=>quizTap({x,y});
  if(QZ.ph==='intro'){if(k==='1'||k==='enter'||k===' ')pr(40,360);else if(k==='2'||k==='l')pr(176,360);else if(k==='3'||k==='d')pr(110,410);return}
  if(k==='enter'||k===' '){if(false);else if(QZ.ph==='result'||QZ.ph==='chart')pr(110,412);else if(QZ.ph==='done')pr(30,382)}
  if(QZ.ph==='partner'){const n=+k;if(n>=1&&n<=QZ.opts.length)pr(30+((n-1)%2)*144,180+(((n-1)/2)|0)*120)}}
-function pmon(k,x,y,box,emo='Normal',me=false){const id=pidOf(k),im=portrait(id,emo,me);
+function pmon(k,x,y,box,emo='Normal',me=false,oid){const id=oid||pidOf(k),im=portrait(id,emo,me);
  if(im){ctx.imageSmoothingEnabled=false;ctx.fillStyle='#0c0c0e';ctx.fillRect(x-box/2-2,y-box/2-2,box+4,box+4);ctx.drawImage(im,x-box/2,y-box/2,box,box)}else{const sid2=me?gId(id):id;sprite(sid2,x,y+box*.25,ROW.down,frame,fitS(sid2,box,2.2))}}
 // ===== STORY MODE: PMD-style dialogue system =====
 // line: {w:'p'(player)|'q'(partner)|roster key|null(narrator), e:emotion, t:text, shake, sfx}
 // {P}/{Q} = player/partner names
 const SCENES={
+ ch6jopen:{title:'Chapter 6: Overgrown Jungle',bg:'jungle',npc:{id:'0861',name:'Grimmsnarl',at:99,col:'#ff8ad8'},lines:[
+  {t:'Grimmsnarl led the way into a thick, steaming jungle, following Marshadow\'s trail.'},
+  {t:'It had been walking ahead in silence for an hour.'},
+  {w:'q',n:{Hardy:["Grimmsnarl, you're walking too fast. Some of us actually look where we're going.", "Normal"],Docile:["Um... Grimmsnarl? Could you maybe slow down a little? Please?", "Worried"],Brave:["Hey! Who said you get to lead? I'm going in front.", "Angry"],Jolly:["Grimmsnarl, do you ever smile? Like, even once?", "Happy"],Impish:["So, Grimmsnarl. Steal anything good lately?", "Happy"],Naive:["Grimmsnarl! Do you know any good songs? We should sing while we walk!", "Joyous"],Timid:["...I-I still don't like walking behind it. It's so... big.", "Worried"],Hasty:["Can you walk faster? We're never catching Marshadow at this pace!", "Angry"],Sassy:["I'm watching you, you know. One wrong move...", "Angry"],Calm:["I still have questions, Grimmsnarl. About everything you did before.", "Normal"],Relaxed:["So, Grimmsnarl. You're kind of grumpy for someone who chose to come along.", "Happy"],Lonely:["...You don't talk much, do you, Grimmsnarl?", "Normal"],Quirky:["Grimmsnarl, is your hair actually hair? I've been wondering for three days.", "Inspired"]}},
+  {w:'n',e:'Normal',np0:{Hardy:["...Then keep up.", "Normal"],Docile:["...Fine.", "Sigh"],Brave:["Go ahead. Trip on a vine. I'll laugh.", "Happy"],Jolly:["No.", "Normal"],Impish:["Just your patience.", "Happy"],Naive:["Absolutely not.", "Angry"],Timid:["I can hear you, you know.", "Sigh"],Hasty:["Then run ahead and get lost. See if I come looking.", "Normal"],Sassy:["Watch all you want.", "Normal"],Calm:["...Later. Not now.", "Sad"],Relaxed:["I didn't CHOOSE. Somebody had to keep you two alive.", "Angry"],Lonely:["...Neither do you.", "Normal"],Quirky:["It's hair. Stop staring at it.", "Angry"]}},
+  {w:'p',n:{Hardy:["Okay, okay. Both of you, eyes on the trail.", "Normal"],Docile:["Um... let's all try to get along? Please?", "Worried"],Brave:["Enough bickering! We've got a shadow to catch!", "Determined"],Jolly:["Hehe, you two are like an old married couple.", "Happy"],Impish:["Keep going, you two. This is better than TV.", "Happy"],Naive:["Aww, you're already becoming friends!", "Joyous"],Timid:["P-please don't fight...", "Worried"],Hasty:["Can we argue AND walk faster, please?", "Shouting"],Sassy:["Ugh. I'm surrounded by children.", "Sigh"],Calm:["Let's save the arguing for after Marshadow.", "Normal"],Relaxed:["Heh. This is gonna be a long walk.", "Happy"],Lonely:["...It's nice. Not being quiet all the time.", "Happy"],Quirky:["Should I start keeping score?", "Inspired"]}},
+  {w:'n',e:'Sigh',t:['...Just keep moving. The trail goes deeper.']},
+  {t:'Somewhere ahead, a voice was barking orders at the trees.'}]},
+ ch6jpre:{npc:{id:'0861',name:'Grimmsnarl',at:99,col:'#ff8ad8'},lines:[
+  {t:'A Tsareena kicks down from the canopy, landing in a perfect royal pose!',flash:1},
+  {w:'b',e:'Angry',t:['HALT! You stand before the Queen of the Jungle! KNEEL!']},
+  {w:'b',e:'Normal',t:['Hmm... what do we have here?']},
+  {w:'b',e:'Sigh',insult:1},
+  {w:'q',n:{Hardy:["Hey! Who are you calling that?!", "Angry"],Docile:["O-oh... I'm sorry, Your Majesty...", "Sad"],Brave:["Say that again, I DARE you!", "Shouting"],Jolly:["Wow. Okay. Rude!", "Surprised"],Impish:["Oh, she did NOT just say that.", "Angry"],Naive:["She doesn't mean it! She's just possessed!", "Worried"],Timid:["Wh-what? I... I'm sorry...", "Teary-Eyed"],Hasty:["Excuse me?! Let's fight already!", "Shouting"],Sassy:["Oh, honey. That crown's on way too tight.", "Angry"],Calm:["...That's the shadow talking. Probably.", "Sigh"],Relaxed:["Heh. She's got a mouth on her, huh?", "Happy"],Lonely:["...I've heard worse.", "Sad"],Quirky:["I've never been insulted by royalty before. Interesting.", "Inspired"]}},
+  {w:'n',e:'Angry',t:["...Hey. Only I get to insult them.", "Watch it, Your Highness. That one's MINE to make fun of.", "...Hmph. Talk about them like that again. See what happens.", "Nobody insults my... nobody insults them. Except me."]},
+  {w:'q',e:'Surprised',t:['...Grimmsnarl?','...Did you just stick up for me?']},
+  {w:'n',e:'Normal',t:['...Shut up.','...Don\'t get used to it.','...Just fight, will you?']},
+  {w:'p',n:{Hardy:["Nobody talks to my partner like that.", "Angry"],Docile:["P-please don't talk to them like that!", "Determined"],Brave:["Okay. NOW I'm mad. Let's go!", "Shouting"],Jolly:["Hey! My partner is AMAZING, thank you very much!", "Angry"],Impish:["Wow. Rude. Let's see how royal you look in the mud.", "Happy"],Naive:["That's not nice! My partner's the best!", "Angry"],Timid:["Th-that was really mean... We're gonna stop you!", "Determined"],Hasty:["That's it, she's going down!", "Shouting"],Sassy:["Oh, she's done. Completely done.", "Angry"],Calm:["We'll free you. And then you can apologize.", "Determined"],Relaxed:["Okay, now it's personal.", "Determined"],Lonely:["...Don't talk about them like that.", "Angry"],Quirky:["Rude! We'll knock that crown into the river!", "Determined"]}},
+  {w:'b',e:'Shouting',t:['The shadow commands that none shall pass! Especially YOU, traitor!']}]},
+ ch6jmid:{npc:{id:'0861',name:'Grimmsnarl',at:99,col:'#ff8ad8'},lines:[
+  {t:'{B} wobbles... and topples over in a very unroyal heap.'},
+  {w:'b',e:'Dizzy',t:['Ugh... how humiliating. A queen, controlled like a common puppet...']},
+  {w:'q',e:'Normal',t:['Are you alright, Your Majesty?']},
+  {w:'b',e:'Normal',t:['...I am. Thank you. The shadow went toward the old temple, past the waterfall.']},
+  {w:'b',e:'Worried',t:['And you, Grimmsnarl. Be careful. It spoke of you. It wants you BACK.']},
+  {w:'n',e:'Normal',t:['...Let it try.']},
+  {t:['The jungle goes quiet. The storm rolls in over the canopy.'],shake:1}]},
+ ch6jfpre:{reveal:1,npc:{id:'0861',name:'Grimmsnarl',at:99,col:'#ff8ad8'},lines:[
+  {t:'At the ruined temple, Marshadow waits on the steps, tossing the Lunar Wing in the air.'},
+  {w:'s',e:'Happy',t:['Well, well. My favorite puppet came home.']},
+  {w:'n',e:'Angry',t:['I\'m not your anything.']},
+  {w:'s',e:'Normal',t:['Oh, but you are. I made you what you are. Let me remind you.']},
+  {t:'Green flames wrap around Grimmsnarl. It drops to one knee, shaking.',shake:1,flash:1,gpos:1},
+  {w:'n',e:'Pain',t:['Gh... get... OUT of my head...!']},
+  {w:'q',n:{Hardy:["Grimmsnarl! Fight it!", "Shouting"],Docile:["No, no, no! Grimmsnarl, please!", "Teary-Eyed"],Brave:["Hey! Leave it alone, you coward!", "Shouting"],Jolly:["Grimmsnarl?! Hey! Come on, snap out of it!", "Worried"],Impish:["Don't you dare. It's OUR grump now.", "Angry"],Naive:["Grimmsnarl! You're our friend! Don't let it take you!", "Teary-Eyed"],Timid:["N-no... not again... Grimmsnarl!", "Teary-Eyed"],Hasty:["Grimmsnarl, NO! Fight it, fight it!", "Shouting"],Sassy:["...Grimmsnarl. Don't you DARE turn on us now.", "Worried"],Calm:["It's trying to take control again... Grimmsnarl, focus on my voice!", "Worried"],Relaxed:["Hey... hey, big guy. Stay with us.", "Worried"],Lonely:["Please... don't leave. Not like this.", "Teary-Eyed"],Quirky:["Grimmsnarl! Remember the hair conversation? Stay with us!", "Worried"]}},
+  {w:'p',n:{Hardy:["You're stronger than that thing! I know you are!", "Determined"],Docile:["Please, Grimmsnarl... we need you!", "Teary-Eyed"],Brave:["Show it who's boss, Grimmsnarl!", "Shouting"],Jolly:["Come on, buddy! You've got this!", "Determined"],Impish:["If you go evil again, I'm never letting you live it down!", "Shouting"],Naive:["You're our friend, Grimmsnarl! Friends don't give up!", "Determined"],Timid:["G-Grimmsnarl... please... come back!", "Teary-Eyed"],Hasty:["Snap out of it! Now!", "Shouting"],Sassy:["You said nobody makes you do anything. PROVE IT.", "Determined"],Calm:["Remember why you came with us. Hold onto that.", "Determined"],Relaxed:["Hey. You're one of us now. Don't forget that.", "Determined"],Lonely:["You're not alone anymore. Fight it!", "Determined"],Quirky:["You're too stubborn to be controlled! Use it!", "Determined"]}},
+  {w:'n',e:'Pain',t:['...Nobody... makes me... do ANYTHING!']},
+  {t:'With a roar, Grimmsnarl tears the green flames away!',shake:1,flash:1,gfree:1},
+  {w:'n',e:'Determined',t:['...I chose them. Not you. Never you.']},
+  {w:'s',e:'Angry',t:['...Fine! Then I\'ll break ALL of you!']}]},
+ ch6jpost:{reveal:1,npc:{id:'0861',name:'Grimmsnarl',at:99,col:'#ff8ad8'},lines:[
+  {t:'Marshadow staggers back... and laughs.'},
+  {w:'s',e:'Pain',t:['Hehe... heh... Keep your puppet, then.']},
+  {w:'s',e:'Happy',t:['It doesn\'t matter anymore. The Lunar Wing is gone... and he is already dreaming.']},
+  {t:'With a flash of green flame, Marshadow melts into the shadows and is gone.',flash:1,actorGone:1},
+  {w:'q',e:'Worried',t:['...Already dreaming? Who is HE?']},
+  {w:'n',e:'Normal',t:['...Whoever it is, Marshadow\'s scared of him. I could feel it, when it was in my head.']},
+  {w:'q',n:{Hardy:["...You actually fought it off. Thanks, Grimmsnarl.", "Happy"],Docile:["I was so scared... I'm glad you're okay, Grimmsnarl.", "Teary-Eyed"],Brave:["That was awesome, Grimmsnarl! You showed it!", "Joyous"],Jolly:["Grimmsnarl! You did it! Hug? No? Okay.", "Joyous"],Impish:["Not bad, grump. Not bad at all.", "Happy"],Naive:["See? I told you! You're our friend!", "Joyous"],Timid:["Y-you were really brave, Grimmsnarl...", "Happy"],Hasty:["Whew! Okay! You're good! We're all good!", "Happy"],Sassy:["...Fine. You've earned a LITTLE trust. A little.", "Normal"],Calm:["You chose us. ...Thank you.", "Happy"],Relaxed:["Heh. Welcome back, big guy.", "Happy"],Lonely:["...Thank you for staying.", "Teary-Eyed"],Quirky:["You beat a possession with pure stubbornness. Incredible.", "Inspired"]}},
+  {w:'n',e:'Normal',t:['...Hmph. Don\'t make a big deal out of it.']}]},
+ camp6j:{title:'Night in the Jungle',bg:'jungle',night:1,lines:[
+  {t:'That night, the three of them camped beneath a giant jungle tree.'},
+  {w:'q',n:{Hardy:["Grimmsnarl's asleep already. ...It snores.", "Happy"],Docile:["Grimmsnarl took the first watch. That's... kind of sweet.", "Happy"],Brave:["Today, Grimmsnarl was really cool. Don't tell it I said that.", "Happy"],Jolly:["I got Grimmsnarl to smile today! Almost! It was like 10% of a smile!", "Joyous"],Impish:["I put a leaf on Grimmsnarl's head while it was sleeping. It hasn't noticed.", "Happy"],Naive:["I think Grimmsnarl's really our friend now!", "Joyous"],Timid:["I-I'm not scared of Grimmsnarl anymore. ...Mostly.", "Happy"],Hasty:["We were SO close to catching Marshadow. Tomorrow, for sure.", "Determined"],Sassy:["I still don't fully trust Grimmsnarl. ...But I'd fight for it now.", "Normal"],Calm:["Grimmsnarl chose us over Marshadow today. That says a lot.", "Normal"],Relaxed:["Long day. Grimmsnarl's alright, isn't it?", "Happy"],Lonely:["It's nice... having more of us around the fire.", "Happy"],Quirky:["Grimmsnarl's hair moves when it sleeps. I KNEW it was alive.", "Inspired"]}},
+  {w:'p',n:{Hardy:["Yeah. Grimmsnarl came through for us today.", "Happy"],Docile:["I'm really glad Grimmsnarl's with us now.", "Happy"],Brave:["Ha! Grimmsnarl was pretty awesome today, huh?", "Joyous"],Jolly:["Hehe! Our team keeps getting weirder. I love it.", "Joyous"],Impish:["Heh. That grump is growing on me.", "Happy"],Naive:["I'm so happy we're all friends now!", "Joyous"],Timid:["I-I feel a lot safer with Grimmsnarl around now.", "Happy"],Hasty:["We'll get Marshadow next time. All three of us.", "Determined"],Sassy:["...Fine. Grimmsnarl's not completely terrible.", "Normal"],Calm:["It made its choice today. I think we can trust it.", "Normal"],Relaxed:["Yeah. Good day. Weird, but good.", "Happy"],Lonely:["...It's nice. Having more of us around the fire.", "Happy"],Quirky:["I wonder what Grimmsnarl dreams about.", "Inspired"]}},
+  {w:'q',np:{Hardy:["Yeah. Night, {P}.", "Happy"],Docile:["...Me too.", "Happy"],Brave:["Don't tell it I agreed.", "Happy"],Jolly:["Hehe! Me too!", "Joyous"],Impish:["Like a weed. A big, grumpy weed.", "Happy"],Naive:["Me too!", "Joyous"],Timid:["...Yeah. Me too.", "Happy"],Hasty:["All three of us. Now sleep.", "Normal"],Sassy:["High praise, coming from you.", "Happy"],Calm:["I think so too.", "Happy"],Relaxed:["Night, {P}.", "Happy"],Lonely:["...Yeah. It really is.", "Happy"],Quirky:["...Probably its hair.", "Normal"]}},
+  {t:'{P} dreamed of the dark water...',dream:1},
+  {t:'This time there was no small shadow. Only the eyes, wide open, staring straight at {P}.',dream:1,eyes:2},
+  {t:'...I see you...',dream:1,eyes:2,shake:1}]},
+ ch6open:{title:'Chapter 6: Poison Swamp',bg:'swamp',lines:[
+  {t:'Following Marshadow\'s trail, the two storm chasers waded into a misty, poisonous swamp.'},
+  {t:'It was quiet. Just the two of them, for the first time in a while.'},
+  {w:'q',n:{Hardy:["You know why I came along, {P}? I wanted to do something that mattered. ...Turns out that's just traveling with you.", "Happy"],Docile:["I joined because I didn't want to be left behind. Now I'm just really glad it was you I followed.", "Happy"],Brave:["I came along to prove I was strong. But honestly? I've had way more fun fighting next to you than proving anything.", "Joyous"],Jolly:["I joined you for the adventure! ...But the best part hasn't been the storms. It's been you.", "Joyous"],Impish:["Confession: I tagged along because I thought you'd be easy to mess with. ...You're still easy to mess with. But I'd stay anyway.", "Happy"],Naive:["I joined because you looked like you needed a friend! And now you're my best one!", "Joyous"],Timid:["I came with you because I was tired of always being scared. ...I still get scared. But less, when you're here.", "Happy"],Hasty:["I joined because I couldn't sit still. Turns out, keeping up with you is the only thing that calms me down.", "Happy"],Sassy:["Don't get the wrong idea. I only came along because someone had to keep you alive. ...I'm glad it was me, though.", "Normal"],Calm:["I joined because I wanted to understand the storms. But somewhere along the way, I started wanting to understand you too.", "Normal"],Relaxed:["Honestly? I didn't have a big reason for coming along. You just seemed like good company. ...I was right.", "Happy"],Lonely:["Before you, I was always on my own. I came along because... I didn't want to be anymore.", "Teary-Eyed"],Quirky:["I joined because you seemed interesting. Now I've got a whole list of weird things you do. It's a long list.", "Happy"]}},
+  {w:'p',n:{Hardy:["...Same here. I couldn't have done any of this without you.", "Happy"],Docile:["I'm really glad you came with me. I mean it.", "Happy"],Brave:["Ha! Well, I'm glad you're here. We make a great team.", "Joyous"],Jolly:["Aww! You're the best part of this whole trip for me too!", "Joyous"],Impish:["Wow. Getting all sappy on me in a creepy swamp? ...I like you too, okay?", "Happy"],Naive:["You're my best friend too! For real!", "Joyous"],Timid:["Y-you make all of this way less scary for me too.", "Happy"],Hasty:["I'm glad you're here too. ...Okay, that's enough feelings, let's go!", "Happy"],Sassy:["...Hmph. Fine. I'm glad you're here too. Don't make me say it twice.", "Normal"],Calm:["I feel the same way. Thank you for telling me.", "Happy"],Relaxed:["Heh. Yeah. I'm really glad it's you too.", "Happy"],Lonely:["...I was alone before too. I'm not anymore. Because of you.", "Teary-Eyed"],Quirky:["Same! You're my favorite part of all of this. Don't tell the storms.", "Happy"]}},
+  {w:'q',np:{Hardy:["Then let's keep going. Together.", "Determined"],Docile:["...Thank you, {P}.", "Happy"],Brave:["The best team!", "Joyous"],Jolly:["Hehe! Okay, enough mushy stuff!", "Joyous"],Impish:["...Okay. Good.", "Happy"],Naive:["For real!", "Joyous"],Timid:["Then we'll be brave together.", "Happy"],Hasty:["Heh. Right behind you.", "Happy"],Sassy:["Heh. Once was enough.", "Happy"],Calm:["...Thank you for listening.", "Happy"],Relaxed:["...Yeah. Me too.", "Happy"],Lonely:["...Neither of us are.", "Teary-Eyed"],Quirky:["My lips are sealed.", "Happy"]}},
+  {t:'Somewhere in the fog... someone is humming a show tune.'}]},
+ ch6pre:{lines:[
+  {t:'The fog parts with a flourish... and a Sneasler strikes a pose on a mossy log!',flash:1},
+  {w:'b',e:'Joyous',t:['Ohohoho~! Visitors, in MY swamp? How DARLING!']},
+  {w:'b',e:'Happy',flirt:1},
+  {cond:'male',w:'b',e:'Joyous',t:['And a BOY, too? Ohohoho~! Darling, after this, you and I are getting DINNER~','Oh, he\'s SHY! Don\'t worry, handsome, I\'ll do the talking for both of us~','A strong, handsome boy in MY swamp? It must be FATE~']},
+  {w:'q',n:{Hardy:["Hey! Back off! We're here to fight, not flirt!", "Angry"],Docile:["O-oh my... um... please don't say things like that...", "Surprised"],Brave:["Excuse me?! Focus on the battle!", "Angry"],Jolly:["Pfft! Did it just... ha! Okay, that's kind of funny.", "Happy"],Impish:["Wow. Okay. That's my partner you're flirting with.", "Angry"],Naive:["Aw, it likes you, {P}! Let's be friends with it!", "Joyous"],Timid:["W-what is it DOING?!", "Surprised"],Hasty:["We don't have time for this!", "Shouting"],Sassy:["Excuse me. They're WITH me.", "Angry"],Calm:["It's still possessed... it's just very... expressive.", "Sigh"],Relaxed:["Hahaha! Oh, this is amazing.", "Joyous"],Lonely:["...Hmph.", "Angry"],Quirky:["I've never seen a possessed Pokémon flirt before. Fascinating.", "Inspired"]}},
+  {w:'p',n:{Hardy:["...Thanks. Now get out of the way.", "Normal"],Docile:["Um... th-thank you...?", "Surprised"],Brave:["Nice try. Now let's fight!", "Determined"],Jolly:["Hehe! Thanks! You're pretty fun yourself!", "Happy"],Impish:["Flattery will get you... absolutely nowhere. ...Okay, a little somewhere.", "Happy"],Naive:["Aw, thank you! You're really nice too!", "Joyous"],Timid:["I-I... uh... w-what...?!", "Surprised"],Hasty:["Okay, thanks, MOVE!", "Shouting"],Sassy:["I know. Now move.", "Normal"],Calm:["...That's very kind. But we're still going to fight you.", "Normal"],Relaxed:["Heh. Thanks. You're not so bad yourself.", "Happy"],Lonely:["...Nobody's ever said anything like that to me before.", "Surprised"],Quirky:["Thank you! I like your claws. Very dramatic.", "Happy"]}},
+  {w:'b',e:'Inspired',t:['The shadow says to keep you out... but honestly? I\'d rather put on a SHOW! Ta-da~!']}]},
+ ch6mid:{lines:[
+  {t:'{B} spins once... and collapses dramatically into the mud.'},
+  {w:'b',e:'Dizzy',t:['Ugh... how EMBARRASSING. Being possessed is SO last season.']},
+  {w:'q',e:'Normal',t:['You\'re... okay now?','Are you alright?']},
+  {w:'b',e:'Happy',t:['Fabulous, darling, never better. The little shadow went deeper into the swamp, toward the old sunken ruins.']},
+  {w:'b',e:'Joyous',t:['Anyway, call me~! Kisses!']},
+  {t:['The fog thickens. Something cold is waiting in the ruins ahead.'],shake:1}]},
+ ch6fpre:{reveal:1,npc:{id:'0861',name:'Grimmsnarl',at:99,col:'#ff8ad8'},lines:[
+  {t:'In the sunken ruins, Marshadow sits on a broken pillar, tossing the Lunar Wing in the air.'},
+  {w:'s',e:'Happy',t:['You actually followed me all the way out here? Without your big ugly friend?']},
+  {w:'s',e:'Normal',t:['Cute. Let\'s see how you do alone.']},
+  {t:'Shadows rise from the water all around them... and then the ground shakes.',shake:1},
+  {w:'n',e:'Normal',t:['...Don\'t flatter yourselves. I was just passing by.'],grimm:1},
+  {w:'q',e:'Surprised',t:['Grimmsnarl?!']},
+  {w:'n',e:'Angry',t:['That thing made me hurt you. Nobody makes me do anything. Let\'s go.']},
+  {w:'p',n:{Hardy:["No more running, Marshadow. This ends now.", "Determined"],Docile:["Please... why are you doing all this?", "Determined"],Brave:["Finally! Let's settle this!", "Shouting"],Jolly:["We caught up to you! Now give back that feather!", "Determined"],Impish:["You've had your fun. My turn.", "Determined"],Naive:["Why do you hurt everyone? It doesn't have to be like this!", "Sad"],Timid:["I-I'm not running anymore. Not from you.", "Determined"],Hasty:["Got you! No escaping this time!", "Determined"],Sassy:["You've got a big mouth for something so small.", "Angry"],Calm:["You've been one step ahead the whole time. Not anymore.", "Determined"],Relaxed:["Okay. No jokes this time. Let's do this.", "Determined"],Lonely:["...You've been alone in everyone's shadows. That ends today.", "Determined"],Quirky:["You copy everyone... so who are YOU, really?", "Determined"]}},
+  {w:'s',e:'Angry',t:['Fine. I\'ll beat all three of you!']}]},
+ ch6post:{reveal:1,npc:{id:'0861',name:'Grimmsnarl',at:99,col:'#ff8ad8'},lines:[
+  {t:'Marshadow staggers back... and laughs.'},
+  {w:'s',e:'Pain',t:['Hehe... heh... You\'re strong. I\'ll give you that.']},
+  {w:'s',e:'Happy',t:['But you\'re too late. The Lunar Wing is gone... and he is already dreaming.']},
+  {t:'With a flash of green flame, Marshadow melts into the shadows and is gone.',flash:1,actorGone:1},
+  {w:'q',e:'Worried',t:['...Already dreaming? Who is HE?']},
+  {w:'n',e:'Normal',t:['...Whoever it is, Marshadow\'s scared of him. I could feel it.']},
+  {t:'Should Grimmsnarl stay with you this time?',choice:['Stay with us','Go your own way'],key:'trustM'},
+  {cond:'trustM',w:'n',e:'Happy',t:['...Hmph. Somebody has to keep you two alive.']},
+  {cond:'!trustM',w:'n',e:'Normal',t:['...Fine. I\'ll be around. Not that you care.']},
+  {cond:'!trustM',t:'Grimmsnarl disappeared into the fog.'}]},
+ camp6:{title:'Night in the Swamp',bg:'swamp',night:1,lines:[
+  {t:'That night, they camped on a dry patch of land in the middle of the swamp.'},
+  {w:'q',n:{Hardy:["'He's already dreaming'... We're running out of time.", "Determined"],Docile:["Thank you for listening to me today, {P}.", "Happy"],Brave:["We beat Marshadow! Whoever's next doesn't stand a chance!", "Joyous"],Jolly:["Today was nice. Just us, for a bit.", "Happy"],Impish:["That Sneasler, though. Unforgettable. Unfortunately.", "Normal"],Naive:["Even Grimmsnarl came back! Everyone's coming together!", "Joyous"],Timid:["I'm still scared... but I'm not scared alone anymore.", "Happy"],Hasty:["Who's 'he'? We need to find him, fast!", "Determined"],Sassy:["...Grimmsnarl showing up was... fine. I guess.", "Normal"],Calm:["A feather that stops nightmares, stolen... someone wants the whole world to dream badly.", "Worried"],Relaxed:["Long day. Weird day. Good day, though.", "Happy"],Lonely:["...Thank you for staying with me, {P}.", "Happy"],Quirky:["I wonder what 'he' dreams about.", "Inspired"]}},
+  {w:'p',n:{Hardy:["We'll handle it. Whatever comes next.", "Determined"],Docile:["I'm glad you're here with me.", "Happy"],Brave:["Whatever comes next, we'll beat it!", "Joyous"],Jolly:["Yeah! Long day, but a good one!", "Happy"],Impish:["Heh. You're not so bad to camp with.", "Happy"],Naive:["We're a really good team, huh?", "Joyous"],Timid:["I-I feel safer with you here.", "Happy"],Hasty:["Rest up. We've got a lot to do tomorrow.", "Determined"],Sassy:["...Yeah, yeah. Go to sleep.", "Normal"],Calm:["Let's rest. We'll need it.", "Normal"],Relaxed:["Yeah. Good day.", "Happy"],Lonely:["...I'm glad I'm not alone out here.", "Happy"],Quirky:["Swamps are surprisingly cozy at night.", "Happy"]}},
+  {w:'q',np:{Hardy:["Right.", "Determined"],Docile:["...Me too.", "Happy"],Brave:["That's the spirit!", "Joyous"],Jolly:["The best!", "Joyous"],Impish:["High praise, coming from you.", "Happy"],Naive:["The best team!", "Joyous"],Timid:["Then I'll stay close.", "Happy"],Hasty:["Tomorrow. Sleep now.", "Normal"],Sassy:["Heh. Night.", "Happy"],Calm:["Agreed.", "Normal"],Relaxed:["Yeah. Night, {P}.", "Happy"],Lonely:["...You're not.", "Happy"],Quirky:["...They kind of are.", "Happy"]}},
+  {t:'{P} dreamed of the dark water...',dream:1},
+  {t:'This time there was no small shadow. Only the eyes, wide open, staring straight at {P}.',dream:1,eyes:2},
+  {t:'...I see you...',dream:1,eyes:2,shake:1}]},
+ ch5open:{title:'Chapter 5: Moonlit Temple',bg:'temple',npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'Under a full moon, the storm chasers reached the ancient Moonlit Temple.'},
+  {w:'n',e:'Normal',t:['This way. The giants sleep behind the big doors. ...Don\'t ask how I know.']},
+  {w:'q',n:{Hardy:["Why does Morgrem know its way around here so well?", "Angry"],Docile:["Um... I don't mean to be rude, but... I don't think we should trust Morgrem.", "Worried"],Brave:["Keep walking ahead of us, Morgrem. Where we can see you.", "Determined"],Jolly:["Hey, {P}... is it just me, or is Morgrem acting kinda shifty?", "Worried"],Impish:["Funny. A thief who 'just happens' to know every shortcut.", "Normal"],Naive:["Morgrem's being so helpful! I knew it was nice deep down!", "Happy"],Timid:["{P}... Morgrem scares me a little. Can we stay close?", "Worried"],Hasty:["Morgrem, if you're leading us into a trap, I'll know!", "Angry"],Sassy:["Remind me why the berry thief gets to lead the way?", "Normal"],Calm:["It ambushed us once. I'm keeping an eye on it.", "Normal"],Relaxed:["I'm not saying I don't trust Morgrem. ...I'm just saying I'm watching it.", "Normal"],Lonely:["...I don't like how it looks at us. Like it's waiting for something.", "Sad"],Quirky:["Morgrem knows this place too well... it's like it's been here in a dream.", "Worried"]}},
+  {w:'n',e:'Angry',t:['Nobody asked YOU.']},
+  {w:'p',n:{Hardy:["It helped us in the cave. Let's see where it goes.", "Normal"],Docile:["Let's give it a little chance... but stay careful.", "Worried"],Brave:["If it tries anything, we'll handle it.", "Determined"],Jolly:["It's grumpy, but it did save us from the rocks.", "Happy"],Impish:["Relax. If it pulls something, I'll pull something worse.", "Happy"],Naive:["I think it's actually nice, deep down. Just shy about it.", "Happy"],Timid:["I-I'll stay close. I promise.", "Worried"],Hasty:["Let's just get to the giants before the shadow does!", "Determined"],Sassy:["Because it's the only one who knows the way. Unfortunately.", "Normal"],Calm:["Watchful, but fair. That's all we can do for now.", "Normal"],Relaxed:["Fair enough. Let's just keep moving.", "Normal"],Lonely:["...Maybe it's just not used to being around others.", "Sad"],Quirky:["Maybe it's dreamed about this place too.", "Inspired"]}},
+  {t:'Somewhere deep inside the temple, something enormous stirs.',shake:1}]},
+ ch5pre1:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'The first door groans open... and freezing air pours out!',flash:1,shake:1},
+  {t:'Regice rises from the ice, eyes flashing in the ancient code.'},
+  {w:'n',e:'Shouting',t:['The shadow got here first! It\'s waking them up!']},
+  {w:'q',e:'Determined',t:['Then we stop them one by one! Let\'s go!']}]},
+ ch5post1:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'Regice freezes in place, the purple light fading from its eyes.'},
+  {w:'q',e:'Worried',t:['Its eyes are still flashing... like it\'s trying to warn us.']},
+  {w:'n',e:'Shouting',t:['No time! The next door\'s opening!'],shake:1}]},
+ ch5pre2:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'Steel grinds on stone. Registeel marches out of the second door!',flash:1,shake:1},
+  {w:'q',e:'Determined',t:['Another one! Keep going, {P}!']}]},
+ ch5post2:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'Registeel slows... and stops, its body ringing like a bell.'},
+  {t:'Then the last door opens. And the whole temple begins to shake.',shake:1}]},
+ ch5gigas:{reveal:1,npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'Regigigas, the king of the giants, rises from its ancient sleep...',flash:1,shake:1},
+  {t:'...but it moves slowly, barely awake. Its power hasn\'t returned.'},
+  {w:'s',e:'Happy',t:['Hehehe... So THIS is the great Regigigas? How disappointing.'],mshow:1},
+  {t:'A small figure steps out of the giant\'s shadow. Green flames flicker around its head.'},
+  {t:'With one blow, it sends Regigigas crashing to the ground.',flash:1,shake:1,gigasDown:1},
+  {w:'q',e:'Surprised',t:['It... it beat Regigigas in one hit?!']},
+  {w:'s',e:'Normal',t:['The name\'s Marshadow. Nice to finally meet you properly, storm chasers.']},
+  {t:'Marshadow pulls a glowing, silver feather from the rubble.'},
+  {w:'s',e:'Happy',t:['The Lunar Wing. The one thing that keeps nightmares away. Now nothing can stop his dreams.']},
+  {w:'s',e:'Normal',t:['Oh, and you. Morgrem. Your head was SO easy to get into last time...']},
+  {w:'q',n:{Hardy:["Your head was easy to get into? ...So you're working with it!", "Angry"],Docile:["M-Morgrem...? Were you helping it this whole time?", "Sad"],Brave:["I knew it! Morgrem, you traitor!", "Angry"],Jolly:["Wait... what does that mean, Morgrem?!", "Surprised"],Impish:["Ha. I knew that thief was too good to be true.", "Angry"],Naive:["No! Morgrem isn't like that! Leave it alone!", "Determined"],Timid:["I knew it... I knew we couldn't trust it...", "Teary-Eyed"],Hasty:["I KNEW it! I knew it was a trap!", "Shouting"],Sassy:["Of course. Of COURSE the thief was in on it.", "Angry"],Calm:["Wait. Morgrem looks just as scared as we are.", "Worried"],Relaxed:["...Okay. I was hoping I was wrong about this one.", "Sad"],Lonely:["...It was never really with us, was it?", "Sad"],Quirky:["The shadow's been in its dreams too... hasn't it?", "Worried"]}},
+  {w:'n',e:'Shouting',t:['I-I\'m not with it! I\'m NOT! Stay out of my head!']},
+  {w:'s',e:'Happy',t:['Too late. Let\'s see what you look like... all grown up.'],shake:1},
+  {t:'Storm energy pours into Morgrem. It screams... and begins to change.',flash:1,shake:1},
+  {t:'Morgrem evolved into Grimmsnarl... against its will.',mhide:1}]},
+ ch5fpre:{reveal:1,lines:[
+  {w:'b',e:'Normal',t:['...RRRAAAGH!'],shake:1},
+  {w:'s',t:['Have fun, storm chasers. I\'ll be going now.']},
+  {t:'Marshadow vanishes into the shadows with the Lunar Wing.'},
+  {w:'p',n:{Hardy:["Morgrem! Fight it! You're stronger than that thing!", "Determined"],Docile:["Please, Morgrem... come back to us!", "Teary-Eyed"],Brave:["Hang on, Morgrem! We'll knock that shadow right out of you!", "Shouting"],Jolly:["We're getting you back, grumpy! Whether you like it or not!", "Determined"],Impish:["Nobody gets to bully our berry thief except us.", "Determined"],Naive:["We'll save you, Morgrem! That's what friends do!", "Determined"],Timid:["I-it's so big now... but it's still Morgrem in there. I won't run.", "Determined"],Hasty:["Let's get it back, fast!", "Determined"],Sassy:["You'd better be grateful after this, Morgrem.", "Determined"],Calm:["It's being forced. We free it, just like the others.", "Determined"],Relaxed:["Alright, big guy. Let's get you back to normal.", "Determined"],Lonely:["...Nobody should be used like that. Not even Morgrem.", "Determined"],Quirky:["You're still in there, Morgrem. I can tell.", "Determined"]}},
+  {w:'b',e:'Pain',t:['...Don\'t you DARE... lose to me...']},
+  {w:'q',e:'Surprised',t:['...It\'s fighting it.','...It\'s still in there.']}]},
+ ch5post:{reveal:1,lines:[
+  {t:'The storm light fades from Grimmsnarl. It drops to its knees, breathing hard.'},
+  {w:'b',e:'Pain',t:['...I didn\'t ask for your help.']},
+  {w:'b',e:'Normal',t:['...But... thanks. I guess.']},
+  {w:'q',n:{Hardy:["{P}... it's strong. But I don't trust it. Not yet.", "Normal"],Docile:["{P}... I'm sorry, I just don't feel safe with it around.", "Worried"],Brave:["We don't need it, {P}. We've done fine on our own.", "Determined"],Jolly:["I don't know, {P}... I really don't know about this one.", "Worried"],Impish:["Once a thief, always a thief. Your call, {P}... but I'm saying no.", "Normal"],Naive:["{P}, let it come with us! It deserves a real chance!", "Inspired"],Timid:["{P}... please. I don't trust it. Please.", "Teary-Eyed"],Hasty:["We don't have time to babysit it! Let's go!", "Angry"],Sassy:["Absolutely not. ...But it's your call, I suppose.", "Normal"],Calm:["It fought the shadow from inside. But that doesn't make it safe. Think carefully.", "Normal"],Relaxed:["Honestly? I'd rather it didn't. But I'll go along with you.", "Normal"],Lonely:["...I just want it to be us, {P}. Just us.", "Sad"],Quirky:["I have a strange feeling about it. Not good or bad. Just... strange.", "Normal"]}},
+  {t:'Should Grimmsnarl come with you?',choice:['Come with us','Go home'],key:'trustM'},
+  {cond:'trustM',w:'b',e:'Normal',t:['...Hmph. Fine. Somebody has to keep you two alive.']},
+  {cond:'trustM',w:'q',n:{Hardy:["...Fine. But one wrong move, Grimmsnarl.", "Angry"],Docile:["...Okay. If you think so, {P}. I'll try.", "Sad"],Brave:["Hmph. You'd better pull your weight, big guy.", "Normal"],Jolly:["...Okay! Okay. Fresh start, I guess.", "Normal"],Impish:["Ugh. Fine. But I'm counting the berries.", "Sigh"],Naive:["Yay! Welcome to the team, Grimmsnarl!", "Joyous"],Timid:["O-okay... I'll trust you, {P}. Even if I can't trust it.", "Worried"],Hasty:["Fine! Fine! Just keep up!", "Sigh"],Sassy:["Hmph. Don't expect me to be nice to it.", "Normal"],Calm:["...Alright. I'll respect your choice.", "Normal"],Relaxed:["Okay. Your call. Let's see how this goes.", "Normal"],Lonely:["...Okay.", "Sad"],Quirky:["Then let's see what kind of friend it turns out to be.", "Normal"]}},
+  {cond:'trustM',w:'b',e:'Happy',t:['I know a shortcut through the jungle. Marshadow went that way. ...Try to keep up.']},
+  {cond:'!trustM',w:'b',e:'Normal',t:['...Right. Whatever. I didn\'t want to come anyway.']},
+  {cond:'!trustM',t:'Grimmsnarl turned and walked into the dark without another word.'},
+  {cond:'!trustM',w:'q',n:{Hardy:["Good call. We're better off.", "Normal"],Docile:["Thank you, {P}... I feel a little bad, though.", "Sad"],Brave:["Right! We've got this ourselves!", "Determined"],Jolly:["...Okay. I hope it'll be alright on its own.", "Sad"],Impish:["Heh. Bye-bye, berry thief.", "Normal"],Naive:["...Oh. I really hoped it would come with us...", "Sad"],Timid:["Thank you... thank you, {P}.", "Teary-Eyed"],Hasty:["Great! Now let's go!", "Happy"],Sassy:["Finally, some peace and quiet.", "Normal"],Calm:["It's for the best. For now, at least.", "Normal"],Relaxed:["Alright. Just us, then. Like old times.", "Happy"],Lonely:["...Thank you. Just us.", "Happy"],Quirky:["I wonder if we'll see it again someday.", "Normal"]}},
+  {cond:'!trustM',t:'Marshadow\'s trail led south... into a misty swamp.'}]},
+ camp5:{title:'Night at the Temple',bg:'temple',night:1,lines:[
+  {t:'That night, the moon hung low over the broken temple.'},
+  {w:'q',n:{Hardy:["Marshadow. Finally a name for the thing we're hunting.", "Determined"],Docile:["It beat Regigigas so easily... how are we supposed to stop that?", "Worried"],Brave:["Marshadow, huh? Next time, it's going down.", "Determined"],Jolly:["We know its name now! That's progress, right?", "Happy"],Impish:["Stealing a feather that stops nightmares... what's it planning?", "Normal"],Naive:["Why would anyone want to steal something that stops bad dreams?", "Sad"],Timid:["I keep seeing Regigigas fall... over and over...", "Teary-Eyed"],Hasty:["It's always one step ahead! We have to move faster!", "Angry"],Sassy:["Marshadow made a big mistake messing with us.", "Normal"],Calm:["A feather that stops nightmares... and a voice that wants it gone. Those two are connected.", "Normal"],Relaxed:["Today was... a lot. Like, a LOT.", "Sigh"],Lonely:["...It said 'his dreams.' Someone else is out there.", "Worried"],Quirky:["The Lunar Wing... I wonder whose dreams it was protecting.", "Inspired"]}},
+  {w:'p',n:{Hardy:["Then let's not let it stay ahead.", "Determined"],Docile:["Together. We'll figure it out together.", "Determined"],Brave:["It's not winning this.", "Determined"],Jolly:["We'll be okay. We've come this far.", "Happy"],Impish:["Whatever it is, we'll ruin it.", "Normal"],Naive:["Maybe we can still change its mind.", "Inspired"],Timid:["...Me too. But you're here, so I'm okay.", "Teary-Eyed"],Hasty:["Then we leave at dawn. No breaks.", "Determined"],Sassy:["It'll regret it.", "Normal"],Calm:["Then we find out who 'he' is.", "Determined"],Relaxed:["Yeah. Let's rest. Big day tomorrow.", "Normal"],Lonely:["...Whoever it is, we'll face them together.", "Determined"],Quirky:["Maybe someone who really needs to sleep.", "Inspired"]}},
+  {w:'q',np:{Hardy:["Right. Not this time.", "Determined"],Docile:["Always together, {P}.", "Happy"],Brave:["That's the spirit.", "Determined"],Jolly:["Yeah. We really have.", "Happy"],Impish:["Heh. Now you're talking.", "Happy"],Naive:["...I hope you're right, {P}.", "Happy"],Timid:["I'm right here. I'm not going anywhere.", "Happy"],Hasty:["Dawn. Got it.", "Determined"],Sassy:["It really will.", "Normal"],Calm:["Agreed. Rest first, though.", "Normal"],Relaxed:["Big day. Sleep well, {P}.", "Happy"],Lonely:["...Together. Yeah.", "Happy"],Quirky:["...That's a sad thought. And maybe a true one.", "Sad"]}},
+  {t:'{P} dreamed of the dark water again...',dream:1},
+  {t:'The small shadow was gone. Only the eyes remained... and slowly, they opened all the way.',dream:1,eyes:2,shake:1},
+  {t:'...I am waking...',dream:1,eyes:2}]},
+ ch4open:{title:'Chapter 4: Crystal Cave',bg:'cave',lines:[
+  {t:['The storm chasers followed the trail underground, into the glittering Crystal Cave.','Following Magnezone\'s sensors, the storm chasers descended into the Crystal Cave.']},
+  {w:'q',e:'Worried',t:['It\'s so quiet down here... I can hear my own heartbeat.','These crystals are beautiful... but something feels wrong.']},
+  {w:'p',n:{Hardy:["Stay sharp. It's down here somewhere.", "Determined"],Docile:["Let's stay close to each other, okay?", "Worried"],Brave:["Come out, shadow! We know you're here!", "Shouting"],Jolly:["Look how the crystals glow... it's like a sky full of stars.", "Inspired"],Impish:["If I were a sneaky shadow, I'd hide right... there.", "Normal"],Naive:["Hello? Mr. Shadow? We just want to talk!", "Inspired"],Timid:["I-it's so dark... stay close, okay?", "Worried"],Hasty:["Come on, the trail's getting cold!", "Determined"],Sassy:["Hmph. Creepy place for a creepy shadow.", "Normal"],Calm:["Listen. Something is moving in the dark.", "Normal"],Relaxed:["Nice and cool down here, at least.", "Normal"],Lonely:["...Something has been alone down here for a long time. I can feel it.", "Sad"],Quirky:["Every crystal has a little shadow inside it. Did you notice?", "Inspired"]}},
+  {w:'q',e:'Surprised',t:['Wait... did you see that? Something moved!','{P}! Over there, between the crystals!']},
+  {t:'A small dark shape flickers between the crystals... trailing a wisp of green flame.'}]},
+ ch4pre:{lines:[
+  {t:['The shadow leaps out of the crystals!','The darkness peels away from the wall... and lunges!'],flash:1,shake:1},
+  {w:'s',t:['Heh... You followed me all this way? How cute.','So you\'re the ones who keep ruining my fun.']},
+  {w:'q',e:'Determined',t:['It\'s the shadow! It\'s really here!','That\'s it! That\'s what\'s been possessing everyone!']},
+  {w:'s',t:['Let\'s see how long you last. Dodge, little storm chasers!','You can\'t touch me. But I can touch YOU.']},
+  {t:'It can\'t be hurt. Survive!'}]},
+ ch4s1end:{lines:[
+  {t:'The shadow stops... and laughs.'},
+  {w:'s',t:['Not bad. You\'re more fun than the others.','Heh... you\'re tougher than you look.']},
+  {w:'s',t:['But I\'m done playing. Let\'s see you survive THIS.']},
+  {t:'The shadow slams into the cave wall. The whole cavern shudders... the ceiling is coming down!',flash:1,shake:1},
+  {w:'q',e:'Shouting',t:['{P}! The cave is collapsing! RUN!','Rocks! Run, {P}! Run!']}]},
+ ch4morg:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'A small figure bursts out of a side tunnel, hugging an armful of stolen berries.'},
+  {w:'n',e:'Shouting',t:['WHY IS IT ALWAYS YOU TWO?!']},
+  {w:'q',e:'Surprised',t:['Morgrem?! Are those the berries from Seaside Town?!','The looter! I knew it was you!']},
+  {w:'n',e:'Angry',t:['They\'re MY berries now! And this was MY cave, until you brought that creepy shadow down here!']},
+  {w:'p',n:{Hardy:["Run now. Argue later.", "Determined"],Docile:["Please, just come with us! It's not safe!", "Worried"],Brave:["Stick with us if you want to get out alive!", "Determined"],Jolly:["Come on, run with us! We'll get out together!", "Determined"],Impish:["Drop the berries and run, thief!", "Angry"],Naive:["You can come with us! Friends help each other!", "Inspired"],Timid:["W-we have to go! Come on, all of us!", "Worried"],Hasty:["Less talking, more running!", "Shouting"],Sassy:["Fine. You can tag along. Try to keep up.", "Normal"],Calm:["There's no time. If we work together, we all get out.", "Determined"],Relaxed:["Rocks first, berries later. Come on.", "Normal"],Lonely:["...Nobody gets left behind. Not even you.", "Determined"],Quirky:["Hold on to your berries and follow us!", "Determined"]}},
+  {w:'n',e:'Sigh',t:['...Ugh. FINE. I\'m only helping because I don\'t want to get squished. Got it?!']},
+  {t:'Morgrem joined the escape!'}]},
+ ch4cavern:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'The storm chasers burst out of the tunnel... into a huge cavern of glowing crystal.'},
+  {t:'The ground shakes. The far wall cracks... and something enormous begins to move.',shake:1},
+  {w:'n',e:'Surprised',t:['...I really, REALLY hope that\'s just a big rock.']}]},
+ ch4fpre:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'Regirock tears itself free from the stone, its eyes flashing in a strange, ancient pattern!',flash:1,shake:1},
+  {w:'q',e:'Worried',t:['A giant... sealed in the rock? Is THIS what the shadow meant?','It\'s huge! And it\'s glowing purple, just like the others!']},
+  {w:'n',e:'Shouting',t:['That\'s a giant. A REAL giant. ...Fine! Just this once!']},
+  {w:'p',n:{Hardy:["Three of us against one giant. I like those odds.", "Determined"],Docile:["It's been asleep for so long... let's free it gently.", "Determined"],Brave:["A giant?! Now THAT'S a real fight!", "Joyous"],Jolly:["Team-up time! Let's go, everyone!", "Determined"],Impish:["Big, old, and grumpy. Let's wake it up properly.", "Determined"],Naive:["It's been asleep for ages... it must be so confused.", "Worried"],Timid:["It's so huge... b-but there are three of us. We can do this.", "Determined"],Hasty:["Let's take it down fast!", "Determined"],Sassy:["Morgrem, try not to get squished.", "Normal"],Calm:["Stay spread out. Don't let it hit all three of us at once.", "Determined"],Relaxed:["Okay. Big rock. We can handle a big rock.", "Determined"],Lonely:["...We're stronger together. Let's prove it.", "Determined"],Quirky:["It's been dreaming in the stone for centuries... let's wake it gently.", "Inspired"]}},
+  {w:'q',e:'Determined',t:['Here it comes!','Together! All three of us!']}]},
+ ch4post:{npc:{id:'0860',name:'Morgrem',at:99,col:'#ff8aa8'},lines:[
+  {t:'The purple glow fades from Regirock\'s eyes... and it slowly sinks back into the stone, still and quiet.'},
+  {w:'s',t:['Not bad... not bad at all.']},
+  {w:'q',e:'Surprised',t:['The shadow! It was watching the whole time!','There! On the ledge!']},
+  {w:'s',t:['But that was only the first one. The giants are waking... and you\'re already too late.','One giant down. More to go. The old temple is waiting for me.']},
+  {t:'The shadow melts into the dark and is gone.'},
+  {w:'n',e:'Normal',t:['...You two really fight things like that every day?']},
+  {w:'q',e:'Normal',t:['Lately? Yeah.','More often than we\'d like.']},
+  {w:'n',e:'Angry',t:['...That shadow wrecked MY cave. Nobody wrecks my cave.']},
+  {w:'n',e:'Sigh',t:['So I\'m coming with you. Not because I like you! I just want to see it get what it deserves.']},
+  {w:'q',e:'Happy',t:['Welcome to the team, Morgrem.','Glad to have you, Morgrem.']},
+  {w:'n',e:'Angry',t:['It\'s NOT a team. ...I\'m just walking the same way as you.'],morg:1},
+  {t:'And so, the storm chasers set out for the Moonlit Temple...'}]},
+ camp4:{title:'Night at the Cave',bg:'cave',night:1,lines:[
+  {t:'That night, they camped at the mouth of the cave, too tired to go any further. Morgrem fell asleep on its berry pile.'},
+  {w:'q',n:{Hardy:["It talks. It laughs. It's playing with us.", "Angry"],Docile:["That shadow... it sounded almost happy to hurt everyone.", "Sad"],Brave:["Next time we see it, it won't get away.", "Determined"],Jolly:["We got out of a collapsing cave! That's something, right?", "Happy"],Impish:["It thinks it's so clever. We'll see about that.", "Normal"],Naive:["It sounded lonely to me. Is that strange?", "Sad"],Timid:["I was so scared in there... I don't know how you stayed so brave.", "Teary-Eyed"],Hasty:["'Too late,' it said. We'll see about that.", "Determined"],Sassy:["That shadow has a big mouth. I can't wait to shut it.", "Normal"],Calm:["It wants us to chase it. That worries me.", "Worried"],Relaxed:["Today was... a lot. Even for me.", "Sigh"],Lonely:["When it laughed... it sounded like someone who's been alone a long time.", "Sad"],Quirky:["It said 'giants.' I wonder how long they've been asleep.", "Inspired"]}},
+  {w:'p',n:{Hardy:["Then we stop playing its game.", "Determined"],Docile:["We'll stop it. For everyone it's hurt.", "Determined"],Brave:["It won't get away next time.", "Determined"],Jolly:["We'll be okay. We always are.", "Happy"],Impish:["Let it laugh. We'll get the last one.", "Normal"],Naive:["Maybe... maybe it doesn't have to be like this.", "Sad"],Timid:["I wasn't brave. I just didn't want to leave you.", "Teary-Eyed"],Hasty:["Then we have to be faster.", "Determined"],Sassy:["It'll regret messing with us.", "Normal"],Calm:["Then we'll need a plan before the temple.", "Determined"],Relaxed:["Yeah. Let's rest while we can.", "Normal"],Lonely:["...I know what that's like.", "Sad"],Quirky:["Long enough to forget how to wake up, maybe.", "Inspired"]}},
+  {w:'q',np:{Hardy:["Right. On our terms next time.", "Determined"],Docile:["For everyone. Together.", "Determined"],Brave:["Count on it.", "Determined"],Jolly:["Yeah. We always are.", "Happy"],Impish:["Heh. That's the spirit.", "Happy"],Naive:["...Maybe. I hope so.", "Sad"],Timid:["...That IS brave, {P}.", "Happy"],Hasty:["Faster tomorrow. Sleep tonight.", "Normal"],Sassy:["Heh. It really will.", "Happy"],Calm:["We'll make one together.", "Determined"],Relaxed:["Yeah. Sleep well, {P}.", "Happy"],Lonely:["...You're not alone anymore. Neither am I.", "Happy"],Quirky:["...You say the strangest, nicest things.", "Happy"]}},
+  {t:'{P} drifted off to sleep...'},
+  {t:'The dark water again. The eyes... and the small shadow, kneeling beside them.',dream:1,eyes:3},
+  {t:'Then, slowly... the small shadow turned to look at {P}.',dream:1,eyes:3,shake:1},
+  {t:'{P} woke with a jolt. The fire had gone out.',flash:1},
+  {w:'s',t:['Boo.'],shake:1},
+  {w:'q',e:'Shouting',t:['{P}! Wake up! It\'s here!','It followed us! Get up!']},
+  {w:'s',t:['Did you really think I\'d let you sleep?','Rest time\'s over, storm chasers.']}]},
+ ch4flee:{lines:[
+  {t:'The shadow stops among the trees... breathing hard.'},
+  {w:'s',t:['...Heh. You really don\'t give up, do you?']},
+  {w:'s',t:['Fine. Go to the temple. Wake the giants for me... or try to stop me. Either way, I win.']},
+  {t:'With a flicker of green flame, the shadow vanishes into the night.'},
+  {w:'q',e:'Worried',t:['...It\'s getting bolder, {P}.','...It knows exactly where we\'re going.']}]},
+ ch3ferry:{title:'Chapter 3: Power Plant',bg:'sea',ferry:1,npc:{id:'0131/0000/0001',pid:'0131/0000/0001',name:'Lapras',at:0,hide:1,col:'#ffb0d8'},lines:[
+  {t:['The next morning, the Lapras family offered the storm chasers a ride across the bay.','At sunrise, the giant Lapras carried the storm chasers out across the calm sea.']},
+  {w:'n',e:'Happy',t:['Hold on tight, little ones. The power plant is just across the bay.']},
+  {w:'q',e:'Happy',t:['The wind feels amazing out here!','Look how far we\'ve come, {P}!']},
+  {w:'p',n:{Hardy:["Thanks for the ride. We owe you one.", "Happy"],Docile:["Thank you so much for helping us.", "Happy"],Brave:["Full speed ahead!", "Joyous"],Jolly:["This is so much fun!", "Joyous"],Impish:["Heh. Beats walking.", "Happy"],Naive:["I've never ridden on a Lapras before! This is amazing!", "Joyous"],Timid:["Th-the water's so deep... I'm okay. I'm okay.", "Worried"],Hasty:["Can you go any faster?!", "Happy"],Sassy:["...Okay. This is nice. I'll admit it.", "Normal"],Calm:["The sea is so calm now. Hard to believe it was storming yesterday.", "Normal"],Relaxed:["Now THIS is how you travel.", "Happy"],Lonely:["...It's nice. Being carried somewhere, together.", "Happy"],Quirky:["I wonder what the fish think of us up here.", "Inspired"]}},
+  {w:'n',e:'Normal',t:['You two have grown so much since you arrived... I can feel a strong energy around you.']},
+  {if:'evo',w:'q',e:'Surprised',t:['Huh...? Something feels... different. My whole body feels warm...']},
+  {if:'noevo',w:'q',e:'Surprised',t:['Huh...? Something feels different... like power is flowing through me...']},
+  {if:'evo',t:'{Q0} is glowing!',evo:1},
+  {if:'noevo',t:'{Q} is glowing!',evo:1},
+  {if:'evo',t:'{Q0} evolved into {Q}!'},
+  {if:'noevo',t:'{Q} is overflowing with power!'},
+  {if:'evo',w:'q',e:'Joyous',t:['{P}! Look at me! I evolved!','I... I evolved! I feel so strong!']},
+  {if:'noevo',w:'q',e:'Joyous',t:['{P}! I feel stronger than ever!']},
+  {w:'p',n:{Hardy:["Heh. Looking strong, partner.", "Happy"],Docile:["Wow... you look amazing!", "Joyous"],Brave:["Awesome! Now we're unstoppable!", "Joyous"],Jolly:["Woohoo! That's so cool!", "Joyous"],Impish:["Heh. Don't let it go to your head.", "Happy"],Naive:["Whoa! Will I get stronger like that too someday?", "Inspired"],Timid:["Wow... you're so strong now. I'm really happy for you.", "Teary-Eyed"],Hasty:["Yes! Let's test it out right now!", "Joyous"],Sassy:["...Not bad. Not bad at all.", "Happy"],Calm:["Your energy feels completely different now. Impressive.", "Normal"],Relaxed:["Look at you! Nice.", "Happy"],Lonely:["...I'm proud of you. Really.", "Teary-Eyed"],Quirky:["You look so different... but you're still you.", "Happy"]}},
+  {w:'n',e:'Happy',t:['There it is. The old power plant. Be careful, storm chasers.']}]},
+ ch3open:{title:'',bg:'plant',npc:{id:'0081',name:'Magnemite',at:2,sz:30,col:'#c8d8e8'},lines:[
+  {t:['Lapras dropped them off on the shore, and the old power plant loomed out of the storm.','On the far shore, the old power plant hummed in the storm.']},
+  {w:'q',e:'Surprised',t:['The lights are flickering on and off... is anyone still in there?','Listen... the whole building is humming. Something is still running inside.']},
+  {w:'n',e:'Worried',t:['Bzzt... visitors? Please... help... The plant... is overloading...']},
+  {w:'q',e:'Worried',t:['What happened here?','Hey, it\'s okay. Slow down. What\'s wrong?']},
+  {w:'n',e:'Sad',t:['Our leader, Magnezone... went into the storm to protect the generators. Now it won\'t stop... the power keeps rising... bzzt...']},
+  {w:'n',e:'Worried',t:['And something else lives in the wires now. It laughs... and the lights go out...']},
+  {w:'p',n:{Hardy:["Then we shut it down. Show us the way.", "Determined"],Docile:["That sounds dangerous... but we can't just leave you.", "Worried"],Brave:["An overloading power plant? Sounds like our kind of job!", "Determined"],Jolly:["Don't worry, little Magnemite! We've got this!", "Happy"],Impish:["Something laughing in the wires, huh? Let's see who gets the last laugh.", "Normal"],Naive:["Maybe the thing in the wires is just lonely too?", "Inspired"],Timid:["S-something in the wires...? ...O-okay. I'll go. I'll be brave.", "Worried"],Hasty:["Then there's no time to lose! Let's go, let's go!", "Shouting"],Sassy:["Fine. Lead the way. And stay close.", "Normal"],Calm:["If the power keeps rising, we don't have much time. Carefully, but quickly.", "Determined"],Relaxed:["Alright, alright. One power plant, coming up.", "Normal"],Lonely:["...Nobody should be left alone in a place like this. We'll help.", "Determined"],Quirky:["A building that hums and laughs... it's almost like it's alive.", "Inspired"]}},
+  {w:'q',np:{Hardy:["Ha. That's my partner.", "Happy"],Docile:["We'll be careful. I promise.", "Determined"],Brave:["That's the spirit! Let's go!", "Joyous"],Jolly:["Hehe. Let's do this!", "Happy"],Impish:["Careful, {P}. Whatever it is, it plays dirty.", "Determined"],Naive:["Maybe... but let's be careful anyway, okay?", "Worried"],Timid:["I'll be right beside you, {P}. The whole time.", "Determined"],Hasty:["Wait for me!", "Surprised"],Sassy:["Heh. Right behind you.", "Happy"],Calm:["Agreed. Let's go.", "Determined"],Relaxed:["Heh. You make it sound so easy, {P}.", "Happy"],Lonely:["...Right. Nobody gets left behind.", "Determined"],Quirky:["...Let's hope it's the friendly kind of alive.", "Worried"]}},
+  {w:'n',e:'Happy',t:['Thank you... bzzt... Follow the lights...']}]},
+ ch3pre:{lines:[
+  {t:['The lights cut out... and something zips out of the wires!','Sparks fly from a broken panel... and a Rotom bursts out, cackling!'],flash:1,shake:1},
+  {w:'b',e:'Joyous',t:['Kekeke! New toys! Wanna play? Wanna play?!','Bzzzt! Kekeke! Visitors! I LOVE visitors!']},
+  {w:'q',e:'Determined',t:['Are you the one making the lights go out?','You\'re the thing laughing in the wires!']},
+  {w:'b',e:'Happy',t:['Me? I just live here! ...But the shadow says you\'re not allowed in. So... ZAP!','The shadow in the wires says no visitors allowed! Kekeke, sorry!']},
+  {w:'p',n:{Hardy:["Then we'll go through you.", "Determined"],Docile:["W-wait, please! We just want to help!", "Worried"],Brave:["Ha! Bring it on, little spark!", "Shouting"],Jolly:["You're kinda fun, but we're still gonna beat you!", "Happy"],Impish:["Two can play the pranking game.", "Happy"],Naive:["A shadow in the wires? Can we meet it?", "Inspired"],Timid:["I-it's so fast... okay. Okay. I can do this.", "Determined"],Hasty:["Then let's see who's faster!", "Determined"],Sassy:["Zap me and you'll regret it.", "Angry"],Calm:["It's being controlled, like the others. Stay focused.", "Determined"],Relaxed:["Alright, little guy. Let's get this over with.", "Normal"],Lonely:["...You're being used. We'll set you free.", "Determined"],Quirky:["A ghost that lives in machines... I wonder what it dreams about.", "Inspired"]}},
+  {w:'b',e:'Joyous',t:['Kekeke! Catch me if you can!']}]},
+ ch3mid:{lines:[
+  {t:'{B} crackles... and the storm light fizzles out of it.'},
+  {w:'b',e:'Dizzy',t:['Bzzt... ow... huh? Why does my whole body tingle?','Whoa... my head is all staticky. What happened?']},
+  {w:'q',e:'Normal',t:['The shadow was controlling you.','Something in the storm was using you.']},
+  {w:'b',e:'Worried',t:['The shadow... oh. I remember now. It was weird... it copied my moves. Perfectly. Like a reflection that moves on its own.']},
+  {w:'b',e:'Shouting',t:['And it went deeper in, to Magnezone! If Magnezone overloads, the whole plant goes BOOM! You have to hurry!'],shake:1},
+  {w:'p',n:{Hardy:["A shadow that copies moves... Then we'll just have to be faster than it.", "Determined"],Docile:["A shadow that copies you...? That's so scary...", "Worried"],Brave:["Let it copy me all it wants. I'll still win.", "Determined"],Jolly:["A copycat shadow? That's... actually really creepy.", "Surprised"],Impish:["A copycat, huh? Then it's going to pick up some bad habits from me.", "Normal"],Naive:["Maybe it copies others because it doesn't know who it is?", "Inspired"],Timid:["It copies... everything? Even... us?", "Worried"],Hasty:["Then let's hurry before the plant blows!", "Shouting"],Sassy:["Copying everyone else. How unoriginal.", "Normal"],Calm:["It hides in others and copies them... it's learning from everyone it touches.", "Normal"],Relaxed:["A copycat shadow and an exploding power plant. Okay. One thing at a time.", "Normal"],Lonely:["...Always borrowing someone else's shape. Like it doesn't have one of its own.", "Sad"],Quirky:["A shadow that copies... maybe it's searching for its own reflection.", "Inspired"]}},
+  {w:'q',e:'Determined',t:['Come on, {P}! Before it\'s too late!','Let\'s go! Magnezone needs us!']},
+  {t:['Deep inside the plant, the generators begin to howl...','The power plant shudders. The storm is building inside its walls.'],shake:1}]},
+ ch3fpre:{npc:{id:'0081',name:'Magnemite',at:99,sz:30,col:'#c8d8e8'},lines:[
+  {t:['Electricity arcs across the room... and Magnezone rises from the generator core!','The generators scream... and a massive Magnezone floats up, crackling with storm light!'],flash:1,shake:1},
+  {w:'b',e:'Angry',t:['...INTRUDERS... DETECTED... SHADOW... PROTOCOL... ENGAGED...','...ALL... VISITORS... MUST... BE... REMOVED...']},
+  {w:'n',e:'Teary-Eyed',t:['B-bzzt! Leader! It\'s us! Please stop!']},
+  {w:'b',e:'Pain',t:['...MAGNEMITE...? ...ERROR... ERROR... OVERRIDE... DENIED...'],shake:1},
+  {w:'p',n:{Hardy:["Hang on. We'll shut that shadow down.", "Determined"],Docile:["Please, Magnezone... let us help you.", "Determined"],Brave:["Time to pull the plug on that shadow!", "Shouting"],Jolly:["We'll fix you right up, Magnezone!", "Determined"],Impish:["Override THIS.", "Determined"],Naive:["It's fighting it! I can see it fighting it!", "Inspired"],Timid:["It's so big... b-but it needs us. I won't run.", "Determined"],Hasty:["We have to stop it before it blows!", "Determined"],Sassy:["Shadow or not, you're not blowing anything up today.", "Determined"],Calm:["It's resisting the shadow. We can reach it.", "Determined"],Relaxed:["Okay. Deep breath. Let's do this.", "Determined"],Lonely:["...You're not alone in there. We're here.", "Determined"],Quirky:["Even machines can be scared... Let's save it.", "Determined"]}},
+  {w:'q',e:'Determined',t:['Together, {P}! Let\'s power it down!','Here it comes! Stay with me, {P}!']}]},
+ ch3post:{npc:{id:'0081',name:'Magnemite',at:99,sz:30,col:'#c8d8e8'},lines:[
+  {t:'The storm light flickers out of Magnezone... and the generators slowly fall silent.'},
+  {w:'b',e:'Sad',t:['...Systems... restored. ...Magnemite? You are... unharmed?']},
+  {w:'n',e:'Joyous',t:['Leader! You\'re back! Bzzt bzzt!']},
+  {w:'p',n:{Hardy:["Good. Everyone's safe.", "Happy"],Docile:["Thank goodness... everyone's okay.", "Happy"],Brave:["Three for three! Nothing can stop us!", "Joyous"],Jolly:["Yay! The whole team's back together!", "Joyous"],Impish:["Heh. Not bad, if I say so myself.", "Happy"],Naive:["See? Everyone gets their family back!", "Joyous"],Timid:["We did it... we really did it...", "Teary-Eyed"],Hasty:["Phew! Just in time!", "Happy"],Sassy:["...Hmph. Nice work, everyone.", "Normal"],Calm:["The plant is stable. That was close.", "Normal"],Relaxed:["Phew. Okay. That was a lot. ...But we did it.", "Happy"],Lonely:["...They're together again. That's what matters.", "Happy"],Quirky:["The humming stopped... it's so peaceful now.", "Happy"]}},
+  {w:'q',e:'Happy',t:['We did it, {P}. Three times now.','Another one saved. I\'m so proud of us.']},
+  {w:'b',e:'Normal',t:['The shadow fled the moment you struck me. But my sensors detected two trails. One sank deep underground, toward the crystal caves. The other raced north, into the jungle.']},
+  {w:'q',e:'Worried',t:['Two trails? ...Which one is the real one?','It split up? Or is one of them a trick?']},
+  {w:'b',e:'Normal',t:['Unknown. Choose carefully, storm chasers.']},
+  {w:'n',e:'Happy',t:['Thank you! Bzzt! Come back and visit!']},
+  {t:'And so, the storm chasers found themselves at a crossroads...'}]},
+ camp3:{title:'Night on the Hill',bg:'plant',night:1,lines:[
+  {t:'That night, they camped on a hill overlooking the quiet power plant.'},
+  {w:'q',n:{Hardy:["Underground or the jungle... either way, we'll catch it.", "Determined"],Docile:["I keep thinking about that shadow... copying everyone it touches.", "Worried"],Brave:["Two trails just means twice the adventure!", "Joyous"],Jolly:["We've saved three whole places now! Can you believe it?", "Joyous"],Impish:["A copycat shadow. Bet it's never met anyone like us.", "Happy"],Naive:["I wonder what the shadow is like when it's not hiding in someone.", "Inspired"],Timid:["Three fights... and I'm still here. I didn't think I'd make it this far.", "Happy"],Hasty:["I can't sleep! I just want to get going already!", "Surprised"],Sassy:["...You've gotten stronger, you know. I noticed.", "Normal"],Calm:["It split its trail on purpose. It knows we're following it.", "Normal"],Relaxed:["Stars, a warm fire, no exploding power plant. Not bad.", "Happy"],Lonely:["...It's strange. A few days ago I was alone. Now I have someone to sit by the fire with.", "Happy"],Quirky:["Do shadows have shadows? I've been wondering all day.", "Normal"]}},
+  {w:'p',n:{Hardy:["We'll catch it. We always do.", "Determined"],Docile:["Me too... but we'll face it together.", "Determined"],Brave:["Bring on the next one!", "Joyous"],Jolly:["Hehe. We make a pretty great team.", "Joyous"],Impish:["Heh. It's going to regret ever starting this.", "Happy"],Naive:["Maybe someday we'll find out.", "Inspired"],Timid:["...I'm glad I didn't give up.", "Happy"],Hasty:["Tomorrow we pick a trail and GO!", "Determined"],Sassy:["...Thanks. You too.", "Normal"],Calm:["Then we'll have to be smarter than it.", "Determined"],Relaxed:["Yeah. Nights like this are the best part.", "Happy"],Lonely:["...I'm glad things are different now.", "Happy"],Quirky:["I'd like to think every shadow has someone looking out for it.", "Inspired"]}},
+  {w:'q',np:{Hardy:["Heh. Yeah. We do.", "Happy"],Docile:["Always, {P}.", "Happy"],Brave:["That's what I like to hear!", "Joyous"],Jolly:["The best team!", "Joyous"],Impish:["Ha. I'd hate to be on your bad side.", "Happy"],Naive:["I hope so, {P}.", "Happy"],Timid:["I'm glad too. Really glad.", "Teary-Eyed"],Hasty:["Sleep first, {P}. Please.", "Sigh"],Sassy:["...Thanks. I mean it.", "Happy"],Calm:["We will. Together.", "Determined"],Relaxed:["Yeah. They really are.", "Happy"],Lonely:["...Me too. More than you know.", "Teary-Eyed"],Quirky:["...That's a nice thought, {P}.", "Happy"]}},
+  {t:'Far away, two bolts of purple lightning split the sky... one over the mountains, one over the jungle.',flash:1,shake:1},
+  {t:'{P} dreamed of the dark water again...',dream:1},
+  {t:'The eyes were there... and beside them, something small was kneeling in the dark.',dream:1,eyes:3},
+  {t:'...it is almost time...',dream:1,eyes:2,shake:1}]},
  ch2open:{title:'Chapter 2: Seaside',bg:'beachtown',npc:{id:'0131',name:'Little Lapras',at:7,sz:34,col:'#8ad8ff'},lines:[
   {t:['The next morning, the two storm chasers set off toward the coast.','By sunrise, the storm chasers were already on the road west.']},
   {w:'q',e:'Worried',t:['{P}, you look tired... Bad dream?','Hey, you okay? You were tossing and turning all night.']},
@@ -1072,28 +1382,33 @@ const SCENES={
   {t:['And so, the {N} {P} and {his} partner {Q} set out toward the storm...','And so, {P} took {his} first step as a storm chaser, with {Q} right beside {him}...']},
   {t:'(To be continued!)'}]}};
 let SCN=null,STORY=null,lastStoryCh=0;
-function storyStart(id,o={}){const S=SAVE.story||{k:'pikachu',partner:'eevee',nature:'Hardy'};SCN={fin:o.fadeIn?QMS():0,sc:SCENES[id],i:-1,pk:S.k,qk:S.partner,nat:S.nature+(S.nature2?' & '+S.nature2:''),ret:o.ret||state,ts:0,typing:false,tin:QMS(),done:false,sh:0,ov:!!o.ov,bossD:o.boss,onEnd:o.onEnd,endTxt:o.endTxt};
+// the partner can evolve during the story (qStage); a partner with no evolution gets a power boost instead (qBoost)
+const qRow=()=>ROSTER.find(r=>r.key===(SAVE.story&&SAVE.story.partner))||ROSTER[0],qSt=()=>Math.min((SAVE.story&&SAVE.story.qStage)||0,qRow().ids.length-1),
+ qId=()=>qRow().ids[qSt()],qName=()=>qRow().names[qSt()],qCanEvo=()=>qRow().ids.length>1+qSt(),pRow=()=>ROSTER.find(r=>r.key===(SAVE.story&&SAVE.story.k))||ROSTER[0],pSt=()=>{const r=pRow(),lv=(SAVE.story&&SAVE.story.lv)||1;let st=0;while(st<r.ids.length-1&&r.evo[st]!=null&&lv>=r.evo[st])st++;return st},pName=()=>pRow().names[pSt()],pId=()=>pRow().ids[pSt()],qPow=()=>((SAVE.story&&SAVE.story.qStage)||0)+((SAVE.story&&SAVE.story.qBoost)||0);
+function storyStart(id,o={}){if(!SCENES[id]){console.warn('missing scene',id);if(o.onEnd)o.onEnd();return}const S=SAVE.story||{k:'pikachu',partner:'eevee',nature:'Hardy'};SCN={fin:o.fadeIn?QMS():0,sc:SCENES[id],i:-1,pk:S.k,qk:S.partner,nat:S.nature+(S.nature2?' & '+S.nature2:''),ret:o.ret||state,ts:0,typing:false,tin:QMS(),done:false,sh:0,ov:!!o.ov,bossD:o.boss,onEnd:o.onEnd,endTxt:o.endTxt};
  const nat1=S.nature||'Hardy',nat2=Object.keys(NATURES).find(n=>NATURES[n].ks.includes(S.partner))||'Jolly',pk=a=>a[Math.floor(Math.random()*a.length)];
  // combo natures take turns line by line (random which side speaks first), so a Timid+Relaxed hero is shy AND lazy
  let pj=Math.random()<.5?0:1,lastPN=nat1;const pNat=()=>{const n=S.nature2&&(pj++%2)?S.nature2:nat1;lastPN=n;return n};
- SCN.sc={...SCN.sc,lines:SCN.sc.lines.map(L=>{const o={...L};if(L.n){const v=L.n[L.w==='q'?nat2:pNat()]||L.n.Hardy;o.t=v[0];o.e=v[1]}else if(L.np){const v=L.np[lastPN]||L.np.Hardy;o.t=v[0];o.e=v[1]}else if(Array.isArray(L.t))o.t=pk(L.t);return o})};
- for(const k of[SCN.pk,SCN.qk])load(k===SCN.pk?gId(pidOf(k)):pidOf(k));if(!SCN.ov)storyBgFor(SCN.sc.bg||'forest');state='story';stNext()}
-function stName(w){if(w==='b')return SCN.bossD?SCN.bossD.name:'';if(w==='n')return SCN.sc.npc?SCN.sc.npc.name:'';const k=w==='p'?SCN.pk:w==='q'?SCN.qk:w;const e=ROSTER.find(r=>r.key===k);return e?e.names[0]:''}
+ const ce=qCanEvo();SCN.sc={...SCN.sc,lines:SCN.sc.lines.filter(L=>!L.if||(L.if==='evo')===ce).map(L=>{const o={...L};if(L.flirt){o.t=flirtLine()}else if(L.insult){o.t=insultLine()}else if(L.n){const v=L.n[L.w==='q'?nat2:pNat()]||L.n.Hardy;o.t=v[0];o.e=v[1]}else if(L.np){const v=L.np[lastPN]||L.np.Hardy;o.t=v[0];o.e=v[1]}else if(L.np0){const v=L.np0[nat2]||L.np0.Hardy;o.t=v[0];o.e=v[1]}else if(Array.isArray(L.t))o.t=pk(L.t);return o})};
+ for(const k of[SCN.pk,SCN.qk])load(k===SCN.pk?gId(pidOf(k)):pidOf(k));load(gId(pId()));if(!SCN.ov)storyBgFor(SCN.sc.bg||'forest');state='story';stNext()}
+function stName(w){if(w==='s')return SCN&&SCN.sc.reveal?'Marshadow':'???';if(w==='b')return SCN.bossD?SCN.bossD.name:'';if(w==='n')return SCN.sc.npc?SCN.sc.npc.name:'';if(w==='q')return qName();if(w==='p')return pName();const k=w==='p'?SCN.pk:w==='q'?SCN.qk:w;const e=ROSTER.find(r=>r.key===k);return e?e.names[0]:''}
 // pronouns follow the quiz's boy/girl answer: {he} {him} {his} {himself} (capitalize the token for a capital), {g:boy text|girl text}
 const PRON={he:['he','she'],him:['him','her'],his:['his','her'],himself:['himself','herself']};
 function stFill(t){const f=((SAVE.story&&SAVE.story.g)||SAVE.gender)==='f'?1:0;
  return t.replace(/\{g:([^|}]*)\|([^}]*)\}/g,(_,a,b)=>f?b:a).replace(/\{(he|him|his|himself|He|Him|His|Himself)\}/g,(_,w)=>{const r=PRON[w.toLowerCase()][f];return w[0]===w[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r})
-  .replace(/\{P\}/g,stName('p')).replace(/\{Q\}/g,stName('q')).replace(/\{N\}/g,SCN.nat).replace(/\{B\}/g,stName('b'))}
-function stNext(){SCN.i++;if(SCN.i>=SCN.sc.lines.length){if(SCN.ov){const f=SCN.onEnd;state=SCN.ret;SCN=null;if(f)f();return}SCN.done=true;SCN.tout=QMS();return}const L=SCN.sc.lines[SCN.i];SCN.ts=QMS();SCN.lc=0;SCN.typing=true;if(L.shake)SCN.sh=18;if(L.flash)SCN.fl=22;{const pv=SCN.sc.lines[SCN.i-1];if(L.dream&&!(pv&&pv.dream))SCN.bk=QMS()}if(L.sfx)sfx(L.sfx)}
-function storyTap(){if(!SCN)return;if(SCN.done){const f=SCN.onEnd;state=SCN.ret==='story'?'debug':SCN.ret;SCN=null;if(f)f();return}if(QMS()-SCN.tin<500)return;if(SCN.typing){SCN.ts=-1e9;return}sfx('cursor');stNext()}
-function storyKey(k){if(k==='escape'&&!(SCN&&(SCN.ov||SCN.onEnd))){state=SCN?.ret||'debug';SCN=null;return}if(k==='enter'||k===' '||k==='z')storyTap()}
+  .replace(/\{P\}/g,stName('p')).replace(/\{Q0\}/g,qRow().names[Math.max(0,qSt()-(SCN&&SCN.evoDone?1:0))]).replace(/\{Q\}/g,stName('q')).replace(/\{N\}/g,SCN.nat).replace(/\{B\}/g,stName('b'))}
+function stNext(){SCN.i++;{const L=SCN.sc.lines[SCN.i];if(L&&L.morg&&SAVE.story){SAVE.story.morgrem=1;saveGame()}if(L&&L.mshow&&STORY){STORY.mshow={x:W/2+78,y:H*.32,x0:W/2+78};burst(W/2+78,H*.32,'#1a0a2a',18,3)}if(L&&L.gigasDown&&STORY&&STORY.actor){STORY.gfall=QMS();if(STORY.mshow)STORY.mshow.dash=QMS()}if(L&&L.mhide&&STORY)STORY.mshow=null;if(L&&L.actorGone&&STORY&&STORY.actor){burst(STORY.actor.x,STORY.actor.y,'#1a0a2a',24,4);STORY.actor=null}if(L&&L.gpos&&STORY&&STORY.m2){STORY.m2.pos=QMS()}if(L&&L.gfree&&STORY&&STORY.m2){STORY.m2.pos=0;burst(STORY.m2.fx,STORY.m2.fy,'#ff8ad8',24,4)}if(L&&L.grimm&&STORY){STORY.m2={fx:P.x+40,fy:P.y+30,cd:30,id:'0861'};load('0861')}}while(SCN.i<SCN.sc.lines.length&&SCN.sc.lines[SCN.i].cond&&!stCond(SCN.sc.lines[SCN.i].cond))SCN.i++;if(SCN.i>=SCN.sc.lines.length){if(SCN.ov){const f=SCN.onEnd;state=SCN.ret;SCN=null;if(f)f();return}SCN.done=true;SCN.tout=QMS();return}const L=SCN.sc.lines[SCN.i];SCN.ts=QMS();SCN.lc=0;SCN.typing=true;if(L.shake)SCN.sh=18;if(L.flash)SCN.fl=22;if(L.evo)SCN.evoStart=QMS();{const pv=SCN.sc.lines[SCN.i-1];if(L.dream&&!(pv&&pv.dream))SCN.bk=QMS()}if(L.sfx)sfx(L.sfx)}
+function stCond(c){const S=SAVE.story||{};if(c==='male')return S.g==='m';if(c==='!male')return S.g!=='m';return c[0]==='!'?!S[c.slice(1)]:!!S[c]}
+function storyChoose(i){const L=SCN.sc.lines[SCN.i];SAVE.story[L.key]=i===0?1:0;saveGame();sfx('ok');SCN.choosing=0;stNext()}
+function storyTap(pt){if(!SCN)return;if(STORY&&STORY.gfall&&QMS()-STORY.gfall<1600)return;if(SCN.choosing){if(pt&&SCN.cb)for(let i=0;i<2;i++){const b=SCN.cb[i];if(inR(pt,b[0],b[1],b[2],b[3])){storyChoose(i);return}}return}if(SCN.evoStart&&!SCN.evoDone)return;if(SCN.done){const f=SCN.onEnd;state=SCN.ret==='story'?'debug':SCN.ret;SCN=null;if(f)f();return}if(QMS()-SCN.tin<500)return;if(SCN.typing){SCN.ts=-1e9;return}sfx('cursor');stNext()}
+function storyKey(k){if(SCN&&SCN.choosing){if(k==='1')storyChoose(0);if(k==='2')storyChoose(1);return}if(k==='escape'&&!(SCN&&(SCN.ov||SCN.onEnd))){state=SCN?.ret||'debug';SCN=null;return}if(k==='enter'||k===' '||k==='z')storyTap()}
 // top-down scene backdrop: borrow the zone tile art from makeBg() for any biome
 const SBG=document.createElement('canvas');
 function storyBgFor(id,cv=SBG){const bi=Math.max(0,BIOMES.findIndex(z=>z.id===id)),pd=typeof dir!=='undefined'?dir:undefined;
  dir={biome:bi,t:0,loop:0,slot:0,bgId:BIOMES.some(z=>z.id===id)?null:id};makeBg();cv.width=bg.width;cv.height=bg.height;cv.getContext('2d').drawImage(bg,0,0);dir=pd;makeBg()}
 const DSEA=document.createElement('canvas'),DLO=document.createElement('canvas');
 function drawStoryBG(night){const t=performance.now()/1000;
- ctx.save();ctx.setTransform(SCX,0,0,SCY,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(SBG,0,0);ctx.restore();
+ ctx.save();ctx.setTransform(SCX,0,0,SCY,0,0);ctx.imageSmoothingEnabled=false;if(SCN&&SCN.sc.ferry){const oy=(t*14)%SBG.height;ctx.drawImage(SBG,0,oy-SBG.height);ctx.drawImage(SBG,0,oy)}else ctx.drawImage(SBG,0,0);ctx.restore();
  // stormy tint, drifting cloud shadows, rain, lightning
  ctx.fillStyle='rgba(30,20,70,.38)';ctx.fillRect(0,0,W,H);
  ctx.fillStyle='rgba(10,5,30,.22)';for(let i=0;i<3;i++){const x=((t*14+i*140)%(W+200))-100,y=60+i*120;ctx.beginPath();ctx.ellipse(x,y,90,40,0,0,7);ctx.fill()}
@@ -1113,6 +1428,7 @@ function drawDream(eyes){const t=performance.now()/1000,f=3,w=Math.ceil(W/f),h=M
  const dh=DSEA.height/f,sy=((t*6)%DSEA.height)/f;q.drawImage(DSEA,0,-sy,w,dh);q.drawImage(DSEA,0,-sy+dh,w,dh);
  q.fillStyle='rgba(10,20,70,.38)';q.fillRect(0,0,w,h);const g=q.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(0,0,0,.95)');g.addColorStop(.3,'rgba(0,0,0,.55)');g.addColorStop(.6,'rgba(0,0,0,.15)');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,w,h);
  for(let r=0;r<6;r++){const y=Math.round(h*.55+r*r*2.4);q.fillStyle='rgba(90,140,220,'+(.12+r*.03).toFixed(2)+')';for(let x=0;x<w;x+=1){if(Math.sin(x*.35+t*1.6+r*2)>.75)q.fillRect(x,y+Math.round(Math.sin(x*.1+t+r)),1,1)}}
+ if(eyes===3){const sx2=Math.round(w/2+22),sy2=Math.round(h*.3+16);q.fillStyle='rgba(4,3,10,.95)';for(let yy=-6;yy<=6;yy++){const hw=Math.round(5*Math.sqrt(Math.max(0,1-(yy/6)**2)));q.fillRect(sx2-hw,sy2+yy,hw*2,1)}if(Math.sin(t*6)>-.3){q.fillStyle='rgba(120,255,170,.6)';q.fillRect(sx2-2,sy2-8-Math.round(Math.sin(t*9)),1,2);q.fillRect(sx2+1,sy2-9,1,2)}q.fillStyle='#e8ffff';q.fillRect(sx2-2,sy2-2,1,1);q.fillRect(sx2+1,sy2-2,1,1);eyes=1}
  if(eyes){const k=eyes===2?1.5:1,cx=Math.round(w/2),cy=Math.round(h*.3);q.fillStyle='rgba(6,4,14,.9)';for(let yy=-Math.round(18*k);yy<=18*k;yy++){const hw=Math.round(30*k*Math.sqrt(Math.max(0,1-(yy/(18*k))**2)));q.fillRect(cx-hw,cy+yy,hw*2,1)}
   const o=.55+.35*Math.sin(t*2.5);for(const sx of[-1,1]){const ex=cx+sx*Math.round(9*k);const gl=eyes===2?[5,8,9,8,5]:[6,9,6];gl.forEach((rw,i)=>{const ww=Math.round(rw*k*.7);q.fillStyle='rgba(120,240,255,'+(o*.3).toFixed(2)+')';q.fillRect(ex-ww+sx,cy-Math.floor(gl.length/2)+i,ww*2,1)});
    const rows=eyes===2?[3,6,7,6,3]:[4,7,4];rows.forEach((rw,i)=>{const ww=Math.round(rw*k*.7);q.fillStyle=i===Math.floor(rows.length/2)?'#ffffff':'#8ff0ff';q.fillRect(ex-ww+sx,cy-Math.floor(rows.length/2)+i,ww*2,1)});q.fillStyle='#0a2a3a';q.fillRect(ex-1+sx,cy-(eyes===2?1:0),2,eyes===2?3:1)}}
@@ -1120,17 +1436,22 @@ function drawDream(eyes){const t=performance.now()/1000,f=3,w=Math.ceil(W/f),h=M
 function drawStory(){if(!SCN)return;const now=QMS();
  ctx.save();if(SCN.sh>0){SCN.sh--;ctx.translate((Math.random()-.5)*SCN.sh*.5,(Math.random()-.5)*SCN.sh*.5)}
  const L=SCN.sc.lines[Math.min(SCN.i,SCN.sc.lines.length-1)],spk=SCN.done?null:L.w,dream=L.dream;
- if(SCN.ov){drawPlay();ctx.fillStyle='rgba(8,6,20,.45)';ctx.fillRect(0,0,W,H)}else if(dream)drawDream(L.eyes);else drawStoryBG(SCN.sc.night);
+ if(SCN.ov){if(shake>0)shake=Math.max(0,shake*.9-.3);drawPlay();ctx.fillStyle='rgba(8,6,20,.45)';ctx.fillRect(0,0,W,H)}else if(dream)drawDream(L.eyes);else drawStoryBG(SCN.sc.night);
  if(!SCN.ov&&!dream){if(SCN.sc.night)drawCampNight(W/2,H*.42+8);
  // the two heroes, facing each other; the speaker hops a little
- const gy=H*.42,sp=SCN.sc.night?46:34,NP=SCN.sc.npc;if(NP&&SCN.i>=NP.at)sprite(NP.id,W/2,gy+52,ROW.up,spk==='n'?frame:0,fitS(NP.id,NP.sz||40,1.4));[['p',W/2-sp,2],['q',W/2+sp,6]].forEach(([w,x,row])=>{const id=w==='p'?gId(pidOf(SCN.pk)):pidOf(SCN.qk),hop=spk===w&&SCN.typing?Math.abs(Math.sin(now/90))*3:0;sprite(id,x,gy-hop,row,spk===w?frame:0,fitS(id,60,2))});
+ const gy=H*.42,sp=SCN.sc.ferry?18:SCN.sc.night?46:34,NP=SCN.sc.npc;if(SCN.sc.ferry){const fid='0131/0000/0001';sprite(fid,W/2,gy+22+Math.sin(now/500)*2,ROW.up,frame,fitS(fid,170,3.4))}if(NP&&SCN.i>=NP.at&&!NP.hide)sprite(NP.id,W/2,gy+52,ROW.up,spk==='n'?frame:0,fitS(NP.id,NP.sz||40,1.4));[['p',W/2-sp,2],['q',W/2+sp,6]].forEach(([w,x,row])=>{let id=w==='p'?gId(pId()):qId(),hop=spk===w&&SCN.typing?Math.abs(Math.sin(now/90))*3:0,yy=gy-hop+(SCN.sc.ferry?-14:0);
+   if(w==='q'&&SCN.evoStart&&!SCN.evoDone){const et=now-SCN.evoStart,nid=qCanEvo()?qRow().ids[qSt()+1]:id,sw=Math.sin(et*et/90000)>0;load(nid);sprite(sw?nid:id,x,yy,row,0,fitS(sw?nid:id,60,2),{white:true});
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,255,220,'+(.2+.2*Math.sin(et/60)).toFixed(2)+')';ctx.beginPath();ctx.arc(x,yy,26+et/120,0,7);ctx.fill();ctx.restore();
+    if(et>2600){const S=SAVE.story;if(qCanEvo())S.qStage=(S.qStage||0)+1;else S.qBoost=1;saveGame();SCN.evoDone=1;SCN.fl=22;sfx('ok')}return}
+   sprite(id,x,yy,row,spk===w?frame:0,fitS(id,60,2))});
  // title card fades in at the start
  const ta=Math.max(0,1-(now-SCN.tin)/2200);if(ta>0&&SCN.sc.title){ctx.globalAlpha=ta;txt(SCN.sc.title,W/2,70,10,'#ffe08a');ctx.globalAlpha=1}}
  {const fi=SCN.fin?Math.max(0,1-(now-SCN.fin-500)/900):0,bk=SCN.bk?Math.max(0,1-(now-SCN.bk-250)/700):0,a=Math.max(fi,bk);if(a>0){ctx.fillStyle='rgba(0,0,0,'+a.toFixed(3)+')';ctx.fillRect(0,0,W,H)}}
  if(SCN.fl>0){ctx.fillStyle='rgba(235,230,255,'+(SCN.fl/22*.9).toFixed(3)+')';ctx.fillRect(0,0,W,H);SCN.fl--}
+ ctx.restore();ctx.save();
  // text box: DS-era PMD style, drawn on a 2-unit pixel grid (notched corners, banded fill, crisp frames)
  const PX=2,sn=v=>Math.round(v/PX)*PX,bx=sn(8),bw=sn(W-16),bh=sn(108),slide=Math.min(1,(now-SCN.tin)/260),by=sn(H-bh-10+(1-slide)*40),cx=W/2;
- const isB=spk==='b',isN=spk==='n',k=spk==='p'?SCN.pk:spk==='q'?SCN.qk:spk,e=!spk?null:isB?{names:[SCN.bossD.name],col:'#ff8a8a'}:isN?{names:[SCN.sc.npc.name],col:SCN.sc.npc.col||'#8ad8ff'}:ROSTER.find(r=>r.key===k),acc=e?e.col:'#8ab0ff';
+ const isS=spk==='s',isB=spk==='b',isN=spk==='n',k=spk==='p'?SCN.pk:spk==='q'?SCN.qk:spk,e=!spk?null:isS?{names:[SCN.sc.reveal?'Marshadow':'???'],col:'#b48cff'}:isB?{names:[SCN.bossD.name],col:'#ff8a8a'}:isN?{names:[SCN.sc.npc.name],col:SCN.sc.npc.col||'#8ad8ff'}:spk==='q'?{names:[qName()],col:qRow().col}:spk==='p'?{names:[pName()],col:pRow().col}:ROSTER.find(r=>r.key===k),acc=e?e.col:'#8ab0ff';
  const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
  const pbox=(x,y,w,h,edge,trim,top,bot)=>{R(x+PX,y,w-2*PX,h,edge);R(x,y+PX,w,h-2*PX,edge);// white frame with notched corners
    const ix=x+PX,iy=y+PX,iw=w-2*PX,ih=h-2*PX,bands=Math.max(1,Math.floor(ih/(PX*3)));
@@ -1141,38 +1462,331 @@ function drawStory(){if(!SCN)return;const now=QMS();
  pbox(bx,by,bw,bh,'#f0f0f8',acc,[30,38,92],[10,12,40]);
  if(SCN.done){txt(SCN.endTxt?SCN.endTxt[0]:'— End of scene —',cx,by+44,9,'#ffe08a');txt(SCN.endTxt?SCN.endTxt[1]:'Tap to return',cx,by+68,6,'#a8a8c0');ctx.restore();return}
  const text=stFill(L.t);
- if(spk){const im=portrait(isB?(SCN.bossD.pid||SCN.bossD.id.split('/')[0]):isN?SCN.sc.npc.id:pidOf(k),L.e||'Normal',spk==='p'),pw=sn(60),px=bx+PX*2,py=by-pw-PX*2;
-   pbox(px,py,pw,pw,'#f0f0f8',acc,[20,20,30],[20,20,30]);if(im)ctx.drawImage(im,px+3*PX,py+3*PX,pw-6*PX,pw-6*PX);
+ if(spk){const im=isS?(SCN.sc.reveal?portrait('0802',L.e||'Normal'):null):portrait(isB?(SCN.bossD.pid||SCN.bossD.id.split('/')[0]):isN?SCN.sc.npc.pid||SCN.sc.npc.id:spk==='q'?qId():spk==='p'?pId():pidOf(k),L.e||'Normal',spk==='p'),pw=sn(60),px=bx+PX*2,py=by-pw-PX*2;
+   pbox(px,py,pw,pw,'#f0f0f8',acc,[20,20,30],[20,20,30]);if(im)ctx.drawImage(im,px+3*PX,py+3*PX,pw-6*PX,pw-6*PX);if(isS&&!SCN.sc.reveal){R(px+3*PX,py+3*PX,pw-6*PX,pw-6*PX,'#05030a');const ey=py+pw*.45;R(px+pw*.3,ey,8,3,'#dfffff');R(px+pw*.58,ey,8,3,'#dfffff');if(Math.sin(now/120)>-.3){R(px+pw*.42,py+pw*.18,3,6,'#6aff9a');R(px+pw*.52,py+pw*.14,3,6,'#6aff9a')}}
    const nm=e?e.names[0]:'';ctx.font='400 8px Silkscreen,monospace';const nw=sn(ctx.measureText(nm).width+20),nx=px+pw+PX*2,nh=sn(20),ny=by-nh;
    pbox(nx,ny,nw,nh+PX,'#f0f0f8',null,[30,38,92],[30,38,92]);txt(nm,Math.round(nx+nw/2),Math.round(ny+nh/2+1),8,acc)}
  const tx=bx+8*PX,tw=bw-16*PX,size=9,lh=16,bud=Math.max(0,(now-SCN.ts-80)/24),lines=wrapL(text,size,tw);let left=bud;
  lines.forEach((l,i)=>{if(left<=0)return;const s2=left>=l.length?l:l.slice(0,Math.floor(left));left-=l.length;
    let x0=tx;if(!spk){ctx.font=`400 ${size}px Silkscreen,monospace`;x0=cx-ctx.measureText(l).width/2}txt(s2,Math.round(x0),Math.round(by+12*PX+i*lh),size,spk?'#ffffff':'#c8d0ff','left')});
  const shown=Math.floor(bud);if(left<=0){if(shown>SCN.lc+2){SCN.lc=shown;blip()}SCN.typing=true}else SCN.typing=false;
- if(!SCN.typing){const bob=sn(Math.abs(Math.sin(now/180))*4),ax=bx+bw-9*PX,ay=by+bh-8*PX+bob;R(ax,ay,5*PX,PX,'#ffe08a');R(ax+PX,ay+PX,3*PX,PX,'#ffe08a');R(ax+2*PX,ay+2*PX,PX,PX,'#ffe08a')}
+ if(L.choice&&!SCN.typing){SCN.choosing=1;const bw2=Math.floor((bw-40)/2),by2=by+bh-44;SCN.cb=[[bx+14,by2,bw2,30],[bx+26+bw2,by2,bw2,30]];btn(bx+14,by2,bw2,30,L.choice[0],'#2e9e5a');btn(bx+26+bw2,by2,bw2,30,L.choice[1],'#6a4a8a')}
+ if(!SCN.typing&&!L.choice){const bob=sn(Math.abs(Math.sin(now/180))*4),ax=bx+bw-9*PX,ay=by+bh-8*PX+bob;R(ax,ay,5*PX,PX,'#ffe08a');R(ax+PX,ay+PX,3*PX,PX,'#ffe08a');R(ax+2*PX,ay+2*PX,PX,PX,'#ffe08a')}
  ctx.restore()}
 
 // ===== story runs: chapter zones, the partner helper, boss talks =====
 function storyBegin(){storyStart('prologue',{ret:'smenu',onEnd:()=>storyRun(1),endTxt:['Chapter 1: Forest Route','Tap to begin!']})}
-function storyRun(ch){const S=SAVE.story;if(!S)return;const i=ROSTER.findIndex(r=>r.key===S.k),ps=SAVE.sel;start(i);SAVE.sel=ps;saveGame();lastStoryCh=ch;
- const q=ROSTER.find(r=>r.key===S.partner);STORY={ch,qk:S.partner,q,fx:P.x-30,fy:P.y+24,cd:90};load(pidOf(S.partner));
- storyBosses();if(S.lv>P.lv){P.lv=S.lv;P.xp=S.xp||0;while(P.stage<lastStage()&&P.lv>=P.s.evo[P.stage])P.stage++;P.hp=maxHP()}const C=CHAP[ch];dir.biome=Math.max(0,BIOMES.findIndex(b=>b.id===C.biome));dir.bgId=C.bgId||null;dir.mixB=C.mix||null;makeBg();pops.length=0;
- pop(W/2,H*.36,'Chapter '+ch,'#ffe08a',170,13);pop(W/2,H*.36+24,C.start||C.name,'#fff',170,9);spotted();dir.bossAt=Math.round(rnd(22,30)*60);dir.forceBoss=C.mid;dir.warn=1}
+let chPath=null;const CH=c=>c===6&&chPath==='6j'?CHAP['6j']:CHAP[c],ck=c=>c===6&&chPath==='6j'?'6j':c;
+function storyRun(ch,night){chPath=ch===6&&SAVE.story&&SAVE.story.trustM&&!(STORY&&STORY.ch===6)?'6j':ch===6?chPath:null;const S=SAVE.story;if(!S)return;const i=ROSTER.findIndex(r=>r.key===S.k),ps=SAVE.sel;start(i);SAVE.sel=ps;saveGame();lastStoryCh=ch;
+ const q=ROSTER.find(r=>r.key===S.partner);STORY={ch,qk:S.partner,q,fx:P.x-30,fy:P.y+24,cd:90};load(qId());
+ storyBosses();if(S.lv>P.lv){P.lv=S.lv;P.xp=S.xp||0;while(P.stage<lastStage()&&P.lv>=P.s.evo[P.stage])P.stage++;P.hp=maxHP()}const C=CH(ch);dir.biome=Math.max(0,BIOMES.findIndex(b=>b.id===C.biome));dir.bgId=C.bgId||null;dir.mixB=C.mix||null;dir.loop=C.loop||0;makeBg();pops.length=0;
+ pop(W/2,H*.36,'Chapter '+ch,'#ffe08a',170,13);pop(W/2,H*.36+24,C.start||C.name,'#fff',170,9);spotted();dir.bossAt=Math.round(rnd(22,30)*60);dir.forceBoss=C.mid;dir.warn=1;if(C.acts===1)storyAct4(STORY);if(C.acts===5)storyAct5(STORY);if(C.acts===6)STORY.preKey=undefined;if(SAVE.story.morgrem&&ch===5&&!night){STORY.m2={fx:P.x+40,fy:P.y+30,cd:40};load('0860')}if(ch>=6&&SAVE.story.trustM&&!night&&chPath==='6j'){STORY.m2={fx:P.x+40,fy:P.y+30,cd:40,id:'0861'};load('0861')}
+ if(night){STORY.night=1;if(SAVE.story.morgrem&&ch<5){STORY.m2={fx:P.x+40,fy:P.y+30,cd:40};load('0860')}STORY.preKey=false;STORY.survSec=35;dir.bossOnly=true;dir.bossAt=dir.t+60;dir.forceBoss='shade';pops.length=0;pop(W/2,H*.36,'Night Ambush!','#c8a8ff',150,13);lastStoryCh=-ch;STORY.onSurvive=()=>storyStart('ch'+ch+'flee',{ov:1,ret:'play',onEnd:()=>{FADE={t0:QMS(),fn:()=>{STORY=null;state='sclear';if(SCLR)SCLR.t=QMS()}}}})}}
+function storyAct4(M){M.preKey='ch4pre';M.survSec=45;M.onSurvive=()=>storyStart('ch4s1end',{ov:1,ret:'play',onEnd:()=>{M.phase='escape';M.escT=0;M.escLen=30*60;M.escMorg=12*60;dir.bossOnly=true;dir.bossAt=1e9;for(const e of enemies)if(!e.boss)e.y=H+200;P.inv=Math.max(P.inv,90)}})}
+const INSULT={"normal": "And YOU. How painfully... ordinary. Did you wander in from a farm?", "fire": "A FIRE type? In MY jungle?! Keep your sparks away from my throne, you walking hazard!", "water": "Ugh, you're DRIPPING on my moss. Have you no manners?", "grass": "Hmph. A Grass type. At least you have SOME taste. Still beneath me, of course.", "electric": "All that buzzing and crackling. You're giving the queen a HEADACHE.", "ice": "So cold and stiff. Did someone leave you in the freezer?", "fighting": "A brute. All muscle, no manners. How tiresome.", "poison": "Eugh. You smell like the swamp. Stand downwind of the queen.", "ground": "Covered in dirt! Did you crawl here?", "flying": "Flapping about like a pigeon. Land properly before your queen!", "psychic": "Stop reading my mind, peasant. It's far too royal for you.", "bug": "A BUG? I step on things like you before breakfast.", "rock": "A pebble. A common, dull, little pebble.", "ghost": "Creeping around like a bad smell. Begone, spook.", "dragon": "A dragon? Please. Scales are SO last century.", "dark": "Skulking in the shadows. How very rude.", "steel": "Clanking around like a rusty pot. The noise!", "fairy": "Oh, look. Glitter. How... tacky."};
+// ===== TSAREENA PARTNER INSULTS (edit the text inside the quotes) =====
+const INSULTK={
+ charmander:["A lizard with its tail on fire. Do you know how DANGEROUS that is in a jungle?", "A {F}. You're not even a dragon, are you? What a FRAUD!"],
+ machop:["A tiny brute. How cute. How USELESS.", "A {F}. All muscle, and not one brain cell to spare."],
+ aron:["A little tin can. Did someone drop you?", "A {F}. Clanking around like a lost suit of armor."],
+ rockruff:["A mutt. In MY jungle. Who let the dog in?", "A Lycanroc. Still a mutt. Don't start marking your territory here."],
+ timburr:["Carrying a plank? How very... peasant of you.", "A {F}. A construction worker. Build me a throne, then."],
+ bulba:["You have a VEGETABLE on your back. Explain yourself.", "A {F}. A walking flowerpot. My gardener would be embarrassed."],
+ chespin:["A prickly little nut. Shell yourself somewhere else.", "A {F}. All armor, no elegance."],
+ popplio:["Blowing bubbles? What are you, a toddler?", "A {F}. Singing, and STILL playing with bubbles? How infantile."],
+ togepi:["An EGG? Somebody bring this back to its nest.", "A {F}. Fluttering around like a lost party decoration."],
+ clefairy:["A pink little blob from space. Go home.", "A {F}. A moon fairy. The moon can keep you."],
+ tepig:["A PIG. A pig, in the royal jungle. Unbelievable.", "A {F}. Still a pig. A big, flaming pig."],
+ litten:["A sulky little alley cat. How common.", "A {F}. A wrestler. Put on a shirt, you brute."],
+ makuhita:["A chubby little wrestler. Adorable. Pathetic, but adorable.", "A {F}. Slapping things for a living. How refined."],
+ pawniard:["A pawn. And you KNOW what happens to pawns.", "A {F}. A bishop? How cute. You're still on MY board.", "A Kingambit. You think you're royalty? There's only ONE queen here."],
+ sandile:["Wearing sunglasses in a jungle? Who are you trying to impress?", "A {F}. A desert croc, sweating all over my jungle."],
+ squirtle:["A little turtle with an ATTITUDE. Lose it.", "A {F}. Please, get this thing and its cannons out of my sight!"],
+ quaxly:["That hair. Who did it? Fire them.", "A {F}. ...I know what you are."],
+ buneary:["A fluffy little rabbit. Hop along, peasant.", "A Lopunny. Oh, you think you're SO pretty. You're not."],
+ mareanie:["A spiky little blob. Do try not to poke the queen.", "A Toxapex. Let me guess, you'll stall me to death?"],
+ mareep:["A sheep. Full of static. My vines are FRIZZING.", "A {F}. A walking lamp. How tacky."],
+ mienfoo:["Karate chops? How very... amateur.", "A Mienshao. Waving your sleeves around like a curtain."],
+ pikachu:["Oh, the FAMOUS one. Overrated.", "A Raichu. Still overrated, just bigger."],
+ froakie:["Foam? On your NECK? Disgusting.", "A {F}. That scarf... Oh, I'm going to be sick!"],
+ zorua:["A little liar. I can see right through you.", "A Zoroark. Pretending to be something better? Good idea."],
+ sableye:["Those gem eyes would look lovely on MY crown."],
+ sprigatito:["A scruffy little kitten. Has anyone ever brushed you?", "A {F}. A magician? Make yourself disappear."],
+ totodile:["All teeth and no manners. Close your mouth.", "A {F}. A big, dumb, grinning crocodile."],
+ oshawott:["A little otter with a seashell. How quaint.", "A {F}. A knight? I don't remember knighting YOU."],
+ shinx:["A little glowing kitten. Turn it down.", "A {F}. Staring at me? Stare at the ground, peasant."],
+ psyduck:["Is it... thinking? Or just broken?", "A Golduck. Slightly less broken. Slightly."],
+ carvanha:["A fish. Out of water. In MY jungle. Flop elsewhere.", "A Sharpedo. All teeth, no table manners."],
+ cyndaquil:["Shy, are we? You SHOULD be, before your queen.", "A {F}. Your NECK is on fire. In my JUNGLE. Are you TRYING to burn it down?"],
+ sobble:["Is it... crying? Already? I haven't even started.", "A {F}. A secret agent? Your secret's out. You're boring."],
+ fennekin:["A twig-chewing little fox. Adorable. For a peasant.", "Ooh, a stick! Did you find that on the ground, peasant?", "A Delphox. How boring. That evolution must've been ROUGH."],
+ joltik:["A speck. A tiny, buzzing speck.", "A Galvantula. Spinning webs on MY trees? Rent is due."],
+ duskull:["A floating skull. Morbid AND rude.", "A {F}. One eye and still you can't see how unwelcome you are."],
+ torchic:["A baby chick. Go find your mother.", "A {F}. All kicks and no class."],
+ scorbunny:["Kicking rocks? How very street of you.", "A {F}. A sports star. The queen does not care for sports."],
+ rowlet:["A round little dumpling with wings. Can you even fly?", "A {F}. Lurking in the trees like you own them. I own them."],
+ cutiefly:["A gnat. With a FACE.", "A Ribombee. Rolling pollen? Was that a gift for me? Acceptable."],
+ fletchling:["A sparrow. Chirping. Constantly. Stop it.", "A {F}. Swooping around my canopy like a lunatic."],
+ treecko:["Chewing on a twig. Do you think that looks cool?", "A {F}. A wannabe Grass type. Know your place."],
+ snivy:["Oh, look. Somebody thinks they're royalty.", "A {F}. A snake with a crown? There's only ONE queen here."],
+ sneasel:["A little thief. Keep your claws off my crown.", "A Weavile. A slightly fancier thief."],
+ mawile:["Two mouths and still nothing smart to say."],
+ chikorita:["A leaf on a stick. Please.", "A {F}. That flower on your neck? Tacky."],
+ turtwig:["A sapling with legs. How charming. How SLOW.", "A {F}. You're a walking forest. Walk somewhere else."],
+ hippopotas:["A sand hippo. Shedding sand everywhere. My moss!", "A Hippowdon. A walking sandstorm. In MY jungle."],
+ carbink:["A shiny rock. Pretty. I'll be taking you for my crown."],
+ spheal:["A round little blob. Rolling around in my jungle. Unacceptable.", "A {F}. Big, blubbery, and completely out of place."],
+ mudkip:["Covered in mud? In front of the QUEEN?", "A {F}. A walking mud puddle."],
+ piplup:["A little penguin who thinks it's royalty. Adorable.", "A {F}. An emperor? Ha! Of what, a block of ice?"],
+ fuecoco:["That grin. That vacant, empty grin.", "A {F}. Singing? Please don't."],
+ grimer:["A puddle of sludge. Someone mop this up.", "A Muk. ...Don't come any closer. I MEAN it."],
+ snorunt:["A snow cone with legs. Charming.", "A Glalie. A floating head. How tacky."],
+ riolu:["A little pup playing fighter. How sweet.", "A Lucario. Reading my aura? It says LEAVE."],
+ cubone:["Wearing a skull? Who taught you fashion?", "A Marowak. Swinging a bone around. Barbaric."],
+ gastly:["A puff of gas. Somebody open a window.", "A {F}. Grinning like a fool. Wipe that smile off."],
+ houndour:["A stray. Shoo. Shoo!", "A Houndoom. Brooding and smoking. Very dramatic. Very tiresome."],
+ grookey:["Banging a stick? Is that supposed to be MUSIC?", "A {F}. A drummer. In MY jungle. Without a permit."],
+ eevee:["A fluffy little pup. Not even evolved. How sad... Could make a good pet, though."],
+ toxel:["A cranky little baby. Who brought a baby to a battle?", "A Toxtricity. A rockstar? Your music is NOISE."],
+ tynamo:["A little eel. Slithering. Ew.", "A {F}. A suction-cup face. Absolutely not."],
+ snubbull:["That face. Bless you for leaving the house with it.", "A Granbull. Even grumpier. How is that possible?"],
+ grubbin:["A grub. A literal grub. I eat things like you for breakfast.", "A {F}. A walking battery. Charge yourself out of my jungle."],
+ drilbur:["A little mole. Digging holes in my jungle. Stop that.", "An Excadrill. Drilling holes in my JUNGLE! Do you KNOW what that does to the roots?"],
+ tyrunt:["A tiny tyrant. Throwing a tantrum? How childish.", "A Tyrantrum. Ancient, huge, and with ARMS that tiny? Tragic."],
+ heracross:["A Heracross. All horn and no brain. Charging at everything like an idiot."],
+ pancham:["Chewing a leaf to look tough? It's MY leaf.", "A Pangoro. A dumb, fat bear... I know someone who'd LOVE you."],
+ larvitar:["Eating DIRT? In front of me?", "A {F}. Big, rocky, and blocking my sunlight."],
+ gible:["All mouth. No brain.", "A {F}. A land shark. That's not even a real thing."],
+ skarmory:["A Skarmory. All those razor feathers and you STILL look like a rusty weathervane."],
+ roggenrola:["A rock. Just a rock. Why is the rock here?", "A {F}. Glowing crystals? Gaudy."],
+ geodude:["A rock with arms. Truly, nature's mistake.", "A {F}. A boulder with an EGO."],
+ absol:["Oh no, it's Absol, the 'disaster' Pokémon! Yes, we can tell."],
+ sandshrew:["A little ball of dust. Roll away.", "A Sandslash. A walking pincushion. I'd sit on you, but I value my dignity."],
+ growlithe:["A puppy. Go fetch something.", "An Arcanine. A big, fluffy dog. Still a dog."],
+ swablu:["A cotton ball with a beak. Fluffy. Useless.", "An Altaria. Humming. Constantly humming."],
+ ralts:["Hiding behind that hair? Wise. Very wise.", "A {F}. Twirling around like a ballerina. Badly."],
+ pidgey:["A pigeon. A COMMON pigeon.", "A {F}. Still a pigeon. A fancy pigeon."],
+ hatenna:["So sensitive. Oh, did I hurt your feelings? Good.", "A {F}. That hat. Absolutely ridiculous."],
+ oddish:["A weed. A walking weed.", "A {F}. That SMELL. Stand back."],
+ snover:["A frozen little shrub. You'll freeze my orchids!", "An Abomasnow. A walking blizzard. Get out of my rainforest!"],
+ lapras:["A ferry. Go carry someone else."],
+ furfrou:["That trim? Darling, no. Just... no."],
+ hawlucha:["A wrestler in a mask. Hiding that face? Smart."],
+ nidoran:["A little poison rabbit. Hop away.", "A {F}. Lumbering around like you own the place. You don't."],
+ rufflet:["A baby bird puffing its chest. Adorable. Embarrassing.", "A Braviary. All bravado, no brains."],
+ axew:["Tiny tusks. Tiny dragon. Tiny threat.", "A {F}. Waving axes around. Barbaric."],
+ scyther:["Flailing blades everywhere. Mind the curtains.", "A Scizor. Clicking your claws at me? Rude."],
+ aerodactyl:["A fossil. Shouldn't you be in a museum?"],
+ gallade:["A Gallade? When I'm done with you, you're leaving as a Gardevoir."],
+ frigibax:["A little ice lizard. Go chill somewhere else.", "A {F}. Big, cold, and dripping on my throne."],
+ deino:["It can't even SEE me. Lucky thing.", "A {F}. More heads, same lack of manners."],
+ magikarp:["...Is that a FISH? Flopping before ROYALTY?", "A Gyarados. Big. Loud. Absolutely no class."],
+ chimchar:["A monkey with its tail on fire. Of COURSE.", "A {F}. A fiery little ape. Swinging from MY vines."],
+ dreepy:["A tiny ghost. Boo. Was that scary? No.", "A {F}. Flinging babies around. Disgraceful."],
+ rookidee:["A noisy little bird. Pecking at things. Stop.", "A {F}. A big metal crow. Squawking."],
+ munchlax:["Is it eating? It's eating. In front of the QUEEN.", "A Snorlax. Is it even awake?"],
+ noibat:["Those ears. Can you hear me insulting you? Good.", "A Noivern. Screeching! The NOISE!"],
+ rattata:["A rat. In my jungle. Someone call pest control.", "A Raticate. A BIGGER rat."],
+ zubat:["A bat. It can't even see me. Lucky thing, I suppose.", "A {F}. Four wings? And you STILL fly like a drunk moth."],
+ litwick:["A little candle. One breath and you're out.", "A {F}. A chandelier? Gaudy. Very gaudy."],
+ tinkatink:["A tiny little blacksmith. Fix my crown, then.", "A {F}. That hammer is bigger than you. Who are you trying to impress?"],
+ horsea:["A tiny seahorse. Go back to the sea.", "A {F}. A fish who thinks it's a dragon. Adorable delusion."],
+ starly:["A starling. Common as dirt.", "A {F}. That haircut... Mhm. It's not a phase."],
+ ekans:["A snake. Slithering into court uninvited.", "An Arbok. Flashing your hood at me? Rude."],
+ dratini:["A little sea noodle. How quaint.", "A {F}. A dragon of legend? I've never heard of you."],
+ bagon:["Headbutting rocks all day? It shows.", "A {F}. You finally flew. Congratulations. Land somewhere else."],
+ wimpod:["Running away already? Good. Keep going.", "A Golisopod. Big, armored... and STILL a coward, I'm sure."],
+ honedge:["A haunted sword. Dramatic.", "A {F}. A royal blade? Royalty is MY job."],
+ abra:["Asleep. In front of the QUEEN.", "A {F}. Bending spoons? Is that a party trick?"],
+ mimikyu:["A cheap costume. Everyone can tell, you know."],
+ beldum:["A floating metal claw. What ARE you?", "A {F}. A big metal spider. Clanking."],
+ venipede:["A centipede. Get it OFF the moss.", "A {F}. You disgust me. I don't even want to THINK about you."],
+ larvesta:["A fuzzy little worm. With horns. Strange.", "A Volcarona. Glittering moth dust everywhere. My orchids!"],
+ magnemite:["A floating screw. Rust somewhere else.", "A {F}. Bunch of magnets stuck together. Is that a Pokémon or a fridge?"]
+};
+function insultLine(){const S=SAVE.story||{},r=qRow(),st=qSt(),f=INSULTK[S.partner];if(f)return(n=>(a=>a[Math.floor(Math.random()*a.length)])(f[Math.min(st,f.length-1)].split('||')).replace(/A \{F\}/,(/^[AEIOU]/.test(n)?'An ':'A ')+n).replace(/\{F\}/g,n))(qName());const ty=r&&(r.def[st]||r.def[0])[0];return INSULT[ty]||INSULT.normal}
+const FLIRT={
+ normal:"Simple, classic, CUTE. I adore a timeless look~",
+ fire:"Ooh, careful darling, you're positively SMOLDERING~",
+ water:"Those eyes... I could just DROWN in them~",
+ grass:"My, my! Someone's been BLOOMING lately~",
+ electric:"Is it just me, or is there a SPARK between us?~",
+ ice:"Cool, collected... and breaking my heart like ICE~",
+ fighting:"Those muscles! Darling, you've been TRAINING~",
+ poison:"A fellow poison type? We'd be TOXIC together~",
+ ground:"So steady, so grounded... I could lean on you forever~",
+ flying:"You make my heart SOAR, darling~",
+ psychic:"Can you read my mind? Because it's ALL about you~",
+ bug:"Cute little antennae! I'm absolutely BUZZING~",
+ rock:"Solid as a rock AND {g:handsome|gorgeous}? Unfair~",
+ ghost:"Mysterious AND spooky? Be still, my heart~",
+ dragon:"A dragon! Darling, you're LEGENDARY~",
+ dark:"Ooh, a bad one. I do love a bad one~",
+ steel:"Shiny, tough, polished... you're a WORK OF ART~",
+ fairy:"Sparkly, sweet, adorable... are you even REAL?~"};
+// ===== SNEASLER FLIRT LINES (edit the text inside the quotes) =====
+const FLIRTK={
+ charmander:["That little tail flame! Darling, you're SO warm~", "A {F}! Fiery, fierce... you set my heart ABLAZE~"],
+ machop:["So small, so STRONG! I adore a hard worker~", "A {F}! Those biceps, those abs... Oohh, I'm terrible~"],
+ aron:["A tiny tank! Hard on the outside, sweet on the inside~", "A {F}! All that armor... let me guess, a SOFTIE underneath~"],
+ rockruff:["Those puppy eyes! I'm MELTING~", "A Lycanroc! Wild, rugged... howl at me, darling~"],
+ timburr:["Carrying a whole plank? So HARDWORKING~", "A {F}! Oh heavens... Hear me out~!"],
+ bulba:["A little bulb! Can I watch you BLOOM?~", "A {F}! So green, so grand... a NATURAL beauty~"],
+ chespin:["That spiky little hood! So CUTE~", "A {F}! Prickly outside, a total SWEETHEART inside~"],
+ popplio:["A balloon-blowing cutie! You've popped my HEART~", "A {F}! That VOICE! Sing to me, darling~"],
+ togepi:["A little egg of JOY! I could just HUG you~", "A {F}! Pure happiness on wings... you're DIVINE~"],
+ clefairy:["A little star from the MOON! Twinkle for me~", "A {F}! Moonlit and magical... you're out of this WORLD~"],
+ tepig:["That curly tail! That little snout! ADORABLE~", "A {F}! Big, fiery, and so WARM-hearted~"],
+ litten:["A grumpy little kitty? My FAVORITE kind~", "A {F}! Ooh, a heel! I LOVE a bit of drama~"],
+ makuhita:["Those arms! Ohoho, a real HEAVYWEIGHT~", "A {F}! Those ARMS! Ohoho, a real HEAVYWEIGHT~"],
+ pawniard:["A little blade with BIG ambitions~", "A {F}! Sharp, regal... you rule my HEART~", "A Kingambit! I see why they call you Supreme Overlord now~!"],
+ sandile:["Those sunglasses-stripes! So COOL~", "A {F}! Ooh, a desert rebel... take me AWAY~"],
+ squirtle:["That cheeky grin! You're a little TROUBLEMAKER~", "A {F}! A tough shell and a heart of GOLD~"],
+ quaxly:["That perfect hair! Who does your styling, darling?~", "A {F}! Those MOVES! Dance with me~"],
+ buneary:["Those fluffy ears! I'm SWOONING~", "A Lopunny! Darling, you're a SUPERMODEL~"],
+ mareanie:["A little spiky, a little shy... I ADORE a challenge~", "A Toxapex! All those spikes... and SO hard to get. I ADORE a challenge~"],
+ mareep:["So fluffy! You're giving me SHOCKS, darling~", "A {F}! You light up the whole SWAMP~"],
+ mienfoo:["Those little paws! Such FORM~", "A Mienshao! Those flowing sleeves! So GRACEFUL~"],
+ pikachu:["Those cheeks! You're positively ELECTRIC~", "A Raichu! A bigger spark... and a bigger CRUSH~"],
+ froakie:["That foamy scarf! So FASHIONABLE~", "A {F}! A ninja?! Darling, you stole my HEART~"],
+ zorua:["A little trickster! Are you even REAL?~", "A Zoroark! Is that really you, or an ILLUSION of perfection?~"],
+ sableye:["Those gem eyes! You're a real TREASURE~"],
+ sprigatito:["A fluffy little kitten! I simply MUST pet you~", "A {F}! A magician?! Pull a rose out for ME~", "A Meowscarada! I must've heard about you... Yes... Everyone knows your name~!"],
+ totodile:["Those little jaws! You could bite my HEART~", "A {F}! You know, I wouldn't be upset if you bit me~..."],
+ oshawott:["That little shell! So BRAVE~", "A {F}! A real knight in shining ARMOR~"],
+ shinx:["A little spark kitty! ADORABLE~", "A {F}! Those eyes see right through me~"],
+ psyduck:["That confused little face! I could just SQUEEZE it~", "A Golduck! Sleek, graceful... and those EYES, darling~"],
+ carvanha:["Those little teeth! So FIERCE~", "A Sharpedo! Darling, you're the TOP of the food chain~"],
+ cyndaquil:["Shy, with a fire on your back? I ADORE it~", "A {F}! Oh... Never mind. I shouldn't say anything."],
+ sobble:["Don't cry, darling! Here, borrow my HANDKERCHIEF~", "A {F}! A secret agent?! Mysterious AND cool~"],
+ fennekin:["Those ears! That fluffy tail! I'm SWOONING~", "A Braixen! ...You know what? You've been through ENOUGH, darling. I'll leave you be~", "A Delphox?! Oh, I'm SPELLBOUND! Darling, cast a love spell on me... I hear you're VERY popular online~||A Delphox?! Darling, you're so magical, you could make my TAXES disappear~ ...Do you do RETURNS, too?~"],
+ joltik:["Teeny tiny and FULL of energy! So CUTE~", "A Galvantula! You've caught me in your WEB~"],
+ duskull:["Spooky AND adorable? Be still, my heart~", "A {F}! Mysterious, dark... I'll follow you anywhere~"],
+ torchic:["A fluffy little chick! So FIERY~", "A {F}! Those KICKS! You've knocked me OFF MY FEET~"],
+ scorbunny:["Such a little SPEEDSTER! Slow down, darling~", "A {F}! A real STAR striker~"],
+ rowlet:["A little round owl! I could just SQUISH you~", "A {F}! So sharp, so mysterious... you've hit the TARGET~"],
+ cutiefly:["So tiny! So fluttery! I'm BUZZING~", "A Ribombee! You're the light that burns my sky~"],
+ fletchling:["A little songbird! Sing to me, darling~", "A {F}! Fast, fiery... you make my heart SOAR~"],
+ treecko:["So cool and calm! Such CONFIDENCE~", "A {F}! Those leaf blades! So SHARP~"],
+ snivy:["That smug little face! I LOVE an attitude~", "A {F}! So elegant, so ROYAL~"],
+ sneasel:["Ohh! We'd make SUCH a stunning pair~", "A Weavile! Ooh, you know, dear... I'm envious of your style~"],
+ mawile:["Cute in front, scary in back? Darling, you're a MYSTERY~"],
+ chikorita:["That leaf! That sweet little face! Adorable~", "A {F}! That flower! You smell DIVINE~"],
+ turtwig:["A little tree on your head! So CHARMING~", "A {F}! A whole forest on your back! Darling, you're GROUNDED~"],
+ hippopotas:["A little sand hippo! So ROUND and CUTE~", "A Hippowdon! So BIG, so STRONG~"],
+ carbink:["A living GEM! You SPARKLE, darling~"],
+ spheal:["Roll over here, you little CUTIE~", "A {F}! Those tusks! You're COOL in every way~"],
+ mudkip:["That little fin! Darling, you're IRRESISTIBLE~", "A {F}! Strong, steady, and right at home in MY swamp~"],
+ piplup:["So proud! So FLUFFY! I adore it~", "A {F}! So regal! Bow to you, darling~"],
+ fuecoco:["That goofy little smile! I just MELT~", "A {F}! Ooh, a singer! Serenade me~"],
+ grimer:["A fellow poison type? We'd be TOXIC together~", "A Muk! Oh... darling... I'll admire you from over HERE~"],
+ snorunt:["A chilly little cutie! Melt for me~", "A Glalie! Cool as ICE... and breaking my heart~"],
+ riolu:["Those little paws! You can read my AURA, right?~", "A Lucario! Darling, my aura is ALL about you~"],
+ cubone:["A Cubone... Oh, honey...", "A Marowak! Strong, loyal... What a nice, thick bone you have~!"],
+ gastly:["A floating little cloud of SPOOKY~", "A {F}! Mischief AND charm? You're haunting MY dreams~"],
+ houndour:["A little hellhound! Ooh, a bad one~", "A Houndoom! Dark, fiery... darling, you're on FIRE~"],
+ grookey:["That little drumstick! Play me a LOVE song~", "A {F}! That beat! My heart's DRUMMING~"],
+ eevee:["That fluffy collar! I could just CUDDLE you~"],
+ toxel:["Aww, a grumpy little sparkplug! Who's an angry little CUTIE?~", "A Toxtricity! A ROCKSTAR?! Sign my claw, darling~"],
+ tynamo:["A tiny little spark! So CUTE~", "A {F}! Darling, you're SHOCKINGLY attractive~"],
+ snubbull:["That pouty face! I could just PINCH it~", "A Granbull! Big bark, soft heart~"],
+ grubbin:["A little grub with big DREAMS~", "A {F}! Electrifying, darling~"],
+ drilbur:["Those little claws! What a sweet drill~", "An Excadrill! Your drill is the drill that will pierce the Heavens~!"],
+ tyrunt:["A tiny tyrant! So FIERCE~", "A Tyrantrum! Ancient, powerful... a real CLASSIC~"],
+ heracross:["A Heracross! Strong, shiny, and SO heroic~"],
+ pancham:["Trying to look tough? It's ADORABLE~", "A Pangoro! A big, tough boss with a SOFT side~"],
+ larvitar:["A little rock-eater! So DETERMINED~", "A {F}! Darling, you're UNSTOPPABLE~"],
+ gible:["That big gummy smile! I could just MELT~", "A {F}! So fast, so SHARP... you've swept me off my feet~"],
+ skarmory:["Shining steel wings! You're a WORK OF ART~"],
+ roggenrola:["A little living rock! So CUTE~", "A {F}! Glowing crystals! You SHINE~"],
+ geodude:["Solid as a rock, darling~", "A {F}! Rock-solid AND all mine~"],
+ absol:["Brooding, mysterious... and those LOOKS~"],
+ sandshrew:["A little ball of CUTE~", "A Sandslash! Spiky, but I'll risk it~"],
+ growlithe:["A fluffy little puppy! I'm in LOVE~", "An Arcanine! Darling, you're LEGENDARY~"],
+ swablu:["Cotton-candy wings! You're a little CLOUD~", "An Altaria! You sing like an ANGEL~"],
+ ralts:["So shy, so sweet... can you feel my FEELINGS?~", "A {F}! So graceful, so ELEGANT~", "{g:A BOY Gardevoir?! Oh, I'm FAINTING! Somebody fan me! Darling, the whole INTERNET warned me about you~|A Gardevoir! So graceful, so ELEGANT~}"],
+ pidgey:["A plain little bird? Darling, there's no such thing as PLAIN~", "A {F}! That crest! You make my heart SOAR~"],
+ hatenna:["Shh, I'll be quiet... my heart is LOUD though~", "A {F}! Elegant, powerful... a real QUEEN of the swamp~"],
+ oddish:["A little leaf-sprout! You're ODDLY charming~", "A {F}! Darling, what a BLOOM~"],
+ snover:["A little snowy tree! So FROSTY~", "An Abomasnow! Yes we can... Yes we SNOW~! ...Ooh, and darling, I gotta have them RIBS~"],
+ lapras:["A gentle sea-singer! Carry me AWAY~"],
+ furfrou:["That TRIM! Darling, who's your stylist?!~"],
+ hawlucha:["A wrestler?! Ohohoho, a fellow PERFORMER~"],
+ nidoran:["Those little ears! So CUTE~", "A {F}! Strong, spiky... a real KING~"],
+ rufflet:["A brave little eaglet! So FEISTY~", "A Braviary! Brave AND gorgeous? Unfair~"],
+ axew:["Those tiny tusks! ADORABLE~", "A {F}! Those AXES! You've cut right to my HEART~"],
+ scyther:["Those blades! So SHARP~", "A Scizor! Steel AND style~"],
+ aerodactyl:["An ancient beauty! Timeless, darling~"],
+ gallade:["A true knight! So GALLANT~"],
+ frigibax:["A chilly little dragon! So CUTE~", "A {F}! Cool, fierce, and dragon-y~"],
+ deino:["Can't see? Don't worry, I'll lead the way, darling~", "A {F}! Fierce AND fabulous~"],
+ magikarp:["Splashy and full of potential... I can see the GLOW-UP coming~", "A Gyarados?! Darling, talk about a GLOW-UP! I'm positively TREMBLING~"],
+ chimchar:["A little firecracker! So PLAYFUL~", "A {F}! Darling, you're a real FIGHTER~"],
+ dreepy:["A tiny little ghost dragon! So CUTE~", "A {F}! Fast, spooky, and STUNNING~"],
+ rookidee:["A brave little birdie! So FEISTY~", "A {F}! Sleek, armored... a true BEAUTY~"],
+ munchlax:["Hungry, darling? I'll cook you DINNER~", "A Snorlax! So much to CUDDLE~"],
+ noibat:["Those big ears! Can you hear my HEART?~", "A Noivern! That VOICE! Darling, you're a SINGER~"],
+ rattata:["Those little whiskers! So CUTE~", "A Raticate! That smile! What TEETH~"],
+ zubat:["Those little wings! So CUTE~", "A {F}! You're FLYING high in my heart~"],
+ litwick:["A tiny candle! You light up my LIFE~", "A {F}! You're GLOWING, darling~"],
+ tinkatink:["A tiny smith with a big hammer! So TOUGH~", "A {F}! That HAMMER! You've hammered my HEART~"],
+ horsea:["A little seahorse! So DAINTY~", "A {F}! Elegant, regal, SPLENDID~"],
+ starly:["A brave little bird! So BOLD~", "A {F}! Fearless AND fabulous~"],
+ ekans:["Ekans... wait, that's just SNAKE backwards! Darling, you're so CLEVER~", "An Arbok! Those patterns! You're a WORK OF ART~"],
+ dratini:["A little dragon! So GRACEFUL~", "A {F}! A dragon of LEGEND~"],
+ bagon:["A little dreamer who wants to FLY! I believe in you~", "A {F}! Darling, your DREAMS came true~"],
+ wimpod:["Running away? Darling, you can't escape LOVE~", "A Golisopod! Honey, I doubt Emergency Exit can escape my LOVE~!"],
+ honedge:["A little sword! So SHARP~", "A {F}! A royal blade! You've cut me DEEP~"],
+ abra:["Always napping? Darling, you're DREAMY~", "A {F}! Psychic AND gorgeous? You read my MIND~"],
+ mimikyu:["A little costume! I LOVE a disguise~"],
+ beldum:["A little magnet! You're DRAWING me in~", "A {F}! Strong, smart, STUNNING~"],
+ venipede:["A little bug with a big ATTITUDE~", "A {F}! I'm suddenly hungry for donuts~..."],
+ larvesta:["A fuzzy little sun! So WARM~", "A Volcarona! Darling, you're my SUN~"],
+ magnemite:["A little magnet! You're DRAWING me in~", "A {F}! So magnetic, darling~"]
+};
+function flirtLine(){const S=SAVE.story||{},r=pRow(),st=pSt(),f=FLIRTK[S.k];if(f)return (n=>(a=>a[Math.floor(Math.random()*a.length)])(f[Math.min(st,f.length-1)].split('||')).replace(/A \{F\}/,(/^[AEIOU]/.test(n)?'An ':'A ')+n).replace(/\{F\}/g,n))(pName());const ty=r&&(r.def[st]||r.def[0])[0];return FLIRT[ty]||FLIRT.normal}
+function storyAct5(M){M.preKey='ch5pre1';
+ const next=(sc,d,fn)=>storyStart(sc,{ov:1,ret:'play',boss:d,onEnd:()=>{M.actor=null;fn()}});
+ M.onKill=d=>next('ch5post1',d,()=>{M.preKey='ch5pre2';dir.forceBoss='registeelS';dir.bossAt=dir.t+7*60;dir.warn=0;P.inv=Math.max(P.inv,60);
+  M.onKill=d2=>next('ch5post2',d2,()=>{M.phase='storm';M.st0=dir.t-22*60;M.storm=.6;load('0486');load('0802');M.actor={id:'0486',x:W/2,y:H*.26,sc:2.6,mode:'gigas',t:0,a:1};
+   storyStart('ch5gigas',{ov:1,ret:'play',boss:{id:'0486',name:'Regigigas'},onEnd:()=>{M.actor=null;M.m2=null;M.preKey='ch5fpre';dir.forceBoss='grimmS';dir.bossAt=dir.t+60;dir.warn=0;dir.bossOnly=true;P.inv=Math.max(P.inv,90)}})})})}
 function storyTick(){if(!STORY||!P||P.dead)return;const M=STORY;
  if(M.actor&&M.actor.mode==='leave'){const A=M.actor;A.t++;if(A.run==='run'){A.x+=A.dx*5.5;if(A.x<-60||A.x>W+60)M.actor=null}else{A.y-=1.4;A.a=Math.max(0,A.a-.012);if(A.a<=0)M.actor=null}}
  // partner trails a little behind you and plinks at the nearest enemy
  const tx=clamp(P.x+(P.x<50?30:-30),12,W-12),ty=clamp(P.y+24,40,H-14);M.fx+=(tx-M.fx)*.12;M.fy+=(ty-M.fy)*.12;
  if(--M.cd<=0){let best=null,bd=1e9;for(const e of enemies){if(e.kind==='partner'||e.y<10||e.alpha<.3)continue;const d=Math.hypot(e.x-M.fx,e.y-M.fy);if(d<bd){bd=d;best=e}}
-  if(best){const a=Math.atan2(best.y-M.fy,best.x-M.fx);shots.push({x:M.fx,y:M.fy-6,vx:Math.cos(a)*7,vy:Math.sin(a)*7,d:1.1+P.lv*.035,t:M.q.type,pierce:0,r:4,k:'star',home:.08,age:0,hs:1,hitSet:new Set()});M.cd=24}else M.cd=10}
+  if(best){const a=Math.atan2(best.y-M.fy,best.x-M.fx),pw=qPow(),n=pw?2:1;for(let j=0;j<n;j++){const aa=a+(n>1?(j-.5)*.18:0);shots.push({x:M.fx,y:M.fy-6,vx:Math.cos(aa)*7.5,vy:Math.sin(aa)*7.5,d:(1.1+P.lv*.035)*(1+.6*pw),t:M.q.type,pierce:0,r:pw?5:4,k:'star',home:.08,age:0,hs:1,hitSet:new Set()})}M.cd=pw?18:24}else M.cd=10}
  // the boss gets a word in once it has flown in
  if(boss&&M.talked!==boss){if(!M.tuned||M.tuned!==boss){M.tuned=boss;boss.hp=boss.max=Math.round(boss.max*(M.phase==='storm'?.8:.7));
    // ambush: Morgrem pops out of the grass right in front of you, no warning
    if(boss.d.ambush){boss.x=clamp(P.x+rnd(-60,60),50,W-50);boss.y=clamp(P.y-170,90,H*.4);burst(boss.x,boss.y,'#5a3a6a',24,4);shake=16;M.flash=24;sfx('bossdie');pops.length=0;pop(W/2,H*.3,'AMBUSH!','#ff5c8a',110,16)}}
-  if(boss.age>=45){M.talked=boss;clearBullets();warns.length=0;storyStart('ch'+M.ch+(M.phase==='storm'?'fpre':'pre'),{ov:1,ret:'play',boss:boss.d,onEnd:()=>{P.inv=Math.max(P.inv,60)}})}}
+  if(boss.d.survive&&!boss.survT0)boss.survT=boss.survT0=(M.survSec||45)*60;
+  if(boss.age>=45){M.talked=boss;const pk=M.preKey!==undefined?M.preKey:'ch'+ck(M.ch)+(M.phase==='storm'?'fpre':'pre');M.preKey=undefined;if(pk){clearBullets();warns.length=0;storyStart(pk,{ov:1,ret:'play',boss:boss.d,onEnd:()=>{P.inv=Math.max(P.inv,60)}})}}}
+ // survival: tick down, then the shade simply leaves
+ if(boss&&boss.d.survive&&boss.survT0&&M.talked===boss){if(--boss.survT<=0){const i=enemies.indexOf(boss);if(i>=0)enemies.splice(i,1);burst(boss.x,boss.y,'#1a0a2a',24,4);boss=null;clearBullets();warns.length=0;const f=M.onSurvive;M.onSurvive=null;if(f)f()}}
+ // cave-in escape: rock lanes, no enemies; Morgrem joins halfway; ends in the giant's cavern
+ if(M.phase==='escape'){M.escT++;const k=M.escT/M.escLen;shake=Math.max(shake,3+Math.round(k*4));
+  if(M.escT===2){pops.length=0;pop(W/2,H*.32,'RUN!','#ff5a3a',90,22);sfx('bossdie')}
+  const every=Math.max(18,30-Math.floor(k*14));
+  if(M.escT%every===0&&M.escT<M.escLen-80){const lanes=[],n=2+(k>.35?1:0)+(k>.7?1:0);for(let j=0;j<n;j++){let x,g=0;do{x=rnd(26,W-26)}while(lanes.some(l=>Math.abs(l-x)<58)&&++g<20);lanes.push(x);
+    warn(x,8,Math.PI/2,30,()=>{for(let q=-1;q<=1;q++)eShot(x+q*15,-12-Math.abs(q)*10,Math.PI/2,4.2,{col:'#8a7a6a',r:9,ty:'rock'})})}}
+  if(M.escT%85===40&&M.escT<M.escLen-80){const x=rnd(40,W-40);warn(x,8,Math.PI/2,40,()=>{eShot(x,-20,Math.PI/2,3,{col:'#6a5a4a',r:18,ty:'rock'});shake=Math.max(shake,10)})}
+  if(M.escT%5===0)eShot(rnd(0,W),-6,Math.PI/2+rnd(-.12,.12),rnd(3,4.5),{col:'#a8988a',r:3,ty:'rock'});
+  if(M.escT===M.escMorg)storyStart('ch4morg',{ov:1,ret:'play',onEnd:()=>{M.m2={fx:P.x+40,fy:P.y+30,cd:40};load('0860');pop(W/2,H*.32,'KEEP RUNNING!','#ff5a3a',80,14)}});
+  if(M.escT>=M.escLen){M.phase='cavern';clearBullets();warns.length=0;storyStart('ch4cavern',{ov:1,ret:'play',onEnd:()=>{M.phase='storm';M.st0=dir.t-18*60;M.storm=.5;M.watch=1;dir.forceBoss=CH(M.ch).final;dir.bossAt=dir.t+90;dir.warn=0;P.inv=Math.max(P.inv,90)}})}}
+ // Morgrem, temporarily on your side
+ if(M.m2){const Q=M.m2,tx=clamp(P.x+(P.x>W-50?-34:34),12,W-12),ty=clamp(P.y+26,40,H-14);Q.fx+=(tx-Q.fx)*.1;Q.fy+=(ty-Q.fy)*.1;
+  if(--Q.cd<=0){let best=null,bd=1e9;for(const e of enemies){if(e.kind==='partner'||e.y<10||e.d.survive)continue;const d=Math.hypot(e.x-Q.fx,e.y-Q.fy);if(d<bd){bd=d;best=e}}
+   if(best){const a=Math.atan2(best.y-Q.fy,best.x-Q.fx);for(let j=-1;j<=1;j+=2)shots.push({x:Q.fx,y:Q.fy-6,vx:Math.cos(a+j*.08)*7,vy:Math.sin(a+j*.08)*7,d:(1.1+P.lv*.035)*(Q.id==='0861'?2:1.3),t:'dark',pierce:0,r:4.5,k:'star',home:.08,age:0,hs:1,hitSet:new Set()});Q.cd=20}else Q.cd=10}}
  if(M.phase==='storm')M.storm=Math.min(1,(dir.t-M.st0)/(32*60))}
 const CHAP={1:{name:'Forest Route',biome:'forest',mid:'morgrem',final:'celebi'},
- 2:{name:'Seaside',start:'Seaside Town',biome:'town',bgId:'beachtown',mix:'sea',mid:'quagsire',final:'laprasMom',stormBiome:'sea',open:'ch2open'}};
-const MAXCH=2,STORYBOSS={1:'celebi',2:'laprasMom'};
+ 2:{name:'Seaside',start:'Seaside Town',biome:'town',bgId:'beachtown',mix:'sea',mid:'quagsire',final:'laprasMom',stormBiome:'sea',open:'ch2open'},
+ '6j':{name:'Overgrown Jungle',biome:'jungle',mid:'tsareena',final:'marsh',open:'ch6jopen',loop:1,acts:6},
+ 6:{name:'Poison Swamp',biome:'swamp',mid:'sneasler',final:'marsh',open:'ch6open',loop:1,acts:6},
+ 5:{name:'Moonlit Temple',biome:'temple',mid:'regiceS',final:'grimmS',open:'ch5open',acts:5},
+ 4:{name:'Crystal Cave',biome:'cave',mid:'shade',final:'regirockS',open:'ch4open',acts:1,night:1},
+ 3:{name:'Power Plant',biome:'plant',mid:'rotom',final:'magnezoneS',open:'ch3open',pre:'ch3ferry',flicker:1}};
+const CH6=1,MAXCH=6,STORYBOSS={1:'celebi',2:'laprasMom',3:'magnezoneS',4:'regirockS',5:'grimmS',6:'marsh'};
 // ===== SHADOW tier: storm-corrupted versions of story bosses, found in normal runs once you've freed them in story =====
 const SHADOW_AREAS={shadowCelebi:['forest'],shadowQuagsire:['town','sea'],shadowLapras:['sea','glacier']},SHADOWS=Object.keys(SHADOW_AREAS),
  SHADOW_UNLOCK={shadowCelebi:2,shadowQuagsire:3,shadowLapras:3};
@@ -1191,7 +1805,7 @@ function shadowBosses(){if(BOSSES.shadowLapras)return;storyBosses();
  // Lapras: a dark beam lances at you now and then; later phases send rings that turn on you
  BOSSES.shadowLapras=shadowWrap(BOSSES.laprasMom,'Shadow Lapras',(e,t,i)=>{if(t%92===46){const a=aim(e),x=e.x,y=e.y;warn(x,y,a,36,()=>beam(x,y,a,{col:SHC,r:4,ty:'dark'}))}if(i>=1&&t%60===30)ring(e,10,1.6,t,{reaim:{t:60,sp:2},col:SHD,r:4.5,ty:'dark'})},{pid:'0131/0000/0001'})}
 const shadowOk=k=>dbgOn()||(SAVE.storyCh||1)>=SHADOW_UNLOCK[k];
-function storyBosses(){if(!BOSSES.laprasMom)BOSSES.laprasMom=Object.assign({},BOSSES.lapras,{id:'0131/0000/0001',pid:'0131/0000/0001',name:'Lapras',sz:1.5,hpm:1.15,pre:null,story:0})}
+function storyBosses(){grimmBoss();if(!BOSSES.regiceS)BOSSES.regiceS=Object.assign({},BOSSES.regice,{pre:null});if(!BOSSES.registeelS)BOSSES.registeelS=Object.assign({},BOSSES.registeel,{pre:null});if(!BOSSES.regirockS)BOSSES.regirockS=Object.assign({},BOSSES.regirock,{pre:null});if(!BOSSES.magnezoneS)BOSSES.magnezoneS=Object.assign({},BOSSES.magnezone,{pre:null,evo:null});if(!BOSSES.laprasMom)BOSSES.laprasMom=Object.assign({},BOSSES.lapras,{id:'0131/0000/0001',pid:'0131/0000/0001',name:'Lapras',sz:1.5,hpm:1.15,pre:null,story:0})}
 
 // storm-corrupted bosses get a pulsing purple outline (silhouette tinted and stamped around the sprite)
 const corC=document.createElement('canvas');
@@ -1201,17 +1815,38 @@ function drawCorrupt(e,id=e.fid||e.d.id,x=e.x,y=e.y,t=e.age,sc=e.sc,row=ROW.down
  ctx.save();ctx.imageSmoothingEnabled=false;const o=Math.max(2,Math.round(sc*1.1)),dx=Math.round(x-fw*sc/2),dy=Math.round(y-fh*sc/2);
  ctx.globalAlpha=.55+.3*Math.sin(frame*.15);for(const[ox,oy]of[[-o,0],[o,0],[0,-o],[0,o],[-o,-o],[o,-o],[-o,o],[o,o]])ctx.drawImage(corC,0,0,fw,fh,dx+ox,dy+oy,fw*sc,fh*sc);
  ctx.globalAlpha=.18+.1*Math.sin(frame*.1);ctx.fillStyle='#9a3cff';ctx.beginPath();ctx.ellipse(x,y,fw*sc*.62,fh*sc*.55,0,0,7);ctx.fill();ctx.restore()}
-function drawStoryMate(){if(!STORY||!P||P.dead)return;const A=STORY.actor;
- if(A){if(A.mode==='stay')sprite(A.id,A.x,A.y,ROW.down,frame,A.sc);else if(A.mode==='dazed'){sprite(A.id,A.x+Math.sin(frame*.2)*2,A.y,ROW.down,0,A.sc);for(let k=0;k<3;k++){const a=frame*.08+k*2.09;star(A.x+Math.cos(a)*16,A.y-A.sc*14+Math.sin(a)*5,3,'#ffe08a')}}
-  else{sprite(A.id,A.x,A.y-(A.run==='run'?Math.abs(Math.sin(A.t*.4))*6:0),A.run==='run'?(A.dx>0?2:6):ROW.down,A.t,A.sc,{alpha:A.a})}}const id=pidOf(STORY.qk);sprite(id,STORY.fx,STORY.fy,ROW.up,frame,fitS(id,34,1))}
-function storyPost(d){if(!STORY||!P||P.dead)return;const M=STORY;
+function drawShade(id,x,y,t,sc,row=ROW.down){const im=IMG[id]||load(id);if(!im||!im.ok||!im.sil)return;const[fw,fh]=DIMX[id],n=Math.max(1,im.im.width/fw|0),f=Math.floor(t/7)%n;
+ if(corC.width!==fw||corC.height!==fh){corC.width=fw;corC.height=fh}const q=corC.getContext('2d');q.globalCompositeOperation='source-over';q.clearRect(0,0,fw,fh);q.drawImage(im.sil,f*fw,row*fh,fw,fh,0,0,fw,fh);
+ q.globalCompositeOperation='source-in';q.fillStyle='#08040e';q.fillRect(0,0,fw,fh);ctx.save();ctx.imageSmoothingEnabled=false;const dx=Math.round(x-fw*sc/2),dy=Math.round(y-fh*sc/2);
+ ctx.drawImage(corC,0,0,fw,fh,dx,dy,fw*sc,fh*sc);ctx.fillStyle='#e8ffff';ctx.fillRect(Math.round(x-3*sc),Math.round(y-fh*sc*.18),Math.max(2,Math.round(sc)),Math.max(1,Math.round(sc*.6)));ctx.fillRect(Math.round(x+2*sc),Math.round(y-fh*sc*.18),Math.max(2,Math.round(sc)),Math.max(1,Math.round(sc*.6)));
+ if(Math.sin(frame*.4)>-.4){ctx.fillStyle='rgba(110,255,160,.75)';for(let k=0;k<3;k++)ctx.fillRect(Math.round(x-4*sc+k*4*sc),Math.round(dy+2*sc-Math.abs(Math.sin(frame*.3+k))*4*sc),Math.max(2,Math.round(sc)),Math.max(2,Math.round(sc*1.5)))}ctx.restore()}
+function drawStoryMate(){if(!STORY||!P||P.dead)return;const A=STORY.actor,now=QMS();
+ if(A&&A.mode==='gigas'){let x=A.x,y=A.y,al=1,wh=false;if(STORY.gfall){const dt=now-STORY.gfall;
+   if(dt>250&&!STORY.gHit){STORY.gHit=1;burst(A.x,A.y,'#ffffff',40,6);burst(A.x,A.y,'#6aff9a',20,4);shake=12;STORYFL=18;sfx('bossdie')}
+   if(dt>250&&dt<650){wh=dt<420;x+=Math.sin(dt*.25)*6}
+   if(dt>=650){const k=Math.min(1,(dt-650)/900);y+=k*40;al=1-k;x+=Math.sin(dt*.05)*2*(1-k);if(k>=1){STORY.actor=null}}}
+  if(STORY.actor)sprite(A.id,x,y,ROW.down,STORY.gfall?0:frame,A.sc,{alpha:al,white:wh})}
+ if(STORY.mshow){const M2=STORY.mshow;let mx=M2.x0,my=M2.y;if(M2.dash){const dt=now-M2.dash;if(dt<250)mx=M2.x0+(W/2+30-M2.x0)*(dt/250);else if(dt<700)mx=W/2+30+(M2.x0-W/2-30)*Math.min(1,(dt-250)/450);}
+  sprite('0802',mx,my,M2.dash&&now-M2.dash<250?6:ROW.down,frame,fitS('0802',62,2.2))}if(STORY.m2){const mi=STORY.m2.id||'0860',pz=STORY.m2.pos&&Math.sin(now*.03)>0;sprite(mi,STORY.m2.fx+(STORY.m2.pos?Math.sin(now*.08)*2:0),STORY.m2.fy,ROW.up,frame,fitS(mi,mi==='0861'?50:38,1.2),pz?{white:1}:undefined);if(STORY.m2.pos){ctx.save();ctx.globalAlpha=.35+.2*Math.sin(now*.02);ctx.fillStyle='#7a2cff';ctx.beginPath();ctx.arc(STORY.m2.fx,STORY.m2.fy-14,26,0,TAU);ctx.fill();ctx.restore()}}if(STORY.watch&&boss)drawShade('0802',W-24,H*.22+Math.sin(frame*.05)*3,frame,1.2);
+ if(A&&A.mode!=='gigas'){if(A.mode==='stay')sprite(A.id,A.x,A.y,ROW.down,frame,A.sc);else if(A.mode==='dazed'){sprite(A.id,A.x+Math.sin(frame*.2)*2,A.y,ROW.down,0,A.sc);for(let k=0;k<3;k++){const a=frame*.08+k*2.09;star(A.x+Math.cos(a)*16,A.y-A.sc*14+Math.sin(a)*5,3,'#ffe08a')}}
+  else{sprite(A.id,A.x,A.y-(A.run==='run'?Math.abs(Math.sin(A.t*.4))*6:0),A.run==='run'?(A.dx>0?2:6):ROW.down,A.t,A.sc,{alpha:A.a})}}const id=qId(),pw=qPow();sprite(id,STORY.fx,STORY.fy,ROW.up,frame,fitS(id,pw?42:34,1.2))}
+function storyPost(d){if(!STORY||!P||P.dead)return;const M=STORY;if(M.onKill){const f=M.onKill;M.onKill=null;f(d);return}
  if(M.phase!=='storm'){if(M.midDone)return;M.midDone=1;
   // mid-boss down: it warns you, then the storm rolls in until the chapter boss arrives
-  storyStart('ch'+M.ch+'mid',{ov:1,ret:'play',boss:d,onEnd:()=>{if(M.actor){M.actor.mode='leave';M.actor.dx=M.actor.exitDx||(M.actor.x<W/2?-1:1);M.actor.t=0}windF=null;darkF=0;rainF=0;pullF=null;iceF=0;sandF=0;trickF=0;liftF=null;heatF=0;zones.length=0;webs.length=0;M.phase='storm';M.st0=dir.t;{const C=CHAP[M.ch];if(C.stormBiome){bgPrev.width=bg.width;bgPrev.height=bg.height;bgPrev.getContext('2d').drawImage(bg,0,0);fadeT=90;dir.biome=Math.max(0,BIOMES.findIndex(b=>b.id===C.stormBiome));dir.bgId=null;dir.mixB=null;makeBg();spotted();pop(W/2,H*.46,BIOMES[dir.biome].name,'#fff',170,11)}}M.storm=0;dir.forceBoss=STORYBOSS[M.ch];dir.bossAt=dir.t+34*60;dir.warn=0;P.inv=Math.max(P.inv,60);pop(W/2,H*.38,'The storm is closing in...','#c89aff',170,10);shake=12}})}
- else{if(M.post)return;M.post=1;storyStart('ch'+M.ch+'post',{ov:1,ret:'play',boss:d,onEnd:storyClear})}}
+  storyStart('ch'+ck(M.ch)+'mid',{ov:1,ret:'play',boss:d,onEnd:()=>{if(M.actor){M.actor.mode='leave';M.actor.dx=M.actor.exitDx||(M.actor.x<W/2?-1:1);M.actor.t=0}windF=null;darkF=0;rainF=0;pullF=null;iceF=0;sandF=0;trickF=0;liftF=null;heatF=0;zones.length=0;webs.length=0;M.phase='storm';M.st0=dir.t;{const C=CH(M.ch);if(C.stormBiome){bgPrev.width=bg.width;bgPrev.height=bg.height;bgPrev.getContext('2d').drawImage(bg,0,0);fadeT=90;dir.biome=Math.max(0,BIOMES.findIndex(b=>b.id===C.stormBiome));dir.bgId=null;dir.mixB=null;makeBg();spotted();pop(W/2,H*.46,BIOMES[dir.biome].name,'#fff',170,11)}}M.storm=0;dir.forceBoss=STORYBOSS[M.ch];dir.bossAt=dir.t+34*60;dir.warn=0;P.inv=Math.max(P.inv,60);pop(W/2,H*.38,'The storm is closing in...','#c89aff',170,10);shake=12}})}
+ else{if(M.post)return;M.post=1;storyStart('ch'+ck(M.ch)+'post',{ov:1,ret:'play',boss:d,onEnd:storyClear})}}
 // purple storm overlay that thickens as the chapter boss approaches
-let STORYFL=0;
-function drawStormFx(){if(boss&&boss.d.shadow&&!STORY){ctx.fillStyle='rgba(60,14,100,'+(.2+.04*Math.sin(frame*.05)).toFixed(3)+')';ctx.fillRect(0,0,W,H)}if(STORYFL>0){ctx.fillStyle='rgba(200,150,255,'+(STORYFL/26*.7).toFixed(3)+')';ctx.fillRect(0,0,W,H);STORYFL--}if(!STORY)return;if(!STORY.storm)return;const l=STORY.storm,t=performance.now()/1000;
+let STORYFL=0,STORYERR='';
+// Shadow bosses (and storm-possessed story bosses) last at least ~30s: for the first 3-11s of the fight we watch
+// how fast you're actually hurting them, and if that pace would end it early, their HP grows to match
+function shadowHpTick(){const e=boss;if(!e||e.hp<=0||e.hp>=e.max)return;if(!(e.d.shadow||(STORY&&e.d!==BOSSES.morgrem)))return;
+ const a=e.age-90;if(a<180||a>660)return;const rate=(e.max-e.hp)/(a/60),need=rate*30;if(need>e.max){const add=need-e.max;e.max+=add;e.hp+=add}}
+function drawEscapeFx(){const M=STORY,t=performance.now()/1000,k=M.escT/M.escLen;
+ ctx.fillStyle='rgba(160,20,10,'+(.08+.08*Math.abs(Math.sin(t*4))).toFixed(3)+')';ctx.fillRect(0,0,W,H);
+ const g=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const base=62+k*44+Math.sin(t*3)*6;ctx.fillStyle='#0a0806';ctx.beginPath();ctx.moveTo(0,0);for(let x=0;x<=W;x+=10)ctx.lineTo(x,base+((x*37)%17)+Math.sin(x*.2+t*8)*3);ctx.lineTo(W,0);ctx.fill();
+ ctx.fillStyle='rgba(170,150,130,.55)';for(let i=0;i<26;i++){const x=(i*53+t*30)%W,y=(base+((t*220+i*41)%(H-base)));ctx.fillRect(x,y,2,4)}}
+function drawStormFx(){if(STORY&&STORY.phase==='escape')drawEscapeFx();if(STORY&&STORY.night){ctx.fillStyle='rgba(4,6,26,.5)';ctx.fillRect(0,0,W,H)}if(STORY&&STORY.storm>.15&&(CH(STORY.ch)||{}).flicker){const k=Math.floor(frame/5);if(((k*7919)%101)<10*STORY.storm){ctx.fillStyle='rgba(0,0,8,.72)';ctx.fillRect(0,0,W,H)}}if(boss&&boss.d.shadow&&!STORY){ctx.fillStyle='rgba(60,14,100,'+(.2+.04*Math.sin(frame*.05)).toFixed(3)+')';ctx.fillRect(0,0,W,H)}if(STORYFL>0){ctx.fillStyle='rgba(200,150,255,'+(STORYFL/26*.7).toFixed(3)+')';ctx.fillRect(0,0,W,H);STORYFL--}if(!STORY)return;if(!STORY.storm)return;const l=STORY.storm,t=performance.now()/1000;
  ctx.fillStyle='rgba(60,16,100,'+(.38*l).toFixed(3)+')';ctx.fillRect(0,0,W,H);
  const g=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);g.addColorStop(0,'rgba(20,0,40,0)');g.addColorStop(1,'rgba(20,0,40,'+(.55*l).toFixed(3)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='rgba(30,8,60,'+(.25*l).toFixed(3)+')';for(let i=0;i<4;i++){const x=((t*(18+i*6)+i*110)%(W+240))-120,y=40+i*110+Math.sin(t*.5+i)*20;ctx.beginPath();ctx.ellipse(x,y,110,46,0,0,7);ctx.fill()}
@@ -1224,11 +1859,11 @@ function storySaveLv(){const S=SAVE.story;if(!S||!P)return;if(P.lv>(S.lv||0)){S.
 function storyClear0(){const ch=STORY.ch;storySaveLv();
  P.earned=Math.round((Math.floor(score/150)+(P.lv-5)*5+P.bossK*50)*(1+.1*U('luck')));SAVE.coins+=P.earned;SAVE.storyCh=Math.max(SAVE.storyCh||1,ch+1);saveGame();
  SCLR={ch,earned:P.earned,t:QMS()};STORY=null;clearBullets();state='sclear';sfx('ok');
- if(SCENES['camp'+ch]){storyStart('camp'+ch,{ret:'sclear',fadeIn:1,endTxt:['Chapter '+ch+' complete!','Tap to continue']});SCLR.t=QMS()+1e9}}
+ if(SCENES['camp'+ck(ch)]){const nt=CH(ch)&&CH(ch).night;storyStart('camp'+ck(ch),{ret:'sclear',fadeIn:1,onEnd:nt?()=>storyRun(ch,1):null,endTxt:nt?['...','Tap to continue']:['Chapter '+ch+' complete!','Tap to continue']});SCLR.t=QMS()+1e9}}
 function drawSClear(){if(SCLR.t>QMS())SCLR.t=QMS();drawQBG();ctx.save();boxT();const t=Math.min(1,(QMS()-SCLR.t)/600);ctx.globalAlpha=t;
- txt('Chapter '+SCLR.ch+' Complete!',160,140,14,'#ffe08a');txt((CHAP[SCLR.ch]||{}).name+' cleared',160,172,8,'#c8d0ff');
+ txt('Chapter '+SCLR.ch+' Complete!',160,140,14,'#ffe08a');txt((CH(SCLR.ch)||{}).name+' cleared',160,172,8,'#c8d0ff');
  coin(132,220,6);txt('+'+SCLR.earned+' coins',142,220,9,'#ffe08a','left');
- if(SCLR.ch>=MAXCH){txt('Chapter '+(SCLR.ch+1)+' is coming soon...',160,270,7,'#ff9ad8');txt(SCLR.ch===1?'(the storm moved out over the sea...)':'(the storm went east, toward the lights...)',160,288,5.5,'#a8a8c0')}else txt('Chapter '+(SCLR.ch+1)+' unlocked!',160,270,8,'#7bffb0');
+ if(SCLR.ch>=MAXCH){txt('Chapter '+(SCLR.ch+1)+' is coming soon...',160,270,7,'#ff9ad8');txt(['','(the storm moved out over the sea...)','(the storm went east, toward the lights...)','(the trail leads underground...)','(the giants are waking...)',SAVE.story&&SAVE.story.trustM?'(Grimmsnarl leads the way into the jungle...)':'(the trail leads into the swamp...)','(he is already dreaming...)'][SCLR.ch]||'',160,288,5.5,'#a8a8c0')}else txt('Chapter '+(SCLR.ch+1)+' unlocked!',160,270,8,'#7bffb0');
  btn(100,400,120,34,'Continue','#3d7fd6');ctx.restore()}
 function sclearTap(q){if(QMS()-SCLR.t>600&&inR(q,100,400,120,34)){SCLR=null;state='smenu'}}
 
@@ -1248,27 +1883,31 @@ function drawSSetup(){drawQBG();ctx.save();boxT();txt('Story Setup',160,30,12,'#
   if(big){btn(12,y,34,30,'<<','#484852');btn(274,y,34,30,'>>','#484852')}btn(50,y,34,30,'<','#484852');btn(236,y,34,30,'>','#484852');
   const v=SSU[f],e=big&&ROSTER.find(r=>r.key===v);txt(e?e.names[0]:v||'(none)',160,y+15,8,e?e.col:v?'#fff':'#84848e','center',140)}
  btn(50,322,220,30,'Gender: '+(SSU.g==='f'?'Girl ♀':'Boy ♂'),SSU.g==='f'?'#b84a8a':'#3d6fb8');
- btn(30,366,260,34,'Save & open Story','#2e9e5a');btn(100,420,120,34,'Back','#484852');ctx.restore()}
+ txt('Jump to chapter:',160,364,5.5,'#a8a8c0');for(let c=1;c<=MAXCH+1;c++){const x=10+(c-1)*50;btn(x,370,47,28,c>MAXCH?'4 Night':'Ch '+c,c>MAXCH?'#4a2a7a':'#b8642e')}
+ btn(30,406,160,28,'Save & open Story','#2e9e5a');btn(200,406,90,28,'Back','#484852');ctx.restore()}
 function ssetupTap(q){for(const[f,,y]of SSROWS){const big=f==='k'||f==='partner';
   if(big&&inR(q,12,y,34,30)){ssCycle(f,-10);return}if(big&&inR(q,274,y,34,30)){ssCycle(f,10);return}
   if(inR(q,50,y,34,30)){ssCycle(f,-1);sfx('cursor');return}if(inR(q,236,y,34,30)){ssCycle(f,1);sfx('cursor');return}}
  if(inR(q,50,322,220,30)){SSU.g=SSU.g==='f'?'m':'f';sfx('cursor');return}
- if(inR(q,30,366,260,34)){SAVE.story={nature:SSU.nature,nature2:SSU.nature2,k:SSU.k,partner:SSU.partner,g:SSU.g,seen:1};SAVE.gender=SSU.g;SAVE.storyCh=SAVE.storyCh||1;saveGame();sfx('ok');SSU=null;state='smenu';return}
- if(inR(q,100,420,120,34)){SSU=null;state='debug'}}
+ const save=()=>{const o=SAVE.story||{};SAVE.story={nature:SSU.nature,nature2:SSU.nature2,k:SSU.k,partner:SSU.partner,g:SSU.g,seen:1,lv:o.k===SSU.k?o.lv:0,xp:o.k===SSU.k?o.xp:0,qStage:o.partner===SSU.partner?o.qStage:0,qBoost:o.partner===SSU.partner?o.qBoost:0,trustM:o.trustM};SAVE.gender=SSU.g;SAVE.storyCh=SAVE.storyCh||1;saveGame()};
+ // debug: jump straight into any chapter (unlocks it), or straight into the chapter-4 night ambush
+ for(let c=1;c<=MAXCH+1;c++)if(inR(q,10+(c-1)*50,370,47,28)){save();sfx('ok');SSU=null;if(c>MAXCH){SAVE.storyCh=Math.max(SAVE.storyCh,5);SCLR={ch:4,earned:0,t:QMS()};storyRun(4,1)}else{SAVE.storyCh=Math.max(SAVE.storyCh,c);if(c===6){SAVE.story.trustM=SAVE.story.trustM?0:1;saveGame()}state='smenu';chStart(c)}return}
+ if(inR(q,30,406,160,28)){save();sfx('ok');SSU=null;state='smenu';return}
+ if(inR(q,200,406,90,28)){SSU=null;state='debug'}}
 // story menu
 function storyMenu(){if(!SAVE.story){quizStart();QZ.story=1;return}state='smenu';QZ=null}
 function chStart(c){sfx('ok');if(c===1){SAVE.story.seen?storyRun(1):(SAVE.story.seen=1,saveGame(),storyBegin());return}
- const C=CHAP[c];storyStart(C.open,{ret:'smenu',fadeIn:1,onEnd:()=>storyRun(c),endTxt:['Chapter '+c+': '+C.name,'Tap to begin!']})}
+ chPath=c===6&&SAVE.story.trustM?'6j':null;const C=CH(c),go=()=>storyStart(C.open,{ret:'smenu',fadeIn:!C.pre,onEnd:()=>{STORY=null;storyRun(c)},endTxt:['Chapter '+c+': '+C.name,'Tap to begin!']});if(C.pre)storyStart(C.pre,{ret:'smenu',fadeIn:1,onEnd:go,endTxt:['...','Tap to continue']});else go()}
 function drawSMenu(){drawQBG();ctx.save();boxT();const S=SAVE.story,a=ROSTER.find(r=>r.key===S.k),b=ROSTER.find(r=>r.key===S.partner),ch=SAVE.storyCh||1;
  txt('Story Mode',160,52,14,'#ffe08a');txt('Storm Chasers',160,74,7,'#8ab0ff');
- pmon(S.k,105,132,52,'Normal',true);pmon(S.partner,215,132,52,'Happy');txt(a.names[0],105,176,8,a.col);txt(b.names[0],215,176,8,b.col);
+ pmon(S.k,105,132,52,'Normal',true);pmon(S.partner,215,132,52,'Happy',false,qId());txt(a.names[0],105,176,8,a.col);txt(qName(),215,176,8,b.col);
  txt('The '+S.nature+(S.nature2?' & '+S.nature2:'')+' '+a.names[0],160,196,6.5,'#c8d0ff');
- for(let c=1;c<=Math.min(ch,MAXCH);c++){const done=ch>c;btn(50,212+(c-1)*40,220,34,(done?'Replay ':'Play ')+'Ch '+c+': '+CHAP[c].name,done?'#3a6a4a':'#2e9e5a')}
- if(ch>MAXCH)txt('Chapter '+ch+' coming soon!',160,212+MAXCH*40+8,5.5,'#ff9ad8');
- btn(60,330,200,28,'Watch prologue','#3d7fd6');btn(60,364,200,28,'New story (retake quiz)','#6a4ab8');btn(100,420,120,34,'Back','#484852');ctx.restore()}
-function smenuTap(q){const ch=SAVE.storyCh||1;for(let c=1;c<=Math.min(ch,MAXCH);c++)if(inR(q,50,212+(c-1)*40,220,34)){chStart(c);return}
- if(inR(q,60,330,200,28)){sfx('ok');storyStart('prologue',{ret:'smenu'});return}
- if(inR(q,60,364,200,28)){quizStart();QZ.story=1;return}if(inR(q,100,420,120,34))state='select'}
+ for(let c=1;c<=Math.min(ch,MAXCH);c++){const done=ch>c,soon=0;btn(50,204+(c-1)*30,220,26,(done?'Replay ':'Play ')+'Ch '+c+': '+(c===6&&S.trustM?CHAP['6j']:CHAP[c]).name,done?'#3a6a4a':'#2e9e5a')}
+ if(ch>MAXCH)txt('Chapter '+ch+' coming soon!',160,204+MAXCH*30+4,5.5,'#ff9ad8');
+ btn(60,362,200,24,'Watch prologue','#3d7fd6');btn(60,390,200,24,'New story (retake quiz)','#6a4ab8');btn(100,420,120,34,'Back','#484852');ctx.restore()}
+function smenuTap(q){const ch=SAVE.storyCh||1;for(let c=1;c<=Math.min(ch,MAXCH);c++)if(inR(q,50,204+(c-1)*30,220,26)){chStart(c);return}
+ if(inR(q,60,362,200,24)){sfx('ok');storyStart('prologue',{ret:'smenu'});return}
+ if(inR(q,60,390,200,24)){quizStart();QZ.story=1;return}if(inR(q,100,420,120,34))state='select'}
 function smenuKey(k){if(k==='escape')state='select';else if(k==='enter'||k===' ')chStart(Math.min(SAVE.storyCh||1,MAXCH))}
 // EarthBound-style swirly background: low-res plasma + per-row wobble + interlaced shift + palette cycling
 let QBG=null;const QPALS={};
@@ -1512,6 +2151,7 @@ function spawnBoss(){
   for(const[pk,slot]of B.partners||(B.duo?[[B.duo,0]]:[])){const D=BOSSES[pk],[pw,ph]=DIMX[D.id],ps=Math.min(2.6,95*(B.sz||1.25)/Math.max(pw,ph)),q={kind:'partner',d:D,link:e,slot,x:W/2+slot*90,y:-60,x0:W/2,y0:-60,vx:0,vy:0,hp:1,max:1,age:0,r:Math.min(pw,ph)*.4*ps,sc:ps,alpha:1,flash:0,pt:0};enemies.push(q)}
   if(B.gigas){e.gMax=Math.round(e.hp*1.6);e.max=e.hp=Math.round(e.gMax*.16);pop(W/2,108,'...it seems slow to get going.','#a4a4b0',170,8)}
   dir.eerie=0;dir.eChk=0;if(B.eerie){e.lp=0;e.fid=B.forms&&B.forms[0];e.nm=B.fnames&&B.fnames[0];pop(W/2,H*.3,'. . .','#d0d0d0',170,14)}
+  else if(B.survive){shake=14;STORYFL=20;pop(W/2,H*.3,'SURVIVE!','#b45cff',140,16)}
   else if(B.shadow){if(B.legend)e.lp=0;shake=20;sfx('bossdie');STORYFL=26;pop(W/2,H*.3,'SHADOW BATTLE','#b45cff',170,16);pop(W/2,90,B.name+' emerges from the storm!','#d8a0ff',160,9)}
   else if(B.master){e.lp=0;e.fid=B.forms&&B.forms[0];e.nm=B.fnames&&B.fnames[0];shake=28;sfx('bossdie');masterFlash=60;pop(W/2,H*.3,'MASTER BATTLE','#ff3a6a',170,16);pop(W/2,90,B.name+' descends!','#ffd04a',170,10)}
   else if(B.legend){e.lp=0;shake=18;sfx('bossdie');pop(W/2,90,'The legendary '+B.name+' appeared!','#ffd04a',150,10)}else pop(W/2,90,'Wild '+B.name+' appeared!','#fff',120,10);
@@ -4164,6 +4804,57 @@ BOSSES.quagsire={id:'0195',name:'Quagsire',types:['water','ground'],bt:'water',s
   (e,t)=>{if(t%95===1){shake=Math.max(shake,8);const gap=rnd(40,W-40);for(let x=8;x<W;x+=16){if(Math.abs(x-gap)<36)continue;eShot(x,-6,Math.PI/2,1.25,{col:'#8a6a3a',r:6,ty:'ground'})}}if(t%40===20)ring(e,10,1.3,t,{col:'#a07c48',r:5,ty:'ground'})},
   // Surf (enraged): rolling waves from the top, two gaps each, plus slow bubbles
   (e,t)=>{if(t%70===1){const g1=rnd(30,W/2-20),g2=rnd(W/2+20,W-30);for(let x=6;x<W;x+=12){if(Math.abs(x-g1)<28||Math.abs(x-g2)<28)continue;for(let k=0;k<2;k++)eShot(x,-8-k*10,Math.PI/2,1.5,{col:k?'#bfe8ff':'#5ab4ff',r:5,ty:'water'})}}if(t%22===0)eShot(e.x,e.y,Math.PI/2+rnd(-.9,.9),1,{col:'#bfe8ff',r:8,ty:'water',life:500})}]};
+// ??? : the shadow itself. It can't be hurt; you survive until it loses interest (STORY.survSec)
+BOSSES.shade={id:'0802',name:'???',types:['ghost','fighting'],bt:'ghost',survive:1,story:1,cards:['Shadow Ball','Shadow Sneak','Spectral Thief','Phantom Force'],
+ move(e,a){if(e.hold)return;if(a%55===0){e.tx=rnd(40,W-40);e.ty=rnd(70,H*.42)}lerpTo(e,e.tx??W/2,e.ty??110,.09)},
+ ph:[// Shadow Ball: aimed fans + slow dark rings
+  (e,t)=>{e.hold=0;if(t%24===0)fan(e,3,2.5,.2,{col:'#7a4cff',r:6,ty:'ghost'});if(t%50===25)ring(e,10,1.6,t,{col:'#3a1a5a',r:4,ty:'ghost'})},
+  // Shadow Sneak: blinks right next to you (warning first) and bursts
+  (e,t)=>{const c=t%72;if(c===1){e.hold=1;e.sk={x:clamp(tgt().x+(Math.random()<.5?-80:80),30,W-30),y:clamp(tgt().y-rnd(60,110),70,H*.6)};warn(e.sk.x,e.sk.y,Math.PI/2,26)}
+   if(c===28&&e.sk){burst(e.x,e.y,'#1a0a2a',10,2);e.x=e.tx=e.sk.x;e.y=e.ty=e.sk.y;ring(e,12,2.2,t,{col:'#9a4cff',r:4,ty:'ghost'})}if(c===50)e.hold=0},
+  // Spectral Thief: green wisps from every edge that turn and chase you
+  (e,t)=>{e.hold=0;if(t%11===0){const side=Math.floor(Math.random()*3),x=side===0?-6:side===1?W+6:rnd(0,W),y=side===2?-6:rnd(40,H*.6);eShot(x,y,Math.atan2(tgt().y-y,tgt().x-x),1.6,{reaim:{t:42,sp:2.5},col:'#6aff9a',r:3.5,ty:'ghost'})}},
+  // Phantom Force: everything at once, but slower
+  (e,t)=>{e.hold=0;if(t%40===0)fan(e,3,2.3,.25,{col:'#7a4cff',r:6,ty:'ghost'});if(t%18===9){const x=rnd(0,W);eShot(x,-6,Math.PI/2,1.4,{reaim:{t:50,sp:2.3},col:'#6aff9a',r:3.5,ty:'ghost'})}}]};
+// Regirock as a story boss (the first sleeping giant)
+// Sneasler: story ch.6 (swamp) mid-boss. Possessed, and still putting on a show: spirals, star slashes, poison puddles
+BOSSES.sneasler={id:'0903',name:'Sneasler',types:['poison','fighting'],bt:'poison',cards:['Dire Claw','Poison Jab Ballet','Acrobatics','Grand Finale'],
+ move(e,a){if(e.hold)return;lerpTo(e,W/2+Math.sin(a*.025)*W*.3,100+Math.sin(a*.05)*30,.07)},
+ ph:[// Dire Claw: it poses, then slashes a five-point star
+  (e,t)=>{e.hold=t%90<20;if(t%90===20)for(let k=0;k<5;k++){const a=-Math.PI/2+k*TAU/5;for(let j=0;j<4;j++)eShot(e.x,e.y,a,1.6+j*.45,{col:j%2?'#d86ad8':'#b44ad8',r:4,ty:'poison'})}if(t%45===0)fan(e,3,2.4,.22,{col:'#ff9ad8',r:4,ty:'fighting'})},
+  // Poison Jab Ballet: a twirling double spiral
+  (e,t)=>{e.hold=0;if(t%4===0){const a=t*.13;eShot(e.x,e.y,a,2,{col:'#b44ad8',r:4,ty:'poison'});eShot(e.x,e.y,a+Math.PI,2,{col:'#ff9ad8',r:4,ty:'poison'})}},
+  // Acrobatics: leaps across the swamp, leaving poison puddles where it lands
+  (e,t)=>{e.hold=0;if(t%70===0){e.x=rnd(40,W-40);e.y=rnd(80,H*.42);burst(e.x,e.y,'#b44ad8',14,3);lavaPool(e.x,e.y+60,26,40,260,1);ring(e,12,1.8,t,{col:'#d86ad8',r:4,ty:'poison'})}if(t%30===15)fan(e,2,2.6,.15,{col:'#ff9ad8',r:4,ty:'fighting'})},
+  // Grand Finale (enraged): everything, plus a sparkly burst
+  (e,t)=>{e.hold=0;if(t%5===0){const a=t*.11;eShot(e.x,e.y,a,2.1,{col:'#b44ad8',r:4,ty:'poison'})}if(t%60===0)for(let k=0;k<5;k++){const a=-Math.PI/2+k*TAU/5;for(let j=0;j<3;j++)eShot(e.x,e.y,a,1.8+j*.5,{col:'#ffd8f8',r:4,ty:'fairy'})}if(t%80===40)lavaPool(rnd(40,W-40),rnd(H*.45,H*.85),24,40,240,1)}]};
+// Tsareena: story ch.6 (jungle) mid-boss. Possessed and very, very royal: kicks, vines, a crown of leaves
+BOSSES.tsareena={id:'0763',name:'Tsareena',types:['grass'],bt:'grass',cards:['Trop Kick','Power Whip','Leaf Storm','Queenly Majesty'],
+ move(e,a){if(e.hold)return;lerpTo(e,W/2+Math.sin(a*.02)*W*.28,96+Math.sin(a*.045)*24,.07)},
+ ph:[// Trop Kick: a high kick that sends an arc of leaves, then a sweet-scented burst
+  (e,t)=>{e.hold=0;if(t%50===0)fan(e,9,2.4,.16,{col:'#7ad84a',r:4,ty:'grass'});if(t%50===25)ring(e,10,1.6,t,{col:'#ff9ad8',r:4,ty:'fairy'})},
+  // Power Whip: two long vines that sweep across the screen
+  (e,t)=>{e.hold=0;if(t%3===0){const a=Math.PI/2+Math.sin(t*.05)*1.1;eShot(e.x,e.y,a,2.6,{col:'#4aa83a',r:4,ty:'grass'});eShot(e.x,e.y,Math.PI-a,2.6,{col:'#4aa83a',r:4,ty:'grass'})}},
+  // Leaf Storm: a spinning crown of leaves that spirals outward
+  (e,t)=>{e.hold=t%120<30;if(t%120===30)for(let k=0;k<3;k++)ring(e,18,1.3+k*.5,k*.17,{col:k%2?'#a8e85a':'#5ab83a',r:4,ty:'grass'});if(t%10===0&&t%120>40){const a=t*.09;eShot(e.x,e.y,a,2,{col:'#c8f87a',r:3.5,ty:'grass'})}},
+  // Queenly Majesty (enraged): kicks rain down from above while the crown spins
+  (e,t)=>{e.hold=0;if(t%6===0){const a=t*.12;eShot(e.x,e.y,a,2.1,{col:'#7ad84a',r:4,ty:'grass'})}if(t%40===0)for(let k=0;k<4;k++)eShot(rnd(20,W-20),-6,Math.PI/2,2.2,{col:'#ffd8f8',r:5,ty:'fairy'});if(t%70===35)fan(e,7,2.6,.2,{col:'#ff9ad8',r:4,ty:'fairy'})}]};
+// Marshadow: the real fight. Fast blinks, copies your attacks back at you (Spectral Thief), clone sneak attacks
+BOSSES.marsh={id:'0802',name:'Marshadow',types:['fighting','ghost'],bt:'ghost',sz:1.3,hpm:1.6,rate:1.1,cards:['Shadow Sneak','Spectral Thief','Close Combat','Shadow Clones'],
+ move(e,a){if(e.hold)return;if(a%50===0){e.tx=rnd(40,W-40);e.ty=rnd(70,H*.4)}lerpTo(e,e.tx??W/2,e.ty??110,.1)},
+ ph:[(e,t)=>BOSSES.shade.ph[1](e,t),
+  // Spectral Thief: it steals your move and fires it back down at you, in your type's colors
+  (e,t)=>{e.hold=0;const col=(P&&P.s&&P.s.col)||'#ff9a3a',ty=(P&&P.s&&P.s.type)||'normal';if(t%8===0)eShot(e.x,e.y,Math.PI/2+Math.sin(t*.08)*.5,3,{col,r:4,ty});if(t%40===20)fan(e,5,2.2,.18,{col,r:5,ty})},
+  // Close Combat: dashes straight at you, then a flurry ring
+  (e,t)=>{const c=t%80;if(c===1){e.hold=1;e.cx=tgt().x;e.cy=Math.min(tgt().y-40,H*.7);warn(e.x,e.y,Math.atan2(e.cy-e.y,e.cx-e.x),28)}
+   if(c>28&&c<42&&e.hold){e.x+=(e.cx-e.x)*.25;e.y+=(e.cy-e.y)*.25}if(c===42)ring(e,16,2.4,t,{col:'#6aff9a',r:4,ty:'fighting'});if(c===60){e.hold=0;e.ty=110}},
+  // Shadow Clones (enraged): two clones copy it, wisps from every edge
+  (e,t)=>{e.clones=[-90,90];BOSSES.shade.ph[2](e,t);if(t%36===0)fromAll(e,()=>fan(e,3,2.3,.2,{col:'#7a4cff',r:5,ty:'ghost'}))}]};
+// Grimmsnarl: Morgrem, force-evolved by Marshadow. Morgrem's tricks, bigger, plus huge hair-fist slams down two columns
+function grimmBoss(){if(BOSSES.grimmS)return;const B=BOSSES.morgrem;
+ BOSSES.grimmS=Object.assign({},B,{id:'0861',name:'Grimmsnarl',ambush:0,story:0,sz:1.5,hpm:1.5,rate:1.15,cards:['Spirit Break','False Surrender','Hammer Arm','Foul Play'],
+  ph:B.ph.map((f,i)=>(e,t)=>{f(e,t);if(t%96===40){const xs=[clamp(tgt().x+rnd(-20,20),24,W-24),rnd(24,W-24)];for(const x of xs)warn(x,10,Math.PI/2,36,()=>{for(let k=0;k<3;k++)eShot(x+(k-1)*14,-14-k*6,Math.PI/2,4,{col:k===1?'#ff9ad0':'#5a2a7a',r:10,ty:'dark'});shake=Math.max(shake,8)})}
+   if(i>=2&&t%60===30)ring(e,14,1.8,t,{col:'#d86ab0',r:4,ty:'fairy'})})})}
 // Kyogre brings the rain; Rayquaza whips up gusts
 BOSSES.kyogre.ph=BOSSES.kyogre.ph.map(f=>(e,t)=>{rainF=Math.max(rainF,30);if(t%10===0)eShot(rnd(-60,W),-8,Math.PI/2-.35,rnd(2.4,3),{col:'#8fd3ff',r:3,shp:['drop','dir'],ty:'water'});f(e,t)});
 BOSSES.pkyogre.ph=BOSSES.pkyogre.ph.map(f=>(e,t)=>{rainF=Math.max(rainF,30);f(e,t)});
@@ -4570,7 +5261,7 @@ function clearBullets(toScore=true){
 function burst(x,y,col,n=14,sp=3){for(let i=0;i<n;i++){const a=rnd(0,7),s=rnd(.5,sp);parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:30,max:30,col,r:rnd(1.5,3.5)})}}
 function pop(x,y,text,col='#fff',life=50,size=8){pops.push({x,y,text,col,life,max:life,size})}
 
-function kill(e){
+function kill(e){if(e.d&&e.d.survive){e.hp=e.max;return}
   if(e.boss)for(const k in MASTERU){if(e.d===BOSSES[MASTERU[k]]&&!SAVE.owned[k]){SAVE.owned[k]=1;saveGame();const nm=ROSTER.find(r=>r.key===k).names[0];load(ROSTER.find(r=>r.key===k).ids[0]);setTimeout0(90,()=>{pop(W/2,H*.22,'★ MASTER ★','#ffffff',220,10);pop(W/2,H*.22+20,nm+' joined your team!','#ffe8a0',220,10);sfx('item')})}}
   if(e.boss)for(const k in FORMU){const F=FORMU[k];if(e.d===BOSSES[F.boss]&&owns(ROSTER.find(r=>r.key===k))&&!SAVE.forms[k]){SAVE.forms[k]=1;addForm(k);saveGame();const nm=ROSTER.find(r=>r.key===k).names[0];setTimeout0(60,()=>{pop(W/2,H*.22,F.full+' unlocked!','#ffe8a0',200,12);pop(W/2,H*.22+20,nm+' can now use '+F.full+' at Lv '+(F.lv||70),'#d8d8ff',200,7);sfx('item')})}}
   if(e.boss&&e.d.cards)cardEnd(e);
@@ -4833,7 +5524,9 @@ function update(){
   }
   const frozen=!!(bombFx&&bombFx.k==='freeze');
   if(!frozen)director();
-  if(STORY)storyTick();
+  BGY+=.6*(STORY&&STORY.phase==='escape'?3.4:1);
+  if(STORY)try{storyTick()}catch(err){STORYERR=String(err&&err.stack||err).slice(0,160);console.error(err)}
+  shadowHpTick();
   // player
   let dx=(keys.has('arrowright')||keys.has('d'))-(keys.has('arrowleft')||keys.has('a')),dy=(keys.has('arrowdown')||keys.has('s'))-(keys.has('arrowup')||keys.has('w'));
   envTick();
@@ -4967,7 +5660,7 @@ function switchAtk(e,angry){
   fadeBullets();warns.length=0;webs.length=0;
   pop(W/2,170,angry?'It\'s getting angry!':'It changed tactics!',angry?'#ffb0b0':'#d4d4dc',70,angry?9:7);
 }
-const immune=e=>e.link?immune(e.link):e.boss?(e.age<90||e.shield>0||!!e.under):(e.y<4||e.x<-6||e.x>W+6);
+const immune=e=>e.link?immune(e.link):e.boss?(e.d.survive||e.age<90||e.shield>0||!!e.under):(e.y<4||e.x<-6||e.x>W+6);
 function grazeFx(b){
   // sparks fly off the side the bullet passed on, plus a quick ring on the player
   const a=Math.atan2(P.y-b.y,P.x-b.x),mx=(P.x+b.x)/2,my=(P.y+b.y)/2;
@@ -5345,8 +6038,9 @@ function makeBg(){
   b.fillStyle='rgba(10,8,30,.48)';b.fillRect(0,0,W,H);
 }
 
+let BGY=0;
 function drawBg(){
-  const BH=bg.height,y=Math.round((frame*.6)%BH);
+  const BH=bg.height,y=Math.round(BGY%BH);
   ctx.save();ctx.setTransform(SCX,0,0,SCY,0,0);ctx.imageSmoothingEnabled=false;
   ctx.drawImage(bg,0,y-BH);ctx.drawImage(bg,0,y);
   if(fadeT>0&&bgPrev.width===bg.width&&bgPrev.height===bg.height){ctx.globalAlpha=fadeT/90;ctx.drawImage(bgPrev,0,y-BH);ctx.drawImage(bgPrev,0,y);ctx.globalAlpha=1;fadeT--}
@@ -5481,7 +6175,8 @@ function drawHUD(){
   {const a=P.adrT>0?P.adrT/240:P.adr;dsBar(Rr-bw,T+31,bw,2,a,P.adrT>0?'#ffffff':P.adr>=1?'#7bffb0':'#3ac890',P.adrCD>0?'#4a1a1a':'#1a3a32');if(P.adr>=1||P.adrT>0)txt('ADR',Rr-bw-4,T+33,5,'#7bffb0','right')}
   txt(P.hp+'/'+mx,Rr,T+40,7,'#fff','right');
   for(let i=0;i<P.bombs;i++)star(Rr-50-i*11,T+40,4.5,P.s.col);
-  if(boss){const bf=Math.max(0,boss.hp/boss.max);plate(16,T+51,W-32,25,1);dsBar(30,T+54,W-60,7,bf,boss.d.shadow?'#a050ff':boss.d.master?'#ff3a6a':boss.d.legend?'#ffd04a':bf>.5?'#58d868':bf>.2?'#f8d030':'#f05838');if(boss.d.legend){ctx.fillStyle='#fff';for(const q of(boss.d.master?[.75,.5,.25]:[.75,.25]))ctx.fillRect(30+(W-60)*q-1,T+52,2,11)}txt((boss.d.shadow?'◆ ':boss.d.master?'✦ MASTER ':boss.d.legend?'★ ':'')+(boss.nm||boss.d.name),W/2,T+69,8,boss.d.shadow?'#d8a0ff':boss.d.grey?'#d8d8d8':boss.d.master?'#ff8ab0':boss.d.legend?'#ffe27a':'#ffd0dc')}
+  if(boss&&boss.d.survive){const bf=Math.max(0,(boss.survT||0)/(boss.survT0||1));plate(16,T+51,W-32,25,1);dsBar(30,T+54,W-60,7,bf,'#7a4cff');txt('??? · SURVIVE! '+Math.ceil((boss.survT||0)/60)+'s',W/2,T+69,8,'#c8a8ff')}
+  else if(boss){const bf=Math.max(0,boss.hp/boss.max);plate(16,T+51,W-32,25,1);dsBar(30,T+54,W-60,7,bf,boss.d.shadow?'#a050ff':boss.d.master?'#ff3a6a':boss.d.legend?'#ffd04a':bf>.5?'#58d868':bf>.2?'#f8d030':'#f05838');if(boss.d.legend){ctx.fillStyle='#fff';for(const q of(boss.d.master?[.75,.5,.25]:[.75,.25]))ctx.fillRect(30+(W-60)*q-1,T+52,2,11)}txt((boss.d.shadow?'◆ ':boss.d.master?'✦ MASTER ':boss.d.legend?'★ ':'')+(boss.nm||boss.d.name),W/2,T+69,8,boss.d.shadow?'#d8a0ff':boss.d.grey?'#d8d8d8':boss.d.master?'#ff8ab0':boss.d.legend?'#ffe27a':'#ffd0dc')}
 }
 const hud=document.createElement('canvas');let hudKey='';
 function drawHUDCached(){
@@ -5532,7 +6227,7 @@ function drawPlay(){
   // a soft dark halo under the player so nearby bullets stand out against the background
   if(P&&!P.dead){const R=36,g=ctx.createRadialGradient(P.x,P.y,0,P.x,P.y,R);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.25,'rgba(0,0,0,.48)');g.addColorStop(.5,'rgba(0,0,0,.3)');g.addColorStop(.75,'rgba(0,0,0,.11)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(P.x-R,P.y-R,R*2,R*2)}if(P&&P.adrT>0){ctx.fillStyle='rgba(60,255,170,'+(.05+.03*Math.sin(frame*.3)).toFixed(3)+')';ctx.fillRect(0,0,W,H)}if(tScale<.97){ctx.fillStyle='rgba(60,90,255,'+((1-tScale)*.22).toFixed(3)+')';ctx.fillRect(0,0,W,H)}drawGems();
   for(const e of enemies){if(e.d.thread){ctx.strokeStyle='rgba(230,230,240,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(e.x,0);ctx.lineTo(e.x,e.y-8);ctx.stroke()}}
-  for(const e of enemies){if((STORY&&(e.boss||e.kind==='partner'))||e.d.shadow)drawCorrupt(e);sprite(e.fid||e.d.id,e.x,e.y,ROW.down,e.age,e.sc,{alpha:e.alpha,flash:e.flash>0});if(e.shiny)for(let k=0;k<3;k++){const tw=Math.sin(frame*.15+k*2.1);if(tw>0)star(e.x+Math.cos(k*2.1+frame*.02)*(e.r+6),e.y+Math.sin(k*2.1+frame*.02)*(e.r+6),1+tw*3,'#ffe27a')}}
+  for(const e of enemies){if((STORY&&(e.boss||e.kind==='partner'))||e.d.shadow)drawCorrupt(e);if(e.d.survive)drawShade(e.d.id,e.x,e.y,e.age,e.sc);else sprite(e.fid||e.d.id,e.x,e.y,ROW.down,e.age,e.sc,{alpha:e.alpha,flash:e.flash>0});if(e.shiny)for(let k=0;k<3;k++){const tw=Math.sin(frame*.15+k*2.1);if(tw>0)star(e.x+Math.cos(k*2.1+frame*.02)*(e.r+6),e.y+Math.sin(k*2.1+frame*.02)*(e.r+6),1+tw*3,'#ffe27a')}}
   if(STORY&&STORY.flash>0){ctx.fillStyle='rgba(240,220,255,'+(STORY.flash/24*.85).toFixed(3)+')';ctx.fillRect(0,0,W,H);STORY.flash--}
   if(masterFlash>0){ctx.fillStyle='rgba(255,58,106,'+(masterFlash/60*.35).toFixed(3)+')';ctx.fillRect(0,0,W,H);masterFlash--}
   if(boss&&boss.d.master){for(let k=0;k<3;k++){ctx.strokeStyle='hsla('+MH(((frame*4+k*120)%360))+','+(SATM()*.9)+'%,65%,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(boss.x,boss.y,boss.r+14+k*5+Math.sin(frame*.15+k)*2,frame*.05*(k%2?1:-1),frame*.05*(k%2?1:-1)+4.5);ctx.stroke()}}
@@ -5756,6 +6451,7 @@ function draw(){
   else if(state==='sclear')drawSClear();
   else if(state==='over')drawOver();
   else{drawPlay();if(state==='evolve')drawEvolve()}
+  if(STORYERR){ctx.save();ctx.setTransform(SCX,0,0,SCY,0,0);txt('Story error: '+STORYERR,4,H-6,4.5,'#ff8a8a','left',W-8);ctx.restore()}
   if(FADE){const a=Math.min(1,(QMS()-FADE.t0)/900);ctx.fillStyle='rgba(0,0,0,'+a.toFixed(3)+')';ctx.fillRect(-20,-20,W+40,H+40);if(a>=1){const f=FADE.fn;FADE=null;f()}}
   if(paused&&state==='play'){ctx.fillStyle='rgba(10,10,12,.7)';ctx.fillRect(0,0,W,H);dsPanel(W/2-92,H/2-34,184,(coarse?128:160)+66);txt('Paused',W/2,H/2-10,16);txt(coarse?'Tap to resume':'Click or press P to resume',W/2,H/2+16,7,'#d4d4dc');txt(Math.round(fps)+' fps',W/2,H/2+36,7,fps<50?'#ff8f8f':'#7bffb0');for(const[k,l,v]of[['m','Music',vMus],['s','Sound FX',vSfx],['k','Move speed (keyboard)',vKs]]){if(k==='k'&&coarse)continue;const y=SLY(k),x0=SLX0();txt(l,W/2,y-12,6,'#d4d4dc');ctx.fillStyle='#2e2e36';ctx.fillRect(x0,y-3,SLW,6);ctx.fillStyle=k==='m'?'#c07bff':k==='s'?'#7bffb0':'#ffd04a';ctx.fillRect(x0,y-3,SLW*v,6);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x0+SLW*v,y,6,0,7);ctx.fill();txt(k==='k'?kMul().toFixed(2).replace(/0$/,'')+'x':Math.round(v*100)+'%',x0+SLW+10,y,6,'#fff','left')}if(!coarse)drawControls();if(!sfxOn)txt('Muted (N)',W/2,SLY('s')+18,6,'#ff8f8f');if(endArm>0)endArm--;btn(W/2-55,ENDY(),110,26,endArm>0?'Tap to confirm':'End Run',endArm>0?'#e0574a':'#5a2a3a')}
 }
@@ -5785,8 +6481,10 @@ function loop(now){
   menuSfx();
   acc+=Math.min(100,el)*tScale;last=now;
   if(state==='play'&&!paused)applyDrag(now);
-  while(acc>=1000/60){update();acc-=1000/60}
-  draw();requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
+  // a thrown error must never stop the loop (that looks like a freeze); show it on screen instead
+  try{while(acc>=1000/60){update();acc-=1000/60}}catch(err){acc=0;STORYERR=String(err&&err.stack||err).slice(0,160);console.error(err)}
+  try{draw()}catch(err){STORYERR=String(err&&err.stack||err).slice(0,160);console.error(err);try{ctx.setTransform(SCX,0,0,SCY,0,0);ctx.fillStyle='#000';ctx.fillRect(0,H-14,W,14);txt('Error: '+STORYERR,4,H-6,4.5,'#ff8a8a','left',W-8)}catch(e2){}}
 }
 fit();if(document.fonts)document.fonts.ready.then(fit);requestAnimationFrame(loop);
 }
